@@ -12,6 +12,8 @@ export default function PortfolioPage() {
     <>
       <PageHero
         eyebrow="OUR PORTFOLIO"
+        variant="listing"
+        visual="portfolio"
         title="Ideas shaped into"
         accent="useful work."
         description="This is where Arkyl Ventures will present selected websites, software, digital experiences and business solutions as projects are completed and approved for publication."

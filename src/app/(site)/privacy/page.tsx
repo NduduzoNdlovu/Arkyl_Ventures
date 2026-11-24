@@ -10,6 +10,8 @@ export default function PrivacyPage() {
     <>
       <PageHero
         eyebrow="INFORMATION"
+        variant="editorial"
+        visual="company"
         title="Your information"
         accent="matters."
         description="Arkyl Ventures recognises the importance of handling personal information carefully. This page is an interim notice while the platform's formal privacy policy and customer data processes are being finalised."

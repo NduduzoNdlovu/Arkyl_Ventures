@@ -20,6 +20,8 @@ export default function AboutPage() {
     <>
       <PageHero
         eyebrow="ABOUT ARKYL VENTURES"
+        variant="editorial"
+        visual="company"
         title="A practical partner for"
         accent="what comes next."
         description="Arkyl Ventures brings technology and business support together. We focus on understanding the challenge, explaining the options and helping people and businesses take practical next steps."

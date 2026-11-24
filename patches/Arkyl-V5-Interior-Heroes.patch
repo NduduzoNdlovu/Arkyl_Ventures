@@ -1,0 +1,1985 @@
+diff --git a/public/images/v5-business.svg b/public/images/v5-business.svg
+new file mode 100644
+index 0000000000000000000000000000000000000000..921ac665fe47b2c8a25c346bc5734e6d151fb24e
+--- /dev/null
++++ b/public/images/v5-business.svg
+@@ -0,0 +1 @@
++<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 560"><defs><linearGradient id="a" x2="1" y2="1"><stop stop-color="#173b3d"/><stop offset="1" stop-color="#09191e"/></linearGradient><filter id="g"><feGaussianBlur stdDeviation="28"/></filter></defs><rect x="38" y="28" width="644" height="504" rx="34" fill="url(#a)" stroke="#50f5bd" stroke-opacity=".25"/><circle cx="390" cy="270" r="190" fill="#50f5bd" opacity=".1" filter="url(#g)"/><path d="M100 430h520" stroke="#6b958b" stroke-opacity=".35"/><g><rect x="115" y="130" width="490" height="300" rx="20" fill="#0c2228" stroke="#4b8d7d" stroke-opacity=".65"/><rect x="115" y="130" width="490" height="48" rx="20" fill="#17363a"/><circle cx="143" cy="154" r="5" fill="#50f5bd"/><circle cx="161" cy="154" r="5" fill="#50f5bd" opacity=".5"/><text x="190" y="159" fill="#a8c9be" font-family="Arial" font-size="12" letter-spacing="2">BUSINESS OVERVIEW</text><rect x="145" y="205" width="190" height="190" rx="14" fill="#122e32"/><text x="169" y="242" fill="#a7c8bd" font-family="Arial" font-size="12">YOUR NEXT STEP</text><text x="169" y="280" fill="#f3fff9" font-family="Arial" font-size="25">A clear plan.</text><path d="M170 320h130M170 340h102M170 360h115" stroke="#477d70" stroke-width="7" stroke-linecap="round"/><rect x="355" y="205" width="220" height="82" rx="14" fill="#173b3d" stroke="#50f5bd" stroke-opacity=".4"/><text x="378" y="237" fill="#a8c9be" font-family="Arial" font-size="12">OPERATIONS</text><path d="M379 261h160" stroke="#50f5bd" stroke-width="5" stroke-linecap="round"/><rect x="355" y="305" width="220" height="90" rx="14" fill="#122d32"/><text x="378" y="338" fill="#a8c9be" font-family="Arial" font-size="12">PROGRESS</text><path d="M380 371l34-22 29 9 38-38 33 11" fill="none" stroke="#50f5bd" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/></g><g fill="#50f5bd"><circle cx="88" cy="100" r="5"/><circle cx="628" cy="455" r="6"/></g><path d="M88 100l75 30M628 455l-65-25" stroke="#50f5bd" stroke-opacity=".5" stroke-dasharray="5 7"/></svg>
+\ No newline at end of file
+diff --git a/public/images/v5-company.svg b/public/images/v5-company.svg
+new file mode 100644
+index 0000000000000000000000000000000000000000..10ecf26e1fe03706fa1a9bf897be248c816e4592
+--- /dev/null
++++ b/public/images/v5-company.svg
+@@ -0,0 +1 @@
++<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 560"><defs><linearGradient id="a" x2="1" y2="1"><stop stop-color="#183b40"/><stop offset="1" stop-color="#09171e"/></linearGradient><filter id="g"><feGaussianBlur stdDeviation="28"/></filter></defs><rect x="38" y="28" width="644" height="504" rx="34" fill="url(#a)" stroke="#50f5bd" stroke-opacity=".25"/><circle cx="360" cy="270" r="190" fill="#50f5bd" opacity=".12" filter="url(#g)"/><g fill="none" stroke="#50f5bd" stroke-opacity=".38"><circle cx="360" cy="270" r="190"/><circle cx="360" cy="270" r="145"/><circle cx="360" cy="270" r="100"/></g><circle cx="360" cy="270" r="72" fill="#102b31" stroke="#50f5bd" stroke-width="2"/><text x="360" y="293" text-anchor="middle" fill="#effff8" font-family="Arial" font-size="58" font-weight="bold">AV</text><g fill="#102b31" stroke="#50f5bd" stroke-opacity=".65"><rect x="92" y="110" width="145" height="74" rx="14"/><rect x="483" y="110" width="145" height="74" rx="14"/><rect x="92" y="366" width="145" height="74" rx="14"/><rect x="483" y="366" width="145" height="74" rx="14"/></g><g fill="#bce4d5" font-family="Arial" font-size="12" letter-spacing="1.5" text-anchor="middle"><text x="164" y="140">TECHNOLOGY</text><text x="164" y="161" fill="#f4fffb" font-size="15" letter-spacing="0">Practical tools</text><text x="555" y="140">BUSINESS</text><text x="555" y="161" fill="#f4fffb" font-size="15" letter-spacing="0">Clear support</text><text x="164" y="396">DIGITAL</text><text x="164" y="417" fill="#f4fffb" font-size="15" letter-spacing="0">Useful products</text><text x="555" y="396">POSSIBILITY</text><text x="555" y="417" fill="#f4fffb" font-size="15" letter-spacing="0">Room to grow</text></g><g stroke="#50f5bd" stroke-width="2" stroke-opacity=".55"><path d="M237 147l75 65M483 147l-75 65M237 403l75-65M483 403l-75-65"/></g></svg>
+\ No newline at end of file
+diff --git a/public/images/v5-contact.svg b/public/images/v5-contact.svg
+new file mode 100644
+index 0000000000000000000000000000000000000000..f7343d4bd3547f4d52cb00384d83e038107d4577
+--- /dev/null
++++ b/public/images/v5-contact.svg
+@@ -0,0 +1 @@
++<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 560"><defs><linearGradient id="a" x2="1" y2="1"><stop stop-color="#183b40"/><stop offset="1" stop-color="#09171e"/></linearGradient><filter id="g"><feGaussianBlur stdDeviation="26"/></filter></defs><rect x="38" y="28" width="644" height="504" rx="34" fill="url(#a)" stroke="#50f5bd" stroke-opacity=".25"/><circle cx="360" cy="270" r="180" fill="#50f5bd" opacity=".1" filter="url(#g)"/><path d="M170 280c0-105 85-190 190-190s190 85 190 190-85 190-190 190" fill="none" stroke="#50f5bd" stroke-opacity=".3" stroke-width="2" stroke-dasharray="6 9"/><rect x="240" y="155" width="250" height="220" rx="24" fill="#102b31" stroke="#50f5bd" stroke-width="2"/><path d="M260 180l105 84 105-84" fill="none" stroke="#50f5bd" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/><path d="M260 190v155h210V190" fill="none" stroke="#467e72" stroke-width="3"/><rect x="100" y="165" width="110" height="66" rx="13" fill="#102b31" stroke="#50f5bd" stroke-opacity=".5"/><text x="155" y="192" text-anchor="middle" fill="#a9c9c0" font-family="Arial" font-size="11" letter-spacing="1">ENQUIRY</text><text x="155" y="214" text-anchor="middle" fill="#f4fffb" font-family="Arial" font-size="15">Received</text><rect x="510" y="330" width="110" height="66" rx="13" fill="#102b31" stroke="#50f5bd" stroke-opacity=".5"/><text x="565" y="357" text-anchor="middle" fill="#a9c9c0" font-family="Arial" font-size="11" letter-spacing="1">NEXT STEP</text><text x="565" y="379" text-anchor="middle" fill="#f4fffb" font-family="Arial" font-size="15">Response</text><path d="M210 198l30 25M490 320l20 25" stroke="#50f5bd" stroke-width="2" stroke-dasharray="4 6"/><circle cx="360" cy="410" r="8" fill="#50f5bd"/><path d="M360 375v27" stroke="#50f5bd" stroke-width="2"/></svg>
+\ No newline at end of file
+diff --git a/public/images/v5-portfolio.svg b/public/images/v5-portfolio.svg
+new file mode 100644
+index 0000000000000000000000000000000000000000..2a7ed2734c331265597f381ea2a17c1d738dfaa7
+--- /dev/null
++++ b/public/images/v5-portfolio.svg
+@@ -0,0 +1 @@
++<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 560"><defs><linearGradient id="a" x2="1" y2="1"><stop stop-color="#183b40"/><stop offset="1" stop-color="#09171e"/></linearGradient><filter id="g"><feGaussianBlur stdDeviation="25"/></filter></defs><rect x="38" y="28" width="644" height="504" rx="34" fill="url(#a)" stroke="#50f5bd" stroke-opacity=".25"/><circle cx="365" cy="270" r="180" fill="#50f5bd" opacity=".1" filter="url(#g)"/><g transform="translate(110 105)"><rect x="0" y="40" width="250" height="300" rx="18" fill="#102a31" stroke="#50f5bd" stroke-opacity=".5"/><rect x="20" y="60" width="210" height="125" rx="12" fill="#1a4546"/><path d="M45 154l48-55 40 35 37-26 40 42" fill="none" stroke="#50f5bd" stroke-width="5"/><rect x="20" y="207" width="150" height="9" rx="4" fill="#6a9e91"/><rect x="20" y="229" width="190" height="7" rx="4" fill="#365f5b"/><rect x="20" y="251" width="170" height="7" rx="4" fill="#365f5b"/><rect x="20" y="286" width="82" height="28" rx="8" fill="#50f5bd"/></g><g transform="translate(390 130)"><rect width="210" height="150" rx="16" fill="#102a31" stroke="#50f5bd" stroke-opacity=".6"/><rect x="17" y="18" width="176" height="82" rx="9" fill="#1a4546"/><path d="M34 78l35-39 32 25 28-17 46 29" fill="none" stroke="#50f5bd" stroke-width="4"/><rect x="17" y="115" width="115" height="7" rx="4" fill="#6a9e91"/></g><g transform="translate(385 310)"><rect width="230" height="120" rx="16" fill="#102a31" stroke="#50f5bd" stroke-opacity=".4"/><circle cx="42" cy="43" r="18" fill="#1e5a50"/><path d="M35 43h14M42 36v14" stroke="#50f5bd" stroke-width="3"/><rect x="75" y="31" width="125" height="8" rx="4" fill="#6a9e91"/><rect x="75" y="51" width="96" height="7" rx="4" fill="#365f5b"/><rect x="22" y="83" width="180" height="7" rx="4" fill="#365f5b"/></g></svg>
+\ No newline at end of file
+diff --git a/public/images/v5-shop.svg b/public/images/v5-shop.svg
+new file mode 100644
+index 0000000000000000000000000000000000000000..0b5c0afe38eed81d62f3bffb170e869fd7fd801a
+--- /dev/null
++++ b/public/images/v5-shop.svg
+@@ -0,0 +1 @@
++<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 560"><defs><linearGradient id="a" x2="1" y2="1"><stop stop-color="#183b40"/><stop offset="1" stop-color="#09171e"/></linearGradient><filter id="g"><feGaussianBlur stdDeviation="26"/></filter></defs><rect x="38" y="28" width="644" height="504" rx="34" fill="url(#a)" stroke="#50f5bd" stroke-opacity=".25"/><circle cx="370" cy="270" r="190" fill="#50f5bd" opacity=".1" filter="url(#g)"/><rect x="118" y="112" width="484" height="338" rx="22" fill="#0b2027" stroke="#4a897b" stroke-opacity=".65"/><rect x="118" y="112" width="484" height="48" rx="22" fill="#18383d"/><text x="148" y="142" fill="#b8d2c8" font-family="Arial" font-size="12" letter-spacing="2">ARKYL / CURATED CATALOGUE</text><g><rect x="145" y="190" width="132" height="222" rx="15" fill="#122e34"/><rect x="164" y="210" width="94" height="142" rx="10" fill="#1c4548"/><rect x="174" y="222" width="74" height="118" rx="7" fill="#091d24"/><circle cx="211" cy="330" r="4" fill="#50f5bd"/><text x="164" y="382" fill="#eafff7" font-family="Arial" font-size="14">Devices</text><rect x="294" y="190" width="132" height="222" rx="15" fill="#122e34"/><rect x="314" y="218" width="92" height="106" rx="8" fill="#1d4548"/><rect x="322" y="227" width="76" height="88" rx="4" fill="#0b1d24"/><path d="M334 334h52" stroke="#50f5bd" stroke-width="5" stroke-linecap="round"/><text x="313" y="382" fill="#eafff7" font-family="Arial" font-size="14">Computing</text><rect x="443" y="190" width="132" height="222" rx="15" fill="#122e34"/><rect x="463" y="212" width="92" height="112" rx="8" fill="#1b4447"/><path d="M480 291h58M480 270h58M480 249h58" stroke="#6db9a2" stroke-width="6" stroke-linecap="round"/><text x="462" y="382" fill="#eafff7" font-family="Arial" font-size="14">Everyday</text></g><circle cx="560" cy="90" r="17" fill="#50f5bd" opacity=".9"/><path d="M553 90h14M560 83v14" stroke="#082027" stroke-width="2"/></svg>
+\ No newline at end of file
+diff --git a/public/images/v5-software.svg b/public/images/v5-software.svg
+new file mode 100644
+index 0000000000000000000000000000000000000000..8947c8a865f0a7c18433da57fc6b52a1278f8e1f
+--- /dev/null
++++ b/public/images/v5-software.svg
+@@ -0,0 +1 @@
++<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 560"><defs><linearGradient id="a" x2="1" y2="1"><stop stop-color="#183b40"/><stop offset="1" stop-color="#09171e"/></linearGradient><filter id="g"><feGaussianBlur stdDeviation="25"/></filter></defs><rect x="38" y="28" width="644" height="504" rx="34" fill="url(#a)" stroke="#50f5bd" stroke-opacity=".25"/><circle cx="365" cy="275" r="185" fill="#50f5bd" opacity=".12" filter="url(#g)"/><rect x="100" y="105" width="520" height="350" rx="22" fill="#0a1d24" stroke="#4c8e80" stroke-opacity=".7"/><rect x="100" y="105" width="520" height="46" rx="22" fill="#18383d"/><circle cx="129" cy="128" r="5" fill="#50f5bd"/><circle cx="147" cy="128" r="5" fill="#50f5bd" opacity=".5"/><text x="180" y="133" fill="#a9c9c0" font-family="Arial" font-size="12" letter-spacing="2">ARKYL / WORKSPACE</text><rect x="124" y="174" width="112" height="254" rx="12" fill="#102b31"/><path d="M146 207h65M146 238h52M146 269h61M146 300h48M146 331h59" stroke="#3e776b" stroke-width="7" stroke-linecap="round"/><rect x="255" y="174" width="340" height="118" rx="14" fill="#112c32"/><text x="280" y="211" fill="#a7c8bd" font-family="Arial" font-size="12">APPLICATION MODULE</text><path d="M280 241h265M280 261h208" stroke="#4b8c7c" stroke-width="7" stroke-linecap="round"/><rect x="255" y="310" width="160" height="118" rx="14" fill="#173b3c" stroke="#50f5bd" stroke-opacity=".4"/><rect x="430" y="310" width="165" height="118" rx="14" fill="#112b32"/><path d="M280 390l27-28 26 12 48-44" fill="none" stroke="#50f5bd" stroke-width="5" stroke-linecap="round"/><path d="M455 345h112M455 366h88M455 387h102" stroke="#4b8c7c" stroke-width="7" stroke-linecap="round"/><path d="M70 245h30M620 360h35" stroke="#50f5bd" stroke-width="2" stroke-dasharray="4 6"/></svg>
+\ No newline at end of file
+diff --git a/public/images/v5-technology.svg b/public/images/v5-technology.svg
+new file mode 100644
+index 0000000000000000000000000000000000000000..63183720166bf0f90342df27c9dc4fd5cc50e91c
+--- /dev/null
++++ b/public/images/v5-technology.svg
+@@ -0,0 +1 @@
++<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 560"><defs><linearGradient id="a" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#173c42"/><stop offset="1" stop-color="#08171d"/></linearGradient><linearGradient id="b"><stop stop-color="#50f5bd"/><stop offset="1" stop-color="#1b8273"/></linearGradient><filter id="g"><feGaussianBlur stdDeviation="24"/></filter></defs><rect x="40" y="30" width="640" height="500" rx="34" fill="url(#a)" stroke="#6de7c0" stroke-opacity=".25"/><circle cx="360" cy="270" r="175" fill="#50f5bd" opacity=".12" filter="url(#g)"/><g fill="none" stroke="#50f5bd" stroke-opacity=".35"><circle cx="360" cy="270" r="190"/><circle cx="360" cy="270" r="145"/><path d="M120 270h480M360 70v400" stroke-dasharray="4 10"/></g><rect x="238" y="145" width="244" height="250" rx="24" fill="#102b32" stroke="#50f5bd" stroke-opacity=".7" stroke-width="2"/><rect x="260" y="168" width="200" height="30" rx="8" fill="#1c4447"/><circle cx="278" cy="183" r="4" fill="#50f5bd"/><circle cx="292" cy="183" r="4" fill="#50f5bd" opacity=".5"/><rect x="263" y="222" width="86" height="145" rx="12" fill="#0b2027" stroke="#2c7164"/><rect x="363" y="222" width="84" height="63" rx="10" fill="#143b3d"/><rect x="363" y="298" width="84" height="69" rx="10" fill="#143b3d"/><path d="M280 336l20-24 16 10 20-35M378 260h53M378 337h48" stroke="url(#b)" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/><g fill="#50f5bd"><circle cx="178" cy="175" r="7"/><circle cx="542" cy="354" r="7"/><circle cx="535" cy="165" r="4"/></g><path d="M178 175L238 205M482 350l60 4M482 175l53-10" stroke="#50f5bd" stroke-opacity=".5" stroke-dasharray="5 7"/><rect x="82" y="350" width="138" height="76" rx="14" fill="#102a30" stroke="#50f5bd" stroke-opacity=".35"/><text x="101" y="381" fill="#a9c9c0" font-family="Arial" font-size="12" letter-spacing="2">NETWORK</text><text x="101" y="405" fill="#f4fffb" font-family="Arial" font-size="17">Connected</text><rect x="500" y="92" width="132" height="76" rx="14" fill="#102a30" stroke="#50f5bd" stroke-opacity=".35"/><text x="519" y="123" fill="#a9c9c0" font-family="Arial" font-size="12" letter-spacing="2">SYSTEMS</text><text x="519" y="147" fill="#f4fffb" font-family="Arial" font-size="17">In sync</text></svg>
+\ No newline at end of file
+diff --git a/public/images/v5-web.svg b/public/images/v5-web.svg
+new file mode 100644
+index 0000000000000000000000000000000000000000..39f0a980a8d72fee74f7ff40005ed3915f9023dd
+--- /dev/null
++++ b/public/images/v5-web.svg
+@@ -0,0 +1 @@
++<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 560"><defs><linearGradient id="a" x2="1" y2="1"><stop stop-color="#183b40"/><stop offset="1" stop-color="#09171e"/></linearGradient><filter id="g"><feGaussianBlur stdDeviation="25"/></filter></defs><rect x="38" y="28" width="644" height="504" rx="34" fill="url(#a)" stroke="#50f5bd" stroke-opacity=".25"/><circle cx="370" cy="270" r="185" fill="#50f5bd" opacity=".1" filter="url(#g)"/><g transform="translate(100 104)"><rect width="400" height="300" rx="18" fill="#0b2027" stroke="#50f5bd" stroke-opacity=".6"/><rect width="400" height="42" rx="18" fill="#18383d"/><circle cx="25" cy="21" r="5" fill="#50f5bd"/><circle cx="43" cy="21" r="5" fill="#50f5bd" opacity=".5"/><rect x="20" y="64" width="360" height="90" rx="12" fill="#173b3d"/><text x="42" y="103" fill="#f4fffb" font-family="Arial" font-size="23">A better digital front door.</text><path d="M42 127h205" stroke="#70bca2" stroke-width="6" stroke-linecap="round"/><rect x="20" y="173" width="105" height="104" rx="10" fill="#122d32"/><rect x="147" y="173" width="105" height="104" rx="10" fill="#122d32"/><rect x="274" y="173" width="106" height="104" rx="10" fill="#122d32"/><path d="M40 249h62M167 249h62M294 249h66" stroke="#50f5bd" stroke-width="5" stroke-linecap="round"/></g><g transform="translate(460 245)"><rect width="125" height="220" rx="22" fill="#0a1c23" stroke="#50f5bd" stroke-width="2"/><rect x="10" y="22" width="105" height="174" rx="13" fill="#17383c"/><rect x="22" y="42" width="81" height="54" rx="7" fill="#20504a"/><path d="M22 115h81M22 131h65M22 147h72" stroke="#6ab69e" stroke-width="6" stroke-linecap="round"/><circle cx="62" cy="208" r="4" fill="#50f5bd"/></g><path d="M500 150l28-35 27 12" fill="none" stroke="#50f5bd" stroke-opacity=".55" stroke-width="2" stroke-dasharray="5 6"/></svg>
+\ No newline at end of file
+diff --git a/src/app/(site)/about/page.tsx b/src/app/(site)/about/page.tsx
+index 107f4307daf3bd62a0a64b4ec5d4df60ff05e5b7..a2f1b7f346ab0a430670195e9b6481246e099879 100644
+--- a/src/app/(site)/about/page.tsx
++++ b/src/app/(site)/about/page.tsx
+@@ -1,82 +1,84 @@
+-import {
+-  ArrowUpRight,
+-  Compass,
+-  Handshake,
+-  Lightbulb,
+-  Target,
+-} from "lucide-react";
+-import Link from "next/link";
+-import { PageHero } from "@/components/site/page-hero";
+-import { ContentCard } from "@/components/site/content-card";
+-
+-export const metadata = {
+-  title: "About Us | Arkyl Ventures",
+-  description:
+-    "Get to know Arkyl Ventures and our approach to technology and business solutions.",
+-};
+-
+-export default function AboutPage() {
+-  return (
+-    <>
+-      <PageHero
+-        eyebrow="ABOUT ARKYL VENTURES"
+-        title="A practical partner for"
+-        accent="what comes next."
+-        description="Arkyl Ventures brings technology and business support together. We focus on understanding the challenge, explaining the options and helping people and businesses take practical next steps."
+-        primaryLabel="Explore our solutions"
+-        primaryHref="/technology-it"
+-        secondaryLabel="Contact us"
+-        secondaryHref="/contact"
+-      />
+-      <section className="page-section section-container">
+-        <div className="page-section-heading">
+-          <span className="section-kicker">OUR PURPOSE</span>
+-          <h2>
+-            Make useful solutions <span>more accessible.</span>
+-          </h2>
+-          <p>
+-            We are building a business that can respond to changing needs across
+-            technology, digital services, retail and business support.
+-          </p>
+-        </div>
+-        <div className="principle-grid">
+-          <ContentCard
+-            icon={Target}
+-            title="Understand first"
+-            description="We start by understanding what you need, what is getting in the way and what a useful outcome looks like."
+-          />
+-          <ContentCard
+-            icon={Lightbulb}
+-            title="Keep it practical"
+-            description="We aim for clear recommendations and solutions that make sense for the situation and available resources."
+-          />
+-          <ContentCard
+-            icon={Handshake}
+-            title="Work with care"
+-            description="Good communication and a considered approach matter from the first conversation through delivery."
+-          />
+-          <ContentCard
+-            icon={Compass}
+-            title="Keep moving forward"
+-            description="Our goal is to help customers make informed decisions and take the next step with greater confidence."
+-          />
+-        </div>
+-      </section>
+-      <section className="page-callout section-container">
+-        <div>
+-          <span className="section-kicker">OUR TAGLINE</span>
+-          <h2>
+-            Where Possibilities <span>Begin.</span>
+-          </h2>
+-          <p>
+-            Whether you are solving a technology problem, starting a business or
+-            looking for a useful product, we want to make the next step clearer.
+-          </p>
+-        </div>
+-        <Link className="button button-primary" href="/contact">
+-          Start a conversation <ArrowUpRight size={17} />
+-        </Link>
+-      </section>
+-    </>
+-  );
+-}
++import {
++  ArrowUpRight,
++  Compass,
++  Handshake,
++  Lightbulb,
++  Target,
++} from "lucide-react";
++import Link from "next/link";
++import { PageHero } from "@/components/site/page-hero";
++import { ContentCard } from "@/components/site/content-card";
++
++export const metadata = {
++  title: "About Us | Arkyl Ventures",
++  description:
++    "Get to know Arkyl Ventures and our approach to technology and business solutions.",
++};
++
++export default function AboutPage() {
++  return (
++    <>
++      <PageHero
++        eyebrow="ABOUT ARKYL VENTURES"
++        variant="editorial"
++        visual="company"
++        title="A practical partner for"
++        accent="what comes next."
++        description="Arkyl Ventures brings technology and business support together. We focus on understanding the challenge, explaining the options and helping people and businesses take practical next steps."
++        primaryLabel="Explore our solutions"
++        primaryHref="/technology-it"
++        secondaryLabel="Contact us"
++        secondaryHref="/contact"
++      />
++      <section className="page-section section-container">
++        <div className="page-section-heading">
++          <span className="section-kicker">OUR PURPOSE</span>
++          <h2>
++            Make useful solutions <span>more accessible.</span>
++          </h2>
++          <p>
++            We are building a business that can respond to changing needs across
++            technology, digital services, retail and business support.
++          </p>
++        </div>
++        <div className="principle-grid">
++          <ContentCard
++            icon={Target}
++            title="Understand first"
++            description="We start by understanding what you need, what is getting in the way and what a useful outcome looks like."
++          />
++          <ContentCard
++            icon={Lightbulb}
++            title="Keep it practical"
++            description="We aim for clear recommendations and solutions that make sense for the situation and available resources."
++          />
++          <ContentCard
++            icon={Handshake}
++            title="Work with care"
++            description="Good communication and a considered approach matter from the first conversation through delivery."
++          />
++          <ContentCard
++            icon={Compass}
++            title="Keep moving forward"
++            description="Our goal is to help customers make informed decisions and take the next step with greater confidence."
++          />
++        </div>
++      </section>
++      <section className="page-callout section-container">
++        <div>
++          <span className="section-kicker">OUR TAGLINE</span>
++          <h2>
++            Where Possibilities <span>Begin.</span>
++          </h2>
++          <p>
++            Whether you are solving a technology problem, starting a business or
++            looking for a useful product, we want to make the next step clearer.
++          </p>
++        </div>
++        <Link className="button button-primary" href="/contact">
++          Start a conversation <ArrowUpRight size={17} />
++        </Link>
++      </section>
++    </>
++  );
++}
+diff --git a/src/app/(site)/business-services/page.tsx b/src/app/(site)/business-services/page.tsx
+index 8bb61ac16526d5263c6ccc64194eebb8ed721f94..d5b1e50c063ae6e8a01ddbc73631fe597731aefd 100644
+--- a/src/app/(site)/business-services/page.tsx
++++ b/src/app/(site)/business-services/page.tsx
+@@ -1,25 +1,25 @@
+-import Link from "next/link";
+-import { ArrowUpRight } from "lucide-react";
+-import { PageHero } from "@/components/site/page-hero";
+-import { ContentCard } from "@/components/site/content-card";
+-import { getServiceIcon } from "@/components/site/service-icon";
+-import { prisma } from "@/lib/prisma";
+-
+-export const dynamic = "force-dynamic";
+-export const metadata = { title: "Business Services | Arkyl Ventures", description: "Explore business startup assistance, documentation, company profiles and business support." };
+-
+-export default async function BusinessServicesPage() {
+-  const category = await prisma.serviceCategory.findFirst({
+-    where: { slug: "business-services", active: true },
+-    include: { services: { where: { status: "PUBLISHED", isVisible: true, deletedAt: null }, orderBy: [{ featured: "desc" }, { sortOrder: "asc" }, { name: "asc" }] } },
+-  });
+-  const services = category?.services ?? [];
+-  return <>
+-    <PageHero eyebrow="BUSINESS SERVICES" title="Build a stronger" accent="business foundation." description="Starting and running a business involves many moving parts. Explore practical support with business setup, documentation, administration, consulting and digital workflows." primaryLabel="Discuss your business needs" primaryHref="/contact" secondaryLabel="Explore technology" secondaryHref="/technology-it" />
+-    <section className="page-section section-container"><div className="page-section-heading"><span className="section-kicker">WAYS WE CAN SUPPORT YOU</span><h2>Make the next business step <span>clearer.</span></h2><p>Choose an area to learn more. Service scope and availability are confirmed during your enquiry.</p></div>
+-      {services.length ? <div className="content-card-grid">{services.map((service, index) => <ContentCard key={service.id} number={String(index + 1).padStart(2, "0")} icon={getServiceIcon(service.icon)} title={service.name} description={service.shortDescription} href={`/services/${service.slug}`} />)}</div> : <div className="service-empty-state"><h3>Business services are being updated.</h3><p>Please contact us to discuss the support you need.</p><Link className="button button-primary" href="/contact">Contact Arkyl Ventures <ArrowUpRight size={16} /></Link></div>}
+-      <p className="compliance-note">Business registration assistance is administrative support and does not replace official CIPC processes or guarantee registration or approval. Financing enquiries are not loan approvals; eligibility, affordability and any applicable regulatory requirements must be assessed by the relevant provider.</p>
+-    </section>
+-    <section className="page-callout section-container"><div><span className="section-kicker">LET&apos;S TALK BUSINESS</span><h2>Start with a <span>conversation.</span></h2><p>Tell us where you are in your business journey and what kind of support you are looking for.</p></div><Link className="button button-primary" href="/contact">Make an enquiry <ArrowUpRight size={17} /></Link></section>
+-  </>;
+-}
++import Link from "next/link";
++import { ArrowUpRight } from "lucide-react";
++import { PageHero } from "@/components/site/page-hero";
++import { ContentCard } from "@/components/site/content-card";
++import { getServiceIcon } from "@/components/site/service-icon";
++import { prisma } from "@/lib/prisma";
++
++export const dynamic = "force-dynamic";
++export const metadata = { title: "Business Services | Arkyl Ventures", description: "Explore business startup assistance, documentation, company profiles and business support." };
++
++export default async function BusinessServicesPage() {
++  const category = await prisma.serviceCategory.findFirst({
++    where: { slug: "business-services", active: true },
++    include: { services: { where: { status: "PUBLISHED", isVisible: true, deletedAt: null }, orderBy: [{ featured: "desc" }, { sortOrder: "asc" }, { name: "asc" }] } },
++  });
++  const services = category?.services ?? [];
++  return <>
++    <PageHero eyebrow="BUSINESS SERVICES" variant="split" visual="business" title="Build a stronger" accent="business foundation." description="Starting and running a business involves many moving parts. Explore practical support with business setup, documentation, administration, consulting and digital workflows." primaryLabel="Discuss your business needs" primaryHref="/contact" secondaryLabel="Explore technology" secondaryHref="/technology-it" />
++    <section className="page-section section-container"><div className="page-section-heading"><span className="section-kicker">WAYS WE CAN SUPPORT YOU</span><h2>Make the next business step <span>clearer.</span></h2><p>Choose an area to learn more. Service scope and availability are confirmed during your enquiry.</p></div>
++      {services.length ? <div className="content-card-grid">{services.map((service, index) => <ContentCard key={service.id} number={String(index + 1).padStart(2, "0")} icon={getServiceIcon(service.icon)} title={service.name} description={service.shortDescription} href={`/services/${service.slug}`} />)}</div> : <div className="service-empty-state"><h3>Business services are being updated.</h3><p>Please contact us to discuss the support you need.</p><Link className="button button-primary" href="/contact">Contact Arkyl Ventures <ArrowUpRight size={16} /></Link></div>}
++      <p className="compliance-note">Business registration assistance is administrative support and does not replace official CIPC processes or guarantee registration or approval. Financing enquiries are not loan approvals; eligibility, affordability and any applicable regulatory requirements must be assessed by the relevant provider.</p>
++    </section>
++    <section className="page-callout section-container"><div><span className="section-kicker">LET&apos;S TALK BUSINESS</span><h2>Start with a <span>conversation.</span></h2><p>Tell us where you are in your business journey and what kind of support you are looking for.</p></div><Link className="button button-primary" href="/contact">Make an enquiry <ArrowUpRight size={17} /></Link></section>
++  </>;
++}
+diff --git a/src/app/(site)/contact/page.tsx b/src/app/(site)/contact/page.tsx
+index 82af75814d1624cbf161f0bfc7efcc0db09d8f64..2fa3c665247f4b8ed67d89ae13a954533634327e 100644
+--- a/src/app/(site)/contact/page.tsx
++++ b/src/app/(site)/contact/page.tsx
+@@ -1,79 +1,81 @@
+-import Link from "next/link";
+-import {
+-  ArrowUpRight,
+-  BriefcaseBusiness,
+-  Monitor,
+-  ShoppingBag,
+-} from "lucide-react";
+-import { PageHero } from "@/components/site/page-hero";
+-import { ContentCard } from "@/components/site/content-card";
+-
+-export const metadata = {
+-  title: "Contact | Arkyl Ventures",
+-  description:
+-    "Get in touch with Arkyl Ventures about technology, business services and products.",
+-};
+-
+-export default function ContactPage() {
+-  return (
+-    <>
+-      <PageHero
+-        eyebrow="CONTACT ARKYL VENTURES"
+-        title="Tell us what you"
+-        accent="have in mind."
+-        description="Whether you need technology support, business assistance or information about a product, start by choosing the area that best describes your enquiry."
+-      />
+-      <section className="page-section section-container">
+-        <div className="page-section-heading">
+-          <span className="section-kicker">WHAT CAN WE HELP WITH?</span>
+-          <h2>
+-            Choose a starting <span>point.</span>
+-          </h2>
+-          <p>
+-            These links will take you to the relevant service or product
+-            information so you can identify what you need before making contact.
+-          </p>
+-        </div>
+-        <div className="principle-grid contact-options">
+-          <ContentCard
+-            icon={Monitor}
+-            title="Technology & IT"
+-            description="Support, repairs, websites, software, networking and other technology requirements."
+-            href="/technology-it"
+-            linkLabel="Explore technology services"
+-          />
+-          <ContentCard
+-            icon={BriefcaseBusiness}
+-            title="Business services"
+-            description="Business startup assistance, documentation, profiles, administration and consulting."
+-            href="/business-services"
+-            linkLabel="Explore business services"
+-          />
+-          <ContentCard
+-            icon={ShoppingBag}
+-            title="Products & shopping"
+-            description="Explore the shop categories and product areas being introduced to the Arkyl catalogue."
+-            href="/shop"
+-            linkLabel="Explore the shop"
+-          />
+-        </div>
+-      </section>
+-      <section className="page-callout section-container">
+-        <div>
+-          <span className="section-kicker">WHERE POSSIBILITIES BEGIN</span>
+-          <h2>
+-            We&apos;re ready to understand <span>your next step.</span>
+-          </h2>
+-          <p>
+-            Direct contact details and enquiry submission will be connected
+-            through the platform settings and request workflow in a later
+-            development phase.
+-          </p>
+-        </div>
+-        <Link className="button button-primary" href="/about">
+-          Learn about Arkyl <ArrowUpRight size={17} />
+-        </Link>
+-      </section>
+-    </>
+-  );
+-}
++import Link from "next/link";
++import {
++  ArrowUpRight,
++  BriefcaseBusiness,
++  Monitor,
++  ShoppingBag,
++} from "lucide-react";
++import { PageHero } from "@/components/site/page-hero";
++import { ContentCard } from "@/components/site/content-card";
++
++export const metadata = {
++  title: "Contact | Arkyl Ventures",
++  description:
++    "Get in touch with Arkyl Ventures about technology, business services and products.",
++};
++
++export default function ContactPage() {
++  return (
++    <>
++      <PageHero
++        eyebrow="CONTACT ARKYL VENTURES"
++        variant="editorial"
++        visual="contact"
++        title="Tell us what you"
++        accent="have in mind."
++        description="Whether you need technology support, business assistance or information about a product, start by choosing the area that best describes your enquiry."
++      />
++      <section className="page-section section-container">
++        <div className="page-section-heading">
++          <span className="section-kicker">WHAT CAN WE HELP WITH?</span>
++          <h2>
++            Choose a starting <span>point.</span>
++          </h2>
++          <p>
++            These links will take you to the relevant service or product
++            information so you can identify what you need before making contact.
++          </p>
++        </div>
++        <div className="principle-grid contact-options">
++          <ContentCard
++            icon={Monitor}
++            title="Technology & IT"
++            description="Support, repairs, websites, software, networking and other technology requirements."
++            href="/technology-it"
++            linkLabel="Explore technology services"
++          />
++          <ContentCard
++            icon={BriefcaseBusiness}
++            title="Business services"
++            description="Business startup assistance, documentation, profiles, administration and consulting."
++            href="/business-services"
++            linkLabel="Explore business services"
++          />
++          <ContentCard
++            icon={ShoppingBag}
++            title="Products & shopping"
++            description="Explore the shop categories and product areas being introduced to the Arkyl catalogue."
++            href="/shop"
++            linkLabel="Explore the shop"
++          />
++        </div>
++      </section>
++      <section className="page-callout section-container">
++        <div>
++          <span className="section-kicker">WHERE POSSIBILITIES BEGIN</span>
++          <h2>
++            We&apos;re ready to understand <span>your next step.</span>
++          </h2>
++          <p>
++            Direct contact details and enquiry submission will be connected
++            through the platform settings and request workflow in a later
++            development phase.
++          </p>
++        </div>
++        <Link className="button button-primary" href="/about">
++          Learn about Arkyl <ArrowUpRight size={17} />
++        </Link>
++      </section>
++    </>
++  );
++}
+diff --git a/src/app/(site)/portfolio/page.tsx b/src/app/(site)/portfolio/page.tsx
+index acc9c26c4fae696001bcbfc39e260565b031e3ea..196f4d353d811011f851a580d01fcbb5b68ba0a5 100644
+--- a/src/app/(site)/portfolio/page.tsx
++++ b/src/app/(site)/portfolio/page.tsx
+@@ -1,67 +1,69 @@
+-import { ArrowUpRight, Layers3 } from "lucide-react";
+-import Link from "next/link";
+-import { PageHero } from "@/components/site/page-hero";
+-
+-export const metadata = {
+-  title: "Portfolio | Arkyl Ventures",
+-  description: "Selected projects and work from Arkyl Ventures.",
+-};
+-
+-export default function PortfolioPage() {
+-  return (
+-    <>
+-      <PageHero
+-        eyebrow="OUR PORTFOLIO"
+-        title="Ideas shaped into"
+-        accent="useful work."
+-        description="This is where Arkyl Ventures will present selected websites, software, digital experiences and business solutions as projects are completed and approved for publication."
+-        primaryLabel="Discuss a project"
+-        primaryHref="/contact"
+-        secondaryLabel="Explore technology"
+-        secondaryHref="/technology-it"
+-      />
+-      <section className="page-section section-container">
+-        <div className="page-section-heading">
+-          <span className="section-kicker">SELECTED WORK</span>
+-          <h2>
+-            Work that reflects <span>real needs.</span>
+-          </h2>
+-          <p>
+-            Project case studies will be added here as publishable work becomes
+-            available. We will not display invented client projects or
+-            placeholder testimonials.
+-          </p>
+-        </div>
+-        <div className="portfolio-empty glass-card">
+-          <span className="portfolio-empty-icon">
+-            <Layers3 size={27} />
+-          </span>
+-          <div>
+-            <span className="shop-label">PORTFOLIO IN PROGRESS</span>
+-            <h3>Our project stories will appear here.</h3>
+-            <p>
+-              Each published case study can explain the challenge, the approach,
+-              the solution and the outcome, with relevant visuals where
+-              permission has been obtained.
+-            </p>
+-          </div>
+-        </div>
+-      </section>
+-      <section className="page-callout section-container">
+-        <div>
+-          <span className="section-kicker">HAVE A PROJECT IN MIND?</span>
+-          <h2>
+-            Let&apos;s explore <span>what&apos;s possible.</span>
+-          </h2>
+-          <p>
+-            Tell us what you are trying to achieve and we can discuss a
+-            practical starting point.
+-          </p>
+-        </div>
+-        <Link className="button button-primary" href="/contact">
+-          Talk about your project <ArrowUpRight size={17} />
+-        </Link>
+-      </section>
+-    </>
+-  );
+-}
++import { ArrowUpRight, Layers3 } from "lucide-react";
++import Link from "next/link";
++import { PageHero } from "@/components/site/page-hero";
++
++export const metadata = {
++  title: "Portfolio | Arkyl Ventures",
++  description: "Selected projects and work from Arkyl Ventures.",
++};
++
++export default function PortfolioPage() {
++  return (
++    <>
++      <PageHero
++        eyebrow="OUR PORTFOLIO"
++        variant="listing"
++        visual="portfolio"
++        title="Ideas shaped into"
++        accent="useful work."
++        description="This is where Arkyl Ventures will present selected websites, software, digital experiences and business solutions as projects are completed and approved for publication."
++        primaryLabel="Discuss a project"
++        primaryHref="/contact"
++        secondaryLabel="Explore technology"
++        secondaryHref="/technology-it"
++      />
++      <section className="page-section section-container">
++        <div className="page-section-heading">
++          <span className="section-kicker">SELECTED WORK</span>
++          <h2>
++            Work that reflects <span>real needs.</span>
++          </h2>
++          <p>
++            Project case studies will be added here as publishable work becomes
++            available. We will not display invented client projects or
++            placeholder testimonials.
++          </p>
++        </div>
++        <div className="portfolio-empty glass-card">
++          <span className="portfolio-empty-icon">
++            <Layers3 size={27} />
++          </span>
++          <div>
++            <span className="shop-label">PORTFOLIO IN PROGRESS</span>
++            <h3>Our project stories will appear here.</h3>
++            <p>
++              Each published case study can explain the challenge, the approach,
++              the solution and the outcome, with relevant visuals where
++              permission has been obtained.
++            </p>
++          </div>
++        </div>
++      </section>
++      <section className="page-callout section-container">
++        <div>
++          <span className="section-kicker">HAVE A PROJECT IN MIND?</span>
++          <h2>
++            Let&apos;s explore <span>what&apos;s possible.</span>
++          </h2>
++          <p>
++            Tell us what you are trying to achieve and we can discuss a
++            practical starting point.
++          </p>
++        </div>
++        <Link className="button button-primary" href="/contact">
++          Talk about your project <ArrowUpRight size={17} />
++        </Link>
++      </section>
++    </>
++  );
++}
+diff --git a/src/app/(site)/privacy/page.tsx b/src/app/(site)/privacy/page.tsx
+index 148155eb521b6b9ea93879bb6b17c83e1eb7aad1..aa2a5cb73584ce0961246319138c9dc0ca701f84 100644
+--- a/src/app/(site)/privacy/page.tsx
++++ b/src/app/(site)/privacy/page.tsx
+@@ -1,48 +1,50 @@
+-import { PageHero } from "@/components/site/page-hero";
+-
+-export const metadata = {
+-  title: "Privacy Information | Arkyl Ventures",
+-  description: "Privacy information for the Arkyl Ventures website.",
+-};
+-
+-export default function PrivacyPage() {
+-  return (
+-    <>
+-      <PageHero
+-        eyebrow="INFORMATION"
+-        title="Your information"
+-        accent="matters."
+-        description="Arkyl Ventures recognises the importance of handling personal information carefully. This page is an interim notice while the platform's formal privacy policy and customer data processes are being finalised."
+-      />
+-      <section className="page-section section-container policy-content">
+-        <div className="policy-notice">
+-          <strong>Interim privacy notice</strong>
+-          <p>
+-            This page is not a final privacy policy and should not be treated as
+-            legal advice or a statement of POPIA compliance.
+-          </p>
+-        </div>
+-        <h2>Before submitting information</h2>
+-        <p>
+-          Do not send identity documents, banking details, payment card
+-          information or other sensitive personal information through an
+-          unapproved channel. Public enquiry forms, customer accounts and online
+-          checkout will be introduced only with the appropriate privacy
+-          information and safeguards.
+-        </p>
+-        <h2>Questions about privacy</h2>
+-        <p>
+-          When the formal policy is approved, this page will explain what
+-          personal information is collected, why it is used, how it is stored,
+-          who may receive it, how long it is retained and how individuals may
+-          exercise their rights.
+-        </p>
+-        <p>
+-          The final policy must be reviewed against the actual services, systems
+-          and data-processing arrangements used by Arkyl Ventures before
+-          publication.
+-        </p>
+-      </section>
+-    </>
+-  );
+-}
++import { PageHero } from "@/components/site/page-hero";
++
++export const metadata = {
++  title: "Privacy Information | Arkyl Ventures",
++  description: "Privacy information for the Arkyl Ventures website.",
++};
++
++export default function PrivacyPage() {
++  return (
++    <>
++      <PageHero
++        eyebrow="INFORMATION"
++        variant="editorial"
++        visual="company"
++        title="Your information"
++        accent="matters."
++        description="Arkyl Ventures recognises the importance of handling personal information carefully. This page is an interim notice while the platform's formal privacy policy and customer data processes are being finalised."
++      />
++      <section className="page-section section-container policy-content">
++        <div className="policy-notice">
++          <strong>Interim privacy notice</strong>
++          <p>
++            This page is not a final privacy policy and should not be treated as
++            legal advice or a statement of POPIA compliance.
++          </p>
++        </div>
++        <h2>Before submitting information</h2>
++        <p>
++          Do not send identity documents, banking details, payment card
++          information or other sensitive personal information through an
++          unapproved channel. Public enquiry forms, customer accounts and online
++          checkout will be introduced only with the appropriate privacy
++          information and safeguards.
++        </p>
++        <h2>Questions about privacy</h2>
++        <p>
++          When the formal policy is approved, this page will explain what
++          personal information is collected, why it is used, how it is stored,
++          who may receive it, how long it is retained and how individuals may
++          exercise their rights.
++        </p>
++        <p>
++          The final policy must be reviewed against the actual services, systems
++          and data-processing arrangements used by Arkyl Ventures before
++          publication.
++        </p>
++      </section>
++    </>
++  );
++}
+diff --git a/src/app/(site)/services/[slug]/page.tsx b/src/app/(site)/services/[slug]/page.tsx
+index 337fe8d14aa95db772714d1a83e093077484aa71..09797e3c5c42cc7bb4bc73e39746fb9c4916d63f 100644
+--- a/src/app/(site)/services/[slug]/page.tsx
++++ b/src/app/(site)/services/[slug]/page.tsx
+@@ -1,126 +1,129 @@
+-import type { Metadata } from "next";
+-import { notFound } from "next/navigation";
+-import Link from "next/link";
+-import Image from "next/image";
+-import { ArrowLeft, ArrowUpRight, CheckCircle2 } from "lucide-react";
+-import { PageHero } from "@/components/site/page-hero";
+-import { prisma } from "@/lib/prisma";
+-
+-export const dynamic = "force-dynamic";
+-
+-type ServiceParams = { params: Promise<{ slug: string }> };
+-
+-async function findPublicService(slug: string) {
+-  return prisma.service.findFirst({
+-    where: {
+-      slug,
+-      status: "PUBLISHED",
+-      isVisible: true,
+-      deletedAt: null,
+-      category: { active: true },
+-    },
+-    include: { category: true },
+-  });
+-}
+-
+-export async function generateMetadata({
+-  params,
+-}: ServiceParams): Promise<Metadata> {
+-  const { slug } = await params;
+-  const service = await findPublicService(slug);
+-  if (!service) return { title: "Service not found | Arkyl Ventures" };
+-  return {
+-    title: service.seoTitle || `${service.name} | Arkyl Ventures`,
+-    description: service.seoDescription || service.shortDescription,
+-  };
+-}
+-
+-export default async function ServiceDetailPage({ params }: ServiceParams) {
+-  const { slug } = await params;
+-  const service = await findPublicService(slug);
+-  if (!service) notFound();
+-  const parentHref =
+-    service.category.slug === "technology-it"
+-      ? "/technology-it"
+-      : service.category.slug === "business-services"
+-        ? "/business-services"
+-        : `/services/category/${service.category.slug}`;
+-  const parentLabel = service.category.name;
+-  return (
+-    <>
+-      <PageHero
+-        eyebrow={parentLabel.toUpperCase()}
+-        title={service.name}
+-        accent="made practical."
+-        description={service.shortDescription}
+-        primaryLabel="Enquire about this service"
+-        primaryHref="/contact"
+-        secondaryLabel={`Back to ${parentLabel}`}
+-        secondaryHref={parentHref}
+-      />
+-      <section className="page-section section-container service-detail-layout">
+-        <div>
+-          {service.heroImageUrl ? (
+-            <div className="service-detail-image">
+-              <Image
+-                src={service.heroImageUrl}
+-                alt={`${service.name} service`}
+-                width={900}
+-                height={520}
+-                unoptimized
+-              />
+-            </div>
+-          ) : null}
+-          <span className="section-kicker">HOW WE APPROACH IT</span>
+-          <h2>
+-            Start with your <span>requirements.</span>
+-          </h2>
+-          <p className="service-detail-intro">{service.description}</p>
+-          <div className="service-detail-points">
+-            <div>
+-              <CheckCircle2 size={18} />
+-              <span>Understand the requirement and current situation.</span>
+-            </div>
+-            <div>
+-              <CheckCircle2 size={18} />
+-              <span>Discuss practical options and expected scope.</span>
+-            </div>
+-            <div>
+-              <CheckCircle2 size={18} />
+-              <span>
+-                Confirm availability and any quotation before work begins.
+-              </span>
+-            </div>
+-          </div>
+-        </div>
+-        <aside className="service-detail-aside glass-card">
+-          <span className="section-kicker">NEXT STEP</span>
+-          <h3>Let&apos;s understand what you need.</h3>
+-          <p>
+-            Send an enquiry with a little context. We can then confirm whether
+-            the service is suitable and discuss the way forward.
+-          </p>
+-          {service.priceLabel || service.startingPrice ? (
+-            <p className="service-price-note">
+-              {service.priceLabel ||
+-                `Starting from R${service.startingPrice?.toString()}`}
+-            </p>
+-          ) : null}
+-          <Link className="button button-primary" href="/contact">
+-            Make an enquiry <ArrowUpRight size={17} />
+-          </Link>
+-          <Link className="service-back-link" href={parentHref}>
+-            <ArrowLeft size={15} /> Browse {parentLabel}
+-          </Link>
+-        </aside>
+-      </section>
+-      <section className="service-disclaimer section-container">
+-        <p>
+-          Service availability, scope, pricing and delivery timeframes are
+-          confirmed individually. No outcome is guaranteed until requirements
+-          have been reviewed and agreed.
+-        </p>
+-      </section>
+-    </>
+-  );
+-}
++import type { Metadata } from "next";
++import { notFound } from "next/navigation";
++import Link from "next/link";
++import Image from "next/image";
++import { ArrowLeft, ArrowUpRight, CheckCircle2 } from "lucide-react";
++import { PageHero } from "@/components/site/page-hero";
++import { prisma } from "@/lib/prisma";
++
++export const dynamic = "force-dynamic";
++
++type ServiceParams = { params: Promise<{ slug: string }> };
++
++async function findPublicService(slug: string) {
++  return prisma.service.findFirst({
++    where: {
++      slug,
++      status: "PUBLISHED",
++      isVisible: true,
++      deletedAt: null,
++      category: { active: true },
++    },
++    include: { category: true },
++  });
++}
++
++export async function generateMetadata({
++  params,
++}: ServiceParams): Promise<Metadata> {
++  const { slug } = await params;
++  const service = await findPublicService(slug);
++  if (!service) return { title: "Service not found | Arkyl Ventures" };
++  return {
++    title: service.seoTitle || `${service.name} | Arkyl Ventures`,
++    description: service.seoDescription || service.shortDescription,
++  };
++}
++
++export default async function ServiceDetailPage({ params }: ServiceParams) {
++  const { slug } = await params;
++  const service = await findPublicService(slug);
++  if (!service) notFound();
++  const parentHref =
++    service.category.slug === "technology-it"
++      ? "/technology-it"
++      : service.category.slug === "business-services"
++        ? "/business-services"
++        : `/services/category/${service.category.slug}`;
++  const parentLabel = service.category.name;
++  return (
++    <>
++      <PageHero
++        eyebrow={parentLabel.toUpperCase()}
++        variant="split"
++        visual={service.slug.includes("web") ? "web" : service.slug.includes("software") || service.slug.includes("development") ? "software" : service.category.slug === "technology-it" ? "technology" : "business"}
++        breadcrumbs={[{ label: "Services", href: "/services" }, { label: parentLabel, href: parentHref }, { label: service.name }]}
++        title={service.name}
++        accent="made practical."
++        description={service.shortDescription}
++        primaryLabel="Enquire about this service"
++        primaryHref="/contact"
++        secondaryLabel={`Back to ${parentLabel}`}
++        secondaryHref={parentHref}
++      />
++      <section className="page-section section-container service-detail-layout">
++        <div>
++          {service.heroImageUrl ? (
++            <div className="service-detail-image">
++              <Image
++                src={service.heroImageUrl}
++                alt={`${service.name} service`}
++                width={900}
++                height={520}
++                unoptimized
++              />
++            </div>
++          ) : null}
++          <span className="section-kicker">HOW WE APPROACH IT</span>
++          <h2>
++            Start with your <span>requirements.</span>
++          </h2>
++          <p className="service-detail-intro">{service.description}</p>
++          <div className="service-detail-points">
++            <div>
++              <CheckCircle2 size={18} />
++              <span>Understand the requirement and current situation.</span>
++            </div>
++            <div>
++              <CheckCircle2 size={18} />
++              <span>Discuss practical options and expected scope.</span>
++            </div>
++            <div>
++              <CheckCircle2 size={18} />
++              <span>
++                Confirm availability and any quotation before work begins.
++              </span>
++            </div>
++          </div>
++        </div>
++        <aside className="service-detail-aside glass-card">
++          <span className="section-kicker">NEXT STEP</span>
++          <h3>Let&apos;s understand what you need.</h3>
++          <p>
++            Send an enquiry with a little context. We can then confirm whether
++            the service is suitable and discuss the way forward.
++          </p>
++          {service.priceLabel || service.startingPrice ? (
++            <p className="service-price-note">
++              {service.priceLabel ||
++                `Starting from R${service.startingPrice?.toString()}`}
++            </p>
++          ) : null}
++          <Link className="button button-primary" href="/contact">
++            Make an enquiry <ArrowUpRight size={17} />
++          </Link>
++          <Link className="service-back-link" href={parentHref}>
++            <ArrowLeft size={15} /> Browse {parentLabel}
++          </Link>
++        </aside>
++      </section>
++      <section className="service-disclaimer section-container">
++        <p>
++          Service availability, scope, pricing and delivery timeframes are
++          confirmed individually. No outcome is guaranteed until requirements
++          have been reviewed and agreed.
++        </p>
++      </section>
++    </>
++  );
++}
+diff --git a/src/app/(site)/services/category/[slug]/page.tsx b/src/app/(site)/services/category/[slug]/page.tsx
+index 722486bd8e390e1748a023a7526cbc8fdbe06169..61336a68c113f970f2844121dab0b64af8f21c2d 100644
+--- a/src/app/(site)/services/category/[slug]/page.tsx
++++ b/src/app/(site)/services/category/[slug]/page.tsx
+@@ -1,34 +1,34 @@
+-import type { Metadata } from "next";
+-import Link from "next/link";
+-import { notFound } from "next/navigation";
+-import { ArrowUpRight } from "lucide-react";
+-import { PageHero } from "@/components/site/page-hero";
+-import { ContentCard } from "@/components/site/content-card";
+-import { getServiceIcon } from "@/components/site/service-icon";
+-import { prisma } from "@/lib/prisma";
+-
+-type CategoryParams = { params: Promise<{ slug: string }> };
+-export const dynamic = "force-dynamic";
+-
+-async function findPublicCategory(slug: string) {
+-  return prisma.serviceCategory.findFirst({
+-    where: { slug, active: true, services: { some: { status: "PUBLISHED", isVisible: true, deletedAt: null } } },
+-    include: { services: { where: { status: "PUBLISHED", isVisible: true, deletedAt: null }, orderBy: [{ featured: "desc" }, { sortOrder: "asc" }, { name: "asc" }] } },
+-  });
+-}
+-
+-export async function generateMetadata({ params }: CategoryParams): Promise<Metadata> {
+-  const { slug } = await params;
+-  const category = await findPublicCategory(slug);
+-  return category ? { title: `${category.name} | Arkyl Ventures`, description: category.description || `Explore ${category.name} services from Arkyl Ventures.` } : { title: "Service category not found | Arkyl Ventures" };
+-}
+-
+-export default async function ServiceCategoryPage({ params }: CategoryParams) {
+-  const { slug } = await params;
+-  const category = await findPublicCategory(slug);
+-  if (!category) notFound();
+-  return <>
+-    <PageHero eyebrow="SERVICE CATEGORY" title={category.name} accent="made practical." description={category.description || `Explore the ${category.name} services currently offered by Arkyl Ventures.`} primaryLabel="Discuss your requirements" primaryHref="/contact" secondaryLabel="All services" secondaryHref="/services" />
+-    <section className="page-section section-container"><div className="page-section-heading"><span className="section-kicker">AVAILABLE SERVICES</span><h2>Explore this <span>service category.</span></h2></div><div className="content-card-grid">{category.services.map((service, index) => <ContentCard key={service.id} number={String(index + 1).padStart(2, "0")} icon={getServiceIcon(service.icon)} title={service.name} description={service.shortDescription} href={`/services/${service.slug}`} />)}</div><p className="service-category-footer"><Link className="text-link" href="/services">Browse all service categories <ArrowUpRight size={15} /></Link></p></section>
+-  </>;
+-}
++import type { Metadata } from "next";
++import Link from "next/link";
++import { notFound } from "next/navigation";
++import { ArrowUpRight } from "lucide-react";
++import { PageHero } from "@/components/site/page-hero";
++import { ContentCard } from "@/components/site/content-card";
++import { getServiceIcon } from "@/components/site/service-icon";
++import { prisma } from "@/lib/prisma";
++
++type CategoryParams = { params: Promise<{ slug: string }> };
++export const dynamic = "force-dynamic";
++
++async function findPublicCategory(slug: string) {
++  return prisma.serviceCategory.findFirst({
++    where: { slug, active: true, services: { some: { status: "PUBLISHED", isVisible: true, deletedAt: null } } },
++    include: { services: { where: { status: "PUBLISHED", isVisible: true, deletedAt: null }, orderBy: [{ featured: "desc" }, { sortOrder: "asc" }, { name: "asc" }] } },
++  });
++}
++
++export async function generateMetadata({ params }: CategoryParams): Promise<Metadata> {
++  const { slug } = await params;
++  const category = await findPublicCategory(slug);
++  return category ? { title: `${category.name} | Arkyl Ventures`, description: category.description || `Explore ${category.name} services from Arkyl Ventures.` } : { title: "Service category not found | Arkyl Ventures" };
++}
++
++export default async function ServiceCategoryPage({ params }: CategoryParams) {
++  const { slug } = await params;
++  const category = await findPublicCategory(slug);
++  if (!category) notFound();
++  return <>
++    <PageHero eyebrow="SERVICE CATEGORY" variant="listing" visual={category.slug === "technology-it" ? "technology" : "business"} breadcrumbs={[{ label: "Services", href: "/services" }, { label: category.name }]} title={category.name} accent="made practical." description={category.description || `Explore the ${category.name} services currently offered by Arkyl Ventures.`} primaryLabel="Discuss your requirements" primaryHref="/contact" secondaryLabel="All services" secondaryHref="/services" />
++    <section className="page-section section-container"><div className="page-section-heading"><span className="section-kicker">AVAILABLE SERVICES</span><h2>Explore this <span>service category.</span></h2></div><div className="content-card-grid">{category.services.map((service, index) => <ContentCard key={service.id} number={String(index + 1).padStart(2, "0")} icon={getServiceIcon(service.icon)} title={service.name} description={service.shortDescription} href={`/services/${service.slug}`} />)}</div><p className="service-category-footer"><Link className="text-link" href="/services">Browse all service categories <ArrowUpRight size={15} /></Link></p></section>
++  </>;
++}
+diff --git a/src/app/(site)/services/page.tsx b/src/app/(site)/services/page.tsx
+index 4ea239ad0645903e275f75071f91e0f154820d7f..70cbe2339f3181bf0165cbd79a5aedf70acdce43 100644
+--- a/src/app/(site)/services/page.tsx
++++ b/src/app/(site)/services/page.tsx
+@@ -1,84 +1,86 @@
+-import Link from "next/link";
+-import { ArrowUpRight } from "lucide-react";
+-import { PageHero } from "@/components/site/page-hero";
+-import { ContentCard } from "@/components/site/content-card";
+-import { getServiceIcon } from "@/components/site/service-icon";
+-import { prisma } from "@/lib/prisma";
+-
+-export const dynamic = "force-dynamic";
+-export const metadata = {
+-  title: "Our Services | Arkyl Ventures",
+-  description: "Browse the services currently offered by Arkyl Ventures.",
+-};
+-
+-export default async function ServicesDirectoryPage() {
+-  const categories = await prisma.serviceCategory.findMany({
+-    where: {
+-      active: true,
+-      services: {
+-        some: { status: "PUBLISHED", isVisible: true, deletedAt: null },
+-      },
+-    },
+-    include: {
+-      services: {
+-        where: { status: "PUBLISHED", isVisible: true, deletedAt: null },
+-        orderBy: [{ featured: "desc" }, { sortOrder: "asc" }, { name: "asc" }],
+-      },
+-    },
+-    orderBy: [{ sortOrder: "asc" }, { name: "asc" }],
+-  });
+-
+-  return (
+-    <>
+-      <PageHero
+-        eyebrow="ARKYL SERVICE DIRECTORY"
+-        title="Practical support for"
+-        accent="what comes next."
+-        description="Explore the service areas currently offered by Arkyl Ventures. New categories and services can be introduced as the business grows."
+-        primaryLabel="Discuss your needs"
+-        primaryHref="/contact"
+-        secondaryLabel="About Arkyl"
+-        secondaryHref="/about"
+-      />
+-      <section className="page-section section-container">
+-        {categories.length ? (
+-          categories.map((category) => (
+-            <div className="service-directory-section" key={category.id}>
+-              <div className="page-section-heading">
+-                <span className="section-kicker">SERVICE CATEGORY</span>
+-                <h2>{category.name}</h2>
+-                {category.description ? <p>{category.description}</p> : null}
+-                <Link
+-                  className="text-link"
+-                  href={`/services/category/${category.slug}`}
+-                >
+-                  View this category <ArrowUpRight size={15} />
+-                </Link>
+-              </div>
+-              <div className="content-card-grid">
+-                {category.services.slice(0, 6).map((service, index) => (
+-                  <ContentCard
+-                    key={service.id}
+-                    number={String(index + 1).padStart(2, "0")}
+-                    icon={getServiceIcon(service.icon)}
+-                    title={service.name}
+-                    description={service.shortDescription}
+-                    href={`/services/${service.slug}`}
+-                  />
+-                ))}
+-              </div>
+-            </div>
+-          ))
+-        ) : (
+-          <div className="service-empty-state">
+-            <h3>Our service catalogue is being updated.</h3>
+-            <p>Contact us and tell us what you need help with.</p>
+-            <Link className="button button-primary" href="/contact">
+-              Contact Arkyl Ventures <ArrowUpRight size={16} />
+-            </Link>
+-          </div>
+-        )}
+-      </section>
+-    </>
+-  );
+-}
++import Link from "next/link";
++import { ArrowUpRight } from "lucide-react";
++import { PageHero } from "@/components/site/page-hero";
++import { ContentCard } from "@/components/site/content-card";
++import { getServiceIcon } from "@/components/site/service-icon";
++import { prisma } from "@/lib/prisma";
++
++export const dynamic = "force-dynamic";
++export const metadata = {
++  title: "Our Services | Arkyl Ventures",
++  description: "Browse the services currently offered by Arkyl Ventures.",
++};
++
++export default async function ServicesDirectoryPage() {
++  const categories = await prisma.serviceCategory.findMany({
++    where: {
++      active: true,
++      services: {
++        some: { status: "PUBLISHED", isVisible: true, deletedAt: null },
++      },
++    },
++    include: {
++      services: {
++        where: { status: "PUBLISHED", isVisible: true, deletedAt: null },
++        orderBy: [{ featured: "desc" }, { sortOrder: "asc" }, { name: "asc" }],
++      },
++    },
++    orderBy: [{ sortOrder: "asc" }, { name: "asc" }],
++  });
++
++  return (
++    <>
++      <PageHero
++        eyebrow="ARKYL SERVICE DIRECTORY"
++        variant="listing"
++        visual="company"
++        title="Practical support for"
++        accent="what comes next."
++        description="Explore the service areas currently offered by Arkyl Ventures. New categories and services can be introduced as the business grows."
++        primaryLabel="Discuss your needs"
++        primaryHref="/contact"
++        secondaryLabel="About Arkyl"
++        secondaryHref="/about"
++      />
++      <section className="page-section section-container">
++        {categories.length ? (
++          categories.map((category) => (
++            <div className="service-directory-section" key={category.id}>
++              <div className="page-section-heading">
++                <span className="section-kicker">SERVICE CATEGORY</span>
++                <h2>{category.name}</h2>
++                {category.description ? <p>{category.description}</p> : null}
++                <Link
++                  className="text-link"
++                  href={`/services/category/${category.slug}`}
++                >
++                  View this category <ArrowUpRight size={15} />
++                </Link>
++              </div>
++              <div className="content-card-grid">
++                {category.services.slice(0, 6).map((service, index) => (
++                  <ContentCard
++                    key={service.id}
++                    number={String(index + 1).padStart(2, "0")}
++                    icon={getServiceIcon(service.icon)}
++                    title={service.name}
++                    description={service.shortDescription}
++                    href={`/services/${service.slug}`}
++                  />
++                ))}
++              </div>
++            </div>
++          ))
++        ) : (
++          <div className="service-empty-state">
++            <h3>Our service catalogue is being updated.</h3>
++            <p>Contact us and tell us what you need help with.</p>
++            <Link className="button button-primary" href="/contact">
++              Contact Arkyl Ventures <ArrowUpRight size={16} />
++            </Link>
++          </div>
++        )}
++      </section>
++    </>
++  );
++}
+diff --git a/src/app/(site)/shop/[category]/page.tsx b/src/app/(site)/shop/[category]/page.tsx
+index 8e4e743d8de7a2b02f1c4122b1d3c1d6c1a817c3..73b08cd3baf08e260f309e7e88fbafc0db6eabf7 100644
+--- a/src/app/(site)/shop/[category]/page.tsx
++++ b/src/app/(site)/shop/[category]/page.tsx
+@@ -1,59 +1,62 @@
+-import { notFound } from "next/navigation";
+-import Link from "next/link";
+-import { ArrowUpRight, PackageSearch } from "lucide-react";
+-import { PageHero } from "@/components/site/page-hero";
+-import { shopCategories } from "@/data/public-content";
+-
+-export function generateStaticParams() {
+-  return shopCategories.map((category) => ({ category: category.slug }));
+-}
+-
+-export default async function ShopCategoryPage({
+-  params,
+-}: {
+-  params: Promise<{ category: string }>;
+-}) {
+-  const { category: slug } = await params;
+-  const category = shopCategories.find((item) => item.slug === slug);
+-  if (!category) notFound();
+-  return (
+-    <>
+-      <PageHero
+-        eyebrow="ARKYL SHOP / CATEGORY"
+-        title={category.title}
+-        accent="at Arkyl."
+-        description={category.description}
+-        primaryLabel="Ask about availability"
+-        primaryHref="/contact"
+-        secondaryLabel="All shop categories"
+-        secondaryHref="/shop"
+-      />
+-      <section className="page-section section-container">
+-        <div className="page-section-heading">
+-          <span className="section-kicker">CATEGORY OVERVIEW</span>
+-          <h2>
+-            Choose with <span>confidence.</span>
+-          </h2>
+-          <p>{category.detail}</p>
+-        </div>
+-        <div className="category-empty-state glass-card">
+-          <span className="category-empty-icon">
+-            <PackageSearch size={27} />
+-          </span>
+-          <div>
+-            <span className="shop-label">PRODUCTS WILL APPEAR HERE</span>
+-            <h3>This category does not have published product listings yet.</h3>
+-            <p>
+-              When products are added and published, they will be displayed here
+-              with their images, prices, specifications and availability
+-              information.
+-            </p>
+-            <Link className="text-link" href="/contact">
+-              Enquire about this category <ArrowUpRight size={16} />
+-            </Link>
+-          </div>
+-        </div>
+-      </section>
+-    </>
+-  );
+-}
++import { notFound } from "next/navigation";
++import Link from "next/link";
++import { ArrowUpRight, PackageSearch } from "lucide-react";
++import { PageHero } from "@/components/site/page-hero";
++import { shopCategories } from "@/data/public-content";
++
++export function generateStaticParams() {
++  return shopCategories.map((category) => ({ category: category.slug }));
++}
++
++export default async function ShopCategoryPage({
++  params,
++}: {
++  params: Promise<{ category: string }>;
++}) {
++  const { category: slug } = await params;
++  const category = shopCategories.find((item) => item.slug === slug);
++  if (!category) notFound();
++  return (
++    <>
++      <PageHero
++        eyebrow="ARKYL SHOP / CATEGORY"
++        variant="listing"
++        visual="shop"
++        breadcrumbs={[{ label: "Shop", href: "/shop" }, { label: category.title }]}
++        title={category.title}
++        accent="at Arkyl."
++        description={category.description}
++        primaryLabel="Ask about availability"
++        primaryHref="/contact"
++        secondaryLabel="All shop categories"
++        secondaryHref="/shop"
++      />
++      <section className="page-section section-container">
++        <div className="page-section-heading">
++          <span className="section-kicker">CATEGORY OVERVIEW</span>
++          <h2>
++            Choose with <span>confidence.</span>
++          </h2>
++          <p>{category.detail}</p>
++        </div>
++        <div className="category-empty-state glass-card">
++          <span className="category-empty-icon">
++            <PackageSearch size={27} />
++          </span>
++          <div>
++            <span className="shop-label">PRODUCTS WILL APPEAR HERE</span>
++            <h3>This category does not have published product listings yet.</h3>
++            <p>
++              When products are added and published, they will be displayed here
++              with their images, prices, specifications and availability
++              information.
++            </p>
++            <Link className="text-link" href="/contact">
++              Enquire about this category <ArrowUpRight size={16} />
++            </Link>
++          </div>
++        </div>
++      </section>
++    </>
++  );
++}
+diff --git a/src/app/(site)/shop/page.tsx b/src/app/(site)/shop/page.tsx
+index 133ff76bbb2e19c0948f3e07daf96e6cd2ad0f10..5feb49c39dc9d0fec65033d9b639c1794c3431b6 100644
+--- a/src/app/(site)/shop/page.tsx
++++ b/src/app/(site)/shop/page.tsx
+@@ -1,81 +1,83 @@
+-import Link from "next/link";
+-import { ArrowUpRight, ShoppingBag } from "lucide-react";
+-import { PageHero } from "@/components/site/page-hero";
+-import { ContentCard } from "@/components/site/content-card";
+-import { shopCategories } from "@/data/public-content";
+-
+-export const metadata = {
+-  title: "Shop | Arkyl Ventures",
+-  description:
+-    "Explore technology, smartphones, home appliances and furniture categories at Arkyl Ventures.",
+-};
+-
+-export default function ShopPage() {
+-  return (
+-    <>
+-      <PageHero
+-        eyebrow="THE ARKYL SHOP"
+-        title="Useful products."
+-        accent="Considered choices."
+-        description="Explore the product areas Arkyl Ventures is building. Product availability and listings will appear as items are added and published to the catalogue."
+-        primaryLabel="Explore technology"
+-        primaryHref="/shop/technology"
+-        secondaryLabel="Ask about a product"
+-        secondaryHref="/contact"
+-      />
+-      <section className="page-section section-container">
+-        <div className="page-section-heading">
+-          <span className="section-kicker">SHOP BY CATEGORY</span>
+-          <h2>
+-            Find the right <span>place to start.</span>
+-          </h2>
+-          <p>
+-            Our category structure is designed to grow beyond technology as new
+-            product ranges become available.
+-          </p>
+-        </div>
+-        <div className="content-card-grid shop-category-grid">
+-          {shopCategories.map((category, index) => (
+-            <ContentCard
+-              key={category.slug}
+-              number={String(index + 1).padStart(2, "0")}
+-              icon={category.icon}
+-              title={category.title}
+-              description={category.description}
+-              href={`/shop/${category.slug}`}
+-              linkLabel="Explore category"
+-            />
+-          ))}
+-        </div>
+-        <div className="shop-catalogue-note">
+-          <ShoppingBag size={21} />
+-          <div>
+-            <strong>Catalogue availability</strong>
+-            <p>
+-              Only products that have been added and published will be presented
+-              as available for purchase. No sample listings or placeholder
+-              prices are shown.
+-            </p>
+-          </div>
+-        </div>
+-      </section>
+-      <section className="page-callout section-container">
+-        <div>
+-          <span className="section-kicker">
+-            LOOKING FOR SOMETHING SPECIFIC?
+-          </span>
+-          <h2>
+-            Ask us about a <span>product.</span>
+-          </h2>
+-          <p>
+-            Tell us what you are looking for and we can discuss availability or
+-            future sourcing options.
+-          </p>
+-        </div>
+-        <Link className="button button-primary" href="/contact">
+-          Send an enquiry <ArrowUpRight size={17} />
+-        </Link>
+-      </section>
+-    </>
+-  );
+-}
++import Link from "next/link";
++import { ArrowUpRight, ShoppingBag } from "lucide-react";
++import { PageHero } from "@/components/site/page-hero";
++import { ContentCard } from "@/components/site/content-card";
++import { shopCategories } from "@/data/public-content";
++
++export const metadata = {
++  title: "Shop | Arkyl Ventures",
++  description:
++    "Explore technology, smartphones, home appliances and furniture categories at Arkyl Ventures.",
++};
++
++export default function ShopPage() {
++  return (
++    <>
++      <PageHero
++        eyebrow="THE ARKYL SHOP"
++        variant="listing"
++        visual="shop"
++        title="Useful products."
++        accent="Considered choices."
++        description="Explore the product areas Arkyl Ventures is building. Product availability and listings will appear as items are added and published to the catalogue."
++        primaryLabel="Explore technology"
++        primaryHref="/shop/technology"
++        secondaryLabel="Ask about a product"
++        secondaryHref="/contact"
++      />
++      <section className="page-section section-container">
++        <div className="page-section-heading">
++          <span className="section-kicker">SHOP BY CATEGORY</span>
++          <h2>
++            Find the right <span>place to start.</span>
++          </h2>
++          <p>
++            Our category structure is designed to grow beyond technology as new
++            product ranges become available.
++          </p>
++        </div>
++        <div className="content-card-grid shop-category-grid">
++          {shopCategories.map((category, index) => (
++            <ContentCard
++              key={category.slug}
++              number={String(index + 1).padStart(2, "0")}
++              icon={category.icon}
++              title={category.title}
++              description={category.description}
++              href={`/shop/${category.slug}`}
++              linkLabel="Explore category"
++            />
++          ))}
++        </div>
++        <div className="shop-catalogue-note">
++          <ShoppingBag size={21} />
++          <div>
++            <strong>Catalogue availability</strong>
++            <p>
++              Only products that have been added and published will be presented
++              as available for purchase. No sample listings or placeholder
++              prices are shown.
++            </p>
++          </div>
++        </div>
++      </section>
++      <section className="page-callout section-container">
++        <div>
++          <span className="section-kicker">
++            LOOKING FOR SOMETHING SPECIFIC?
++          </span>
++          <h2>
++            Ask us about a <span>product.</span>
++          </h2>
++          <p>
++            Tell us what you are looking for and we can discuss availability or
++            future sourcing options.
++          </p>
++        </div>
++        <Link className="button button-primary" href="/contact">
++          Send an enquiry <ArrowUpRight size={17} />
++        </Link>
++      </section>
++    </>
++  );
++}
+diff --git a/src/app/(site)/technology-it/page.tsx b/src/app/(site)/technology-it/page.tsx
+index b76866ba56516eff3e5646248d6b593772bef658..90d85855405f1aac1ded4010f5b70c6572c11531 100644
+--- a/src/app/(site)/technology-it/page.tsx
++++ b/src/app/(site)/technology-it/page.tsx
+@@ -1,89 +1,91 @@
+-import Link from "next/link";
+-import { ArrowUpRight } from "lucide-react";
+-import { PageHero } from "@/components/site/page-hero";
+-import { ContentCard } from "@/components/site/content-card";
+-import { getServiceIcon } from "@/components/site/service-icon";
+-import { prisma } from "@/lib/prisma";
+-
+-export const dynamic = "force-dynamic";
+-export const metadata = {
+-  title: "Technology & IT Services | Arkyl Ventures",
+-  description:
+-    "Explore IT support, repairs, networking, website development and custom digital solutions from Arkyl Ventures.",
+-};
+-
+-export default async function TechnologyPage() {
+-  const category = await prisma.serviceCategory.findFirst({
+-    where: { slug: "technology-it", active: true },
+-    include: {
+-      services: {
+-        where: { status: "PUBLISHED", isVisible: true, deletedAt: null },
+-        orderBy: [{ featured: "desc" }, { sortOrder: "asc" }, { name: "asc" }],
+-      },
+-    },
+-  });
+-  const services = category?.services ?? [];
+-  return (
+-    <>
+-      <PageHero
+-        eyebrow="TECHNOLOGY & IT"
+-        title="Technology that"
+-        accent="works for you."
+-        description="From everyday technical support to websites, software and connected business tools, explore practical technology services shaped around your requirements."
+-        primaryLabel="Discuss your requirements"
+-        primaryHref="/contact"
+-        secondaryLabel="View the shop"
+-        secondaryHref="/shop/technology"
+-      />
+-      <section className="page-section section-container">
+-        <div className="page-section-heading">
+-          <span className="section-kicker">OUR TECHNOLOGY SERVICES</span>
+-          <h2>
+-            Support for the tools <span>you depend on.</span>
+-          </h2>
+-          <p>
+-            Explore the areas where we can assist. The exact scope, availability
+-            and quotation are confirmed after we understand your requirements.
+-          </p>
+-        </div>
+-        {services.length ? (
+-          <div className="content-card-grid">
+-            {services.map((service, index) => (
+-              <ContentCard
+-                key={service.id}
+-                number={String(index + 1).padStart(2, "0")}
+-                icon={getServiceIcon(service.icon)}
+-                title={service.name}
+-                description={service.shortDescription}
+-                href={`/services/${service.slug}`}
+-              />
+-            ))}
+-          </div>
+-        ) : (
+-          <div className="service-empty-state">
+-            <h3>Technology services are being updated.</h3>
+-            <p>Please contact us to discuss your requirements.</p>
+-            <Link className="button button-primary" href="/contact">
+-              Contact Arkyl Ventures <ArrowUpRight size={16} />
+-            </Link>
+-          </div>
+-        )}
+-      </section>
+-      <section className="page-callout section-container">
+-        <div>
+-          <span className="section-kicker">NOT SURE WHERE TO START?</span>
+-          <h2>
+-            Tell us what is <span>not working.</span>
+-          </h2>
+-          <p>
+-            Share the challenge or outcome you have in mind. We can help
+-            identify a sensible next step.
+-          </p>
+-        </div>
+-        <Link className="button button-primary" href="/contact">
+-          Make an enquiry <ArrowUpRight size={17} />
+-        </Link>
+-      </section>
+-    </>
+-  );
+-}
++import Link from "next/link";
++import { ArrowUpRight } from "lucide-react";
++import { PageHero } from "@/components/site/page-hero";
++import { ContentCard } from "@/components/site/content-card";
++import { getServiceIcon } from "@/components/site/service-icon";
++import { prisma } from "@/lib/prisma";
++
++export const dynamic = "force-dynamic";
++export const metadata = {
++  title: "Technology & IT Services | Arkyl Ventures",
++  description:
++    "Explore IT support, repairs, networking, website development and custom digital solutions from Arkyl Ventures.",
++};
++
++export default async function TechnologyPage() {
++  const category = await prisma.serviceCategory.findFirst({
++    where: { slug: "technology-it", active: true },
++    include: {
++      services: {
++        where: { status: "PUBLISHED", isVisible: true, deletedAt: null },
++        orderBy: [{ featured: "desc" }, { sortOrder: "asc" }, { name: "asc" }],
++      },
++    },
++  });
++  const services = category?.services ?? [];
++  return (
++    <>
++      <PageHero
++        eyebrow="TECHNOLOGY & IT"
++        variant="split"
++        visual="technology"
++        title="Technology that"
++        accent="works for you."
++        description="From everyday technical support to websites, software and connected business tools, explore practical technology services shaped around your requirements."
++        primaryLabel="Discuss your requirements"
++        primaryHref="/contact"
++        secondaryLabel="View the shop"
++        secondaryHref="/shop/technology"
++      />
++      <section className="page-section section-container">
++        <div className="page-section-heading">
++          <span className="section-kicker">OUR TECHNOLOGY SERVICES</span>
++          <h2>
++            Support for the tools <span>you depend on.</span>
++          </h2>
++          <p>
++            Explore the areas where we can assist. The exact scope, availability
++            and quotation are confirmed after we understand your requirements.
++          </p>
++        </div>
++        {services.length ? (
++          <div className="content-card-grid">
++            {services.map((service, index) => (
++              <ContentCard
++                key={service.id}
++                number={String(index + 1).padStart(2, "0")}
++                icon={getServiceIcon(service.icon)}
++                title={service.name}
++                description={service.shortDescription}
++                href={`/services/${service.slug}`}
++              />
++            ))}
++          </div>
++        ) : (
++          <div className="service-empty-state">
++            <h3>Technology services are being updated.</h3>
++            <p>Please contact us to discuss your requirements.</p>
++            <Link className="button button-primary" href="/contact">
++              Contact Arkyl Ventures <ArrowUpRight size={16} />
++            </Link>
++          </div>
++        )}
++      </section>
++      <section className="page-callout section-container">
++        <div>
++          <span className="section-kicker">NOT SURE WHERE TO START?</span>
++          <h2>
++            Tell us what is <span>not working.</span>
++          </h2>
++          <p>
++            Share the challenge or outcome you have in mind. We can help
++            identify a sensible next step.
++          </p>
++        </div>
++        <Link className="button button-primary" href="/contact">
++          Make an enquiry <ArrowUpRight size={17} />
++        </Link>
++      </section>
++    </>
++  );
++}
+diff --git a/src/app/(site)/terms/page.tsx b/src/app/(site)/terms/page.tsx
+index 8dac684d7100bdca9776f81764de58ba33b25dfd..3e7e8925e36bd83fc1fc565f4c57de5887ffcece 100644
+--- a/src/app/(site)/terms/page.tsx
++++ b/src/app/(site)/terms/page.tsx
+@@ -1,10 +1,10 @@
+-import { PageHero } from "@/components/site/page-hero";
+-
+-export const metadata = { title: "Terms & Conditions | Arkyl Ventures", description: "Terms information for the Arkyl Ventures website." };
+-
+-export default function TermsPage() {
+-  return <>
+-    <PageHero eyebrow="INFORMATION" title="Clear expectations" accent="matter." description="This page is an interim notice. The full terms governing Arkyl Ventures services, product purchases, quotations, delivery, returns and customer accounts are being prepared." />
+-    <section className="page-section section-container policy-content"><div className="policy-notice"><strong>Interim terms notice</strong><p>This page is not a final set of terms and conditions and does not replace a written agreement or a legally reviewed customer policy.</p></div><h2>Service enquiries and quotations</h2><p>Information on this website is general in nature. A service description does not by itself confirm availability, scope, price, delivery time or acceptance of an engagement. These details must be confirmed with Arkyl Ventures before work begins.</p><h2>Products and availability</h2><p>Product listings, prices, stock, condition, warranty information, delivery arrangements and any applicable return terms must be confirmed at the point of sale. No purchase or payment process is enabled by this release.</p><h2>Future updates</h2><p>Before customer accounts, checkout, online payments or formal service applications are activated, the relevant terms will be completed and reviewed for the applicable business activities and South African requirements.</p></section>
+-  </>;
+-}
++import { PageHero } from "@/components/site/page-hero";
++
++export const metadata = { title: "Terms & Conditions | Arkyl Ventures", description: "Terms information for the Arkyl Ventures website." };
++
++export default function TermsPage() {
++  return <>
++    <PageHero eyebrow="INFORMATION" variant="editorial" visual="company" title="Clear expectations" accent="matter." description="This page is an interim notice. The full terms governing Arkyl Ventures services, product purchases, quotations, delivery, returns and customer accounts are being prepared." />
++    <section className="page-section section-container policy-content"><div className="policy-notice"><strong>Interim terms notice</strong><p>This page is not a final set of terms and conditions and does not replace a written agreement or a legally reviewed customer policy.</p></div><h2>Service enquiries and quotations</h2><p>Information on this website is general in nature. A service description does not by itself confirm availability, scope, price, delivery time or acceptance of an engagement. These details must be confirmed with Arkyl Ventures before work begins.</p><h2>Products and availability</h2><p>Product listings, prices, stock, condition, warranty information, delivery arrangements and any applicable return terms must be confirmed at the point of sale. No purchase or payment process is enabled by this release.</p><h2>Future updates</h2><p>Before customer accounts, checkout, online payments or formal service applications are activated, the relevant terms will be completed and reviewed for the applicable business activities and South African requirements.</p></section>
++  </>;
++}
+diff --git a/src/app/globals.css b/src/app/globals.css
+index 7749d0280562b800ebe468901dfe8f0daae8b2ea..4db8481d4f537c976df56057c88e730c6ce8a7b8 100644
+--- a/src/app/globals.css
++++ b/src/app/globals.css
+@@ -3428,4 +3428,98 @@ img {
+         drop-shadow(0 0 12px rgba(80, 245, 189, 0.18));
+ 
+     transition: filter 0.3s ease;
+-}
+\ No newline at end of file
++}
++/* V5 — page-specific interior hero system. The homepage hero remains untouched. */
++.page-hero {
++  position: relative;
++  isolation: isolate;
++  grid-template-columns: minmax(0, 1.02fr) minmax(360px, .98fr);
++  gap: clamp(34px, 5vw, 76px);
++  min-height: 510px;
++  padding-top: 88px;
++  padding-bottom: 78px;
++}
++
++.page-hero-copy { position: relative; z-index: 2; max-width: 720px; }
++.page-hero-copy h1 { max-width: 760px; font-size: clamp(44px, 5.3vw, 70px); line-height: 1.04; }
++.page-hero-copy > p { max-width: 610px; font-size: 14px; line-height: 1.95; }
++.page-hero-aside-wrap { min-width: 0; width: 100%; }
++.page-hero-visual {
++  position: relative;
++  min-height: 370px;
++  width: 100%;
++  overflow: hidden;
++  isolation: isolate;
++  border: 1px solid rgba(111, 210, 177, .24);
++  border-radius: 25px;
++  background: linear-gradient(145deg, rgba(20, 54, 59, .86), rgba(7, 20, 26, .96));
++  box-shadow: 0 28px 85px rgba(0, 0, 0, .24), inset 0 1px rgba(255,255,255,.04);
++}
++.page-hero-visual > img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; opacity: .92; transition: transform .8s cubic-bezier(.2,.7,.2,1); }
++.page-hero-visual:hover > img { transform: scale(1.025); }
++.page-hero-visual::after { content: ""; position: absolute; inset: 0; z-index: 1; pointer-events: none; background: linear-gradient(180deg, rgba(5,17,22,.22), transparent 34%, rgba(5,17,22,.68)); }
++.page-hero-visual-glow { position: absolute; z-index: 0; width: 220px; height: 220px; right: 12%; top: 18%; border-radius: 50%; background: var(--color-accent); opacity: .12; filter: blur(65px); }
++.page-hero-visual-top, .page-hero-visual-caption, .page-hero-visual-index { position: absolute; z-index: 2; }
++.page-hero-visual-top { inset: 22px 24px auto; display: flex; justify-content: space-between; gap: 16px; color: rgba(231,255,246,.74); font-size: 9px; font-weight: 700; letter-spacing: .16em; }
++.page-hero-visual-top span:first-child { display: inline-flex; align-items: center; gap: 9px; }
++.page-hero-visual-top i { width: 6px; height: 6px; border-radius: 50%; background: var(--color-accent); box-shadow: 0 0 12px var(--color-accent); }
++.page-hero-visual-caption { left: 22px; right: 22px; bottom: 22px; display: flex; align-items: center; gap: 13px; padding: 15px 17px; border: 1px solid rgba(197, 238, 222, .18); border-radius: 15px; background: rgba(8, 25, 30, .76); backdrop-filter: blur(16px); -webkit-backdrop-filter: blur(16px); }
++.page-hero-visual-icon { width: 38px; height: 38px; display: grid; place-items: center; flex: 0 0 auto; border: 1px solid rgba(80,245,189,.3); border-radius: 11px; color: var(--color-accent); background: rgba(80,245,189,.08); }
++.page-hero-visual-caption > div { display: grid; gap: 4px; min-width: 0; flex: 1; }
++.page-hero-visual-caption strong { color: var(--color-text); font-size: 13px; font-weight: 600; }
++.page-hero-visual-caption small { color: var(--color-muted); font-size: 10px; letter-spacing: .03em; }
++.page-hero-visual-caption > svg { color: var(--color-accent); }
++.page-hero-visual-index { top: 50%; right: 13px; color: rgba(225,255,244,.48); font-size: 8px; letter-spacing: .2em; writing-mode: vertical-rl; }
++
++.page-hero--editorial { grid-template-columns: minmax(0, 1fr) 220px; min-height: 390px; gap: 50px; padding-top: 100px; padding-bottom: 85px; }
++.page-hero--editorial .page-hero-copy { max-width: 850px; }
++.page-hero--editorial .page-hero-copy h1 { max-width: 850px; font-size: clamp(48px, 6.2vw, 82px); }
++.page-hero-editorial-note { display: inline-flex; align-items: center; gap: 10px; margin-top: 34px; color: var(--color-muted); font-size: 9px; font-weight: 700; letter-spacing: .18em; }
++.page-hero-editorial-note::before { content: ""; width: 28px; height: 1px; background: var(--color-accent); }
++.page-hero-editorial-mark { justify-self: end; align-self: center; display: grid; justify-items: center; gap: 9px; width: 190px; height: 190px; place-content: center; border: 1px solid rgba(80,245,189,.25); border-radius: 50%; background: radial-gradient(circle, rgba(80,245,189,.1), rgba(12,34,40,.2) 68%); box-shadow: 0 0 80px rgba(80,245,189,.07), inset 0 0 45px rgba(80,245,189,.04); }
++.page-hero-editorial-mark span { color: var(--color-text); font-size: 76px; font-weight: 700; letter-spacing: -.13em; line-height: .9; padding-right: 10px; }
++.page-hero-editorial-mark i { color: var(--color-accent); font-size: 8px; font-style: normal; font-weight: 700; letter-spacing: .2em; }
++
++.page-hero--listing { grid-template-columns: minmax(0, 1fr) auto; align-items: end; min-height: 300px; gap: 35px; padding-top: 72px; padding-bottom: 58px; }
++.page-hero--listing .page-hero-copy { max-width: 900px; }
++.page-hero--listing .page-hero-copy h1 { max-width: 900px; font-size: clamp(42px, 5vw, 62px); }
++.page-hero--listing .page-hero-copy > p { max-width: 720px; margin-top: 16px; }
++.page-hero-listing-mark { display: flex; align-items: center; gap: 13px; padding-bottom: 12px; color: var(--color-muted); font-size: 9px; font-weight: 700; letter-spacing: .18em; white-space: nowrap; }
++.page-hero-listing-mark i { width: 52px; height: 1px; background: linear-gradient(90deg, var(--color-accent), transparent); }
++.page-hero-breadcrumbs { position: absolute; top: 32px; left: 0; display: flex; flex-wrap: wrap; align-items: center; gap: 9px; color: var(--color-muted); font-size: 10px; }
++.page-hero-breadcrumbs a { transition: color .2s ease; }
++.page-hero-breadcrumbs a:hover { color: var(--color-accent); }
++.page-hero-breadcrumbs span { display: inline-flex; align-items: center; gap: 9px; }
++.page-hero-breadcrumbs i { color: var(--color-subtle); font-style: normal; }
++.page-hero-breadcrumbs strong { color: var(--color-text-soft); font-weight: 500; }
++
++@media (max-width: 900px) {
++  .page-hero { grid-template-columns: minmax(0, 1fr) minmax(280px, .85fr); gap: 28px; min-height: 440px; }
++  .page-hero-visual { min-height: 330px; }
++  .page-hero--editorial { grid-template-columns: minmax(0, 1fr) 150px; }
++  .page-hero-editorial-mark { width: 145px; height: 145px; }
++  .page-hero-editorial-mark span { font-size: 58px; }
++}
++@media (max-width: 680px) {
++  .page-hero { display: flex; flex-direction: column; align-items: stretch; gap: 30px; min-height: 0; padding-top: 68px; padding-bottom: 52px; }
++  .page-hero-copy h1 { margin-top: 18px; font-size: clamp(40px, 11vw, 56px); }
++  .page-hero-copy > p { margin-top: 17px; font-size: 13px; line-height: 1.85; }
++  .page-hero-actions { gap: 10px; margin-top: 24px; }
++  .page-hero-actions .button { min-height: 46px; }
++  .page-hero-visual { min-height: 290px; border-radius: 19px; }
++  .page-hero-visual-top { inset: 17px 17px auto; font-size: 8px; }
++  .page-hero-visual-caption { left: 14px; right: 14px; bottom: 14px; padding: 12px; }
++  .page-hero-visual-caption strong { font-size: 12px; }
++  .page-hero-visual-caption small { font-size: 9px; }
++  .page-hero--editorial { gap: 25px; padding-top: 74px; padding-bottom: 54px; }
++  .page-hero--editorial .page-hero-copy h1 { font-size: clamp(43px, 11vw, 60px); }
++  .page-hero-editorial-mark { display: none; }
++  .page-hero-editorial-note { margin-top: 25px; font-size: 8px; }
++  .page-hero--listing { align-items: flex-start; gap: 17px; padding-top: 68px; padding-bottom: 38px; }
++  .page-hero--listing .page-hero-copy h1 { font-size: clamp(39px, 10vw, 52px); }
++  .page-hero-listing-mark { padding-bottom: 0; }
++  .page-hero-breadcrumbs { top: 25px; gap: 7px; font-size: 9px; }
++}
++@media (prefers-reduced-motion: reduce) {
++  .page-hero-visual > img { transition: none; }
++}
+diff --git a/src/components/site/page-hero.tsx b/src/components/site/page-hero.tsx
+index 5473e1fb1f92c9f134c73e213de2cfea60df2cd9..be1ee8a23d8f5dbb9cea6685c0eb12d25e99e3e8 100644
+--- a/src/components/site/page-hero.tsx
++++ b/src/components/site/page-hero.tsx
+@@ -1,63 +1,100 @@
+-import Link from "next/link";
+-import { ArrowUpRight } from "lucide-react";
+-import { ScrollReveal } from "@/components/motion/scroll-reveal";
+-
+-type PageHeroProps = {
+-  eyebrow: string;
+-  title: string;
+-  accent: string;
+-  description: string;
+-  primaryLabel?: string;
+-  primaryHref?: string;
+-  secondaryLabel?: string;
+-  secondaryHref?: string;
+-};
+-
+-export function PageHero({
+-  eyebrow,
+-  title,
+-  accent,
+-  description,
+-  primaryLabel,
+-  primaryHref,
+-  secondaryLabel,
+-  secondaryHref,
+-}: PageHeroProps) {
+-  return (
+-    <section className="page-hero section-container">
+-      <ScrollReveal className="page-hero-copy">
+-        <span className="section-kicker">
+-          <span className="eyebrow-line" />
+-          {eyebrow}
+-        </span>
+-        <h1>
+-          {title} <span>{accent}</span>
+-        </h1>
+-        <p>{description}</p>
+-        {(primaryLabel && primaryHref) || (secondaryLabel && secondaryHref) ? (
+-          <div className="page-hero-actions">
+-            {primaryLabel && primaryHref ? (
+-              <Link className="button button-primary" href={primaryHref}>
+-                {primaryLabel}
+-                <ArrowUpRight size={17} />
+-              </Link>
+-            ) : null}
+-            {secondaryLabel && secondaryHref ? (
+-              <Link className="button button-outline" href={secondaryHref}>
+-                {secondaryLabel}
+-                <ArrowUpRight size={17} />
+-              </Link>
+-            ) : null}
+-          </div>
+-        ) : null}
+-      </ScrollReveal>
+-      <ScrollReveal className="page-hero-aside glass-card" delay={0.12}>
+-        <span className="page-hero-aside-mark">AV</span>
+-        <span className="page-hero-aside-label">ARKYL VENTURES</span>
+-        <strong>Where Possibilities Begin.</strong>
+-        <span className="page-hero-aside-line" />
+-        <small>Technology · Business · Possibility</small>
+-      </ScrollReveal>
+-    </section>
+-  );
+-}
++import Image from "next/image";
++import Link from "next/link";
++import { ArrowUpRight, BriefcaseBusiness, Code2, Compass, Layers3, LifeBuoy, MonitorSmartphone, ShieldCheck, ShoppingBag } from "lucide-react";
++import { ScrollReveal } from "@/components/motion/scroll-reveal";
++
++type HeroVariant = "split" | "editorial" | "listing";
++type HeroVisual = "technology" | "business" | "software" | "web" | "shop" | "portfolio" | "company" | "contact" | "service";
++type Breadcrumb = { label: string; href?: string };
++
++type PageHeroProps = {
++  eyebrow: string;
++  title: string;
++  accent: string;
++  description: string;
++  primaryLabel?: string;
++  primaryHref?: string;
++  secondaryLabel?: string;
++  secondaryHref?: string;
++  variant?: HeroVariant;
++  visual?: HeroVisual;
++  breadcrumbs?: Breadcrumb[];
++};
++
++const visualAssets: Record<HeroVisual, { src: string; alt: string; tag: string; title: string; detail: string }> = {
++  technology: { src: "/images/v5-technology.svg", alt: "Layered technology systems and connected devices", tag: "TECHNOLOGY / 01", title: "Connected capability", detail: "Support · Systems · Devices" },
++  business: { src: "/images/v5-business.svg", alt: "Business planning and operational workflow visual", tag: "BUSINESS / 02", title: "A clearer way forward", detail: "Structure · Support · Growth" },
++  software: { src: "/images/v5-software.svg", alt: "Application interface and software development visual", tag: "SOFTWARE / 03", title: "Built around the work", detail: "Design · Development · Delivery" },
++  web: { src: "/images/v5-web.svg", alt: "Responsive website displayed across desktop and mobile screens", tag: "DIGITAL / 04", title: "Digital experiences", detail: "Web · Content · Experience" },
++  shop: { src: "/images/v5-shop.svg", alt: "Curated product and device catalogue visual", tag: "ARKYL SHOP / 05", title: "Considered choices", detail: "Technology · Home · Everyday" },
++  portfolio: { src: "/images/v5-portfolio.svg", alt: "A curated arrangement of digital project previews", tag: "SELECTED WORK / 06", title: "Ideas made tangible", detail: "Projects · Products · Progress" },
++  company: { src: "/images/v5-company.svg", alt: "Abstract Arkyl Ventures identity and connected business capabilities", tag: "ARKYL VENTURES", title: "One practical partner", detail: "Technology · Business · Possibility" },
++  contact: { src: "/images/v5-contact.svg", alt: "Connected communication channels and enquiry workflow", tag: "LET'S CONNECT", title: "Start a conversation", detail: "Listen · Understand · Respond" },
++  service: { src: "/images/v5-technology.svg", alt: "Technology and business service capability visual", tag: "ARKYL CAPABILITY", title: "Made practical", detail: "Understand · Plan · Deliver" },
++};
++
++const visualIcons: Record<HeroVisual, typeof MonitorSmartphone> = {
++  technology: MonitorSmartphone,
++  business: BriefcaseBusiness,
++  software: Code2,
++  web: Layers3,
++  shop: ShoppingBag,
++  portfolio: Compass,
++  company: ShieldCheck,
++  contact: LifeBuoy,
++  service: Code2,
++};
++
++function HeroVisualPanel({ visual }: { visual: HeroVisual }) {
++  const item = visualAssets[visual];
++  const Icon = visualIcons[visual];
++  return (
++    <div className={`page-hero-visual page-hero-visual--${visual}`} aria-label={item.alt}>
++      <div className="page-hero-visual-glow" />
++      <Image src={item.src} alt="" fill priority={false} sizes="(max-width: 900px) 100vw, 48vw" />
++      <div className="page-hero-visual-top"><span><i /> {item.tag}</span><span>AV / 05</span></div>
++      <div className="page-hero-visual-caption">
++        <span className="page-hero-visual-icon"><Icon size={18} /></span>
++        <div><strong>{item.title}</strong><small>{item.detail}</small></div>
++        <ArrowUpRight size={17} />
++      </div>
++      <span className="page-hero-visual-index">ARKYL / VENTURES</span>
++    </div>
++  );
++}
++
++export function PageHero({
++  eyebrow, title, accent, description, primaryLabel, primaryHref,
++  secondaryLabel, secondaryHref, variant = "split", visual = "company", breadcrumbs,
++}: PageHeroProps) {
++  const hasActions = (primaryLabel && primaryHref) || (secondaryLabel && secondaryHref);
++  return (
++    <section className={`page-hero page-hero--${variant} section-container`}>
++      {breadcrumbs?.length ? (
++        <nav className="page-hero-breadcrumbs" aria-label="Breadcrumb">
++          <Link href="/">Home</Link>
++          {breadcrumbs.map((crumb, index) => (
++            <span key={`${crumb.label}-${index}`}>
++              <i>/</i>{crumb.href ? <Link href={crumb.href}>{crumb.label}</Link> : <strong aria-current="page">{crumb.label}</strong>}
++            </span>
++          ))}
++        </nav>
++      ) : null}
++      <ScrollReveal className="page-hero-copy">
++        <span className="section-kicker"><span className="eyebrow-line" />{eyebrow}</span>
++        <h1>{title} <span>{accent}</span></h1>
++        <p>{description}</p>
++        {hasActions ? (
++          <div className="page-hero-actions">
++            {primaryLabel && primaryHref ? <Link className="button button-primary" href={primaryHref}>{primaryLabel}<ArrowUpRight size={17} /></Link> : null}
++            {secondaryLabel && secondaryHref ? <Link className="button button-outline" href={secondaryHref}>{secondaryLabel}<ArrowUpRight size={17} /></Link> : null}
++          </div>
++        ) : null}
++        {variant === "editorial" ? <span className="page-hero-editorial-note">THOUGHTFUL SUPPORT. PRACTICAL POSSIBILITIES.</span> : null}
++      </ScrollReveal>
++      {variant === "split" ? <ScrollReveal className="page-hero-aside-wrap" delay={0.12}><HeroVisualPanel visual={visual} /></ScrollReveal> : null}
++      {variant === "editorial" ? <div className="page-hero-editorial-mark" aria-hidden="true"><span>AV</span><i>ARKYL VENTURES</i></div> : null}
++      {variant === "listing" ? <div className="page-hero-listing-mark" aria-hidden="true"><span>ARKYL / INDEX</span><i /></div> : null}
++    </section>
++  );
++}

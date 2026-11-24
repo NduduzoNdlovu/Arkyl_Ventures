@@ -50,6 +50,9 @@ export default async function ServiceDetailPage({ params }: ServiceParams) {
     <>
       <PageHero
         eyebrow={parentLabel.toUpperCase()}
+        variant="split"
+        visual={service.slug.includes("web") ? "web" : service.slug.includes("software") || service.slug.includes("development") ? "software" : service.category.slug === "technology-it" ? "technology" : "business"}
+        breadcrumbs={[{ label: "Services", href: "/services" }, { label: parentLabel, href: parentHref }, { label: service.name }]}
         title={service.name}
         accent="made practical."
         description={service.shortDescription}

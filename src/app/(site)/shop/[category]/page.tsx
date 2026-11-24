@@ -20,6 +20,9 @@ export default async function ShopCategoryPage({
     <>
       <PageHero
         eyebrow="ARKYL SHOP / CATEGORY"
+        variant="listing"
+        visual="shop"
+        breadcrumbs={[{ label: "Shop", href: "/shop" }, { label: category.title }]}
         title={category.title}
         accent="at Arkyl."
         description={category.description}

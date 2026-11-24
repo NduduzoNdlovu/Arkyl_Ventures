@@ -19,6 +19,8 @@ export default function ContactPage() {
     <>
       <PageHero
         eyebrow="CONTACT ARKYL VENTURES"
+        variant="editorial"
+        visual="contact"
         title="Tell us what you"
         accent="have in mind."
         description="Whether you need technology support, business assistance or information about a product, start by choosing the area that best describes your enquiry."

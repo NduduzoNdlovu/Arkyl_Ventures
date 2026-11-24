@@ -16,12 +16,6 @@ export function BackgroundEffects() {
             <span className="background-star background-star-seven">✦</span>
       <span className="background-star background-star-eight">✦</span>
 
-            {/* <span className="background-star background-star-one">✦</span>
-      <span className="background-star background-star-two">✦</span>
-
-            <span className="background-star background-star-one">✦</span>
-      <span className="background-star background-star-two">✦</span> */}
-
 
 
     </div>

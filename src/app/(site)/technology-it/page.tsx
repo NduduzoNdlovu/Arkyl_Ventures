@@ -27,6 +27,8 @@ export default async function TechnologyPage() {
     <>
       <PageHero
         eyebrow="TECHNOLOGY & IT"
+        variant="split"
+        visual="technology"
         title="Technology that"
         accent="works for you."
         description="From everyday technical support to websites, software and connected business tools, explore practical technology services shaped around your requirements."
@@ -34,6 +36,7 @@ export default async function TechnologyPage() {
         primaryHref="/contact"
         secondaryLabel="View the shop"
         secondaryHref="/shop/technology"
+         
       />
       <section className="page-section section-container">
         <div className="page-section-heading">

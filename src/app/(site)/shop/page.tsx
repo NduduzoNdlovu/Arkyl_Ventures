@@ -15,6 +15,8 @@ export default function ShopPage() {
     <>
       <PageHero
         eyebrow="THE ARKYL SHOP"
+        variant="listing"
+        visual="shop"
         title="Useful products."
         accent="Considered choices."
         description="Explore the product areas Arkyl Ventures is building. Product availability and listings will appear as items are added and published to the catalogue."
