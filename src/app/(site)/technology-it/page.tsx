@@ -29,6 +29,7 @@ export default async function TechnologyPage() {
         eyebrow="TECHNOLOGY & IT"
         variant="split"
         visual="technology"
+        mindmap="technology"
         title="Technology that"
         accent="works for you."
         description="From everyday technical support to websites, software and connected business tools, explore practical technology services shaped around your requirements."

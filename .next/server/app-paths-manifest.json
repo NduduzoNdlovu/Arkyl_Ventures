@@ -1,7 +1,8 @@
 {
-  "/(site)/page": "app/(site)/page.js",
   "/(site)/technology-it/page": "app/(site)/technology-it/page.js",
   "/(site)/business-services/page": "app/(site)/business-services/page.js",
-  "/(site)/services/page": "app/(site)/services/page.js",
-  "/(site)/shop/page": "app/(site)/shop/page.js"
+  "/(site)/page": "app/(site)/page.js",
+  "/(site)/about/page": "app/(site)/about/page.js",
+  "/(site)/shop/page": "app/(site)/shop/page.js",
+  "/(site)/services/page": "app/(site)/services/page.js"
 }

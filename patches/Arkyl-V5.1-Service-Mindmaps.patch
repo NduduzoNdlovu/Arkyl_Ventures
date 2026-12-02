@@ -1,0 +1,388 @@
+diff --git a/patches/Arkyl-V5.1-Service-Mindmaps-PATCH-INSTRUCTIONS.md b/patches/Arkyl-V5.1-Service-Mindmaps-PATCH-INSTRUCTIONS.md
+new file mode 100644
+index 0000000..684ef5c
+--- /dev/null
++++ b/patches/Arkyl-V5.1-Service-Mindmaps-PATCH-INSTRUCTIONS.md
+@@ -0,0 +1,45 @@
++# Arkyl Ventures V5.1 — Interactive Service Mind Maps
++
++## What this patch changes
++
++- Adds a reusable radial service mind map to the existing V5 interior `PageHero` system.
++- Uses the mind map on Technology & IT, Business Services, the Services Directory, service-category pages, and individual service pages.
++- Keeps the existing V5 editorial treatment for About, Contact, Privacy and Terms, and keeps the existing listing visuals for Portfolio and Shop.
++- Places the main heading/brand at the centre and rotates the outer service nodes continuously at a deliberately slow pace.
++- Shows a connected secondary service branch when a primary node is hovered or keyboard-focused. Both primary nodes and child services are links.
++- Groups repair offerings under one Repairs node; individual repair types are shown only in its expanded branch.
++- Includes responsive sizing and reduced-motion support. Hover/focus pauses the outer rotation to make selecting links easier.
++- Does not change the database schema, Prisma migrations, authentication, admin workflows, homepage hero, or package dependencies.
++
++## Apply
++
++From the Arkyl Ventures project root (the directory containing `package.json`):
++
++```bash
++git apply --check --ignore-space-change patches/Arkyl-V5.1-Service-Mindmaps.patch
++git apply --ignore-space-change patches/Arkyl-V5.1-Service-Mindmaps.patch
++```
++
++If the patch is stored outside the project, replace the path accordingly.
++
++## Verify
++
++```bash
++npm run build
++npm run dev
++```
++
++Review these routes:
++
++- `/technology-it`
++- `/business-services`
++- `/services`
++- `/services/category/technology-it`
++- `/services/category/business-services`
++- `/services/computer-repairs`
++
++Check that the Repairs node expands on hover/focus and that each child opens its corresponding service URL. Check mobile layout and keyboard navigation too.
++
++## Important implementation note
++
++The map's labels and destination slugs are an illustrative navigation layer based on the service routes currently present in the supplied V5 project. The actual service catalogue remains database-driven; if an administrator creates a new service or changes a slug, the mind-map navigation data will need to be connected to the live published category/service records in a subsequent enhancement. This patch does not pretend that newly-created database services automatically appear in the map.
+diff --git a/src/app/(site)/business-services/page.tsx b/src/app/(site)/business-services/page.tsx
+index feb2894..9a03ebb 100644
+--- a/src/app/(site)/business-services/page.tsx
++++ b/src/app/(site)/business-services/page.tsx
+@@ -15,7 +15,7 @@ export default async function BusinessServicesPage() {
+   });
+   const services = category?.services ?? [];
+   return <>
+-    <PageHero eyebrow="BUSINESS SERVICES" variant="split" visual="business" title="Build a stronger" accent="business foundation." description="Starting and running a business involves many moving parts. Explore practical support with business setup, documentation, administration, consulting and digital workflows." primaryLabel="Discuss your business needs" primaryHref="/contact" secondaryLabel="Explore technology" secondaryHref="/technology-it" />
++    <PageHero eyebrow="BUSINESS SERVICES" variant="split" visual="business" mindmap="business" title="Build a stronger" accent="business foundation." description="Starting and running a business involves many moving parts. Explore practical support with business setup, documentation, administration, consulting and digital workflows." primaryLabel="Discuss your business needs" primaryHref="/contact" secondaryLabel="Explore technology" secondaryHref="/technology-it" />
+     <section className="page-section section-container"><div className="page-section-heading"><span className="section-kicker">WAYS WE CAN SUPPORT YOU</span><h2>Make the next business step <span>clearer.</span></h2><p>Choose an area to learn more. Service scope and availability are confirmed during your enquiry.</p></div>
+       {services.length ? <div className="content-card-grid">{services.map((service, index) => <ContentCard key={service.id} number={String(index + 1).padStart(2, "0")} icon={getServiceIcon(service.icon)} title={service.name} description={service.shortDescription} href={`/services/${service.slug}`} />)}</div> : <div className="service-empty-state"><h3>Business services are being updated.</h3><p>Please contact us to discuss the support you need.</p><Link className="button button-primary" href="/contact">Contact Arkyl Ventures <ArrowUpRight size={16} /></Link></div>}
+       <p className="compliance-note">Business registration assistance is administrative support and does not replace official CIPC processes or guarantee registration or approval. Financing enquiries are not loan approvals; eligibility, affordability and any applicable regulatory requirements must be assessed by the relevant provider.</p>
+diff --git a/src/app/(site)/services/[slug]/page.tsx b/src/app/(site)/services/[slug]/page.tsx
+index 90d4bf4..256f803 100644
+--- a/src/app/(site)/services/[slug]/page.tsx
++++ b/src/app/(site)/services/[slug]/page.tsx
+@@ -50,7 +50,7 @@ export default async function ServiceDetailPage({ params }: ServiceParams) {
+     <>
+       <PageHero
+         eyebrow={parentLabel.toUpperCase()}
+-        variant="split"
++        variant="split" mindmap={service.category?.slug === "technology-it" ? "technology" : service.category?.slug === "business-services" ? "business" : "services"}
+         visual={service.slug.includes("web") ? "web" : service.slug.includes("software") || service.slug.includes("development") ? "software" : service.category.slug === "technology-it" ? "technology" : "business"}
+         breadcrumbs={[{ label: "Services", href: "/services" }, { label: parentLabel, href: parentHref }, { label: service.name }]}
+         title={service.name}
+diff --git a/src/app/(site)/services/category/[slug]/page.tsx b/src/app/(site)/services/category/[slug]/page.tsx
+index a04d7a9..60a152d 100644
+--- a/src/app/(site)/services/category/[slug]/page.tsx
++++ b/src/app/(site)/services/category/[slug]/page.tsx
+@@ -28,7 +28,7 @@ export default async function ServiceCategoryPage({ params }: CategoryParams) {
+   const category = await findPublicCategory(slug);
+   if (!category) notFound();
+   return <>
+-    <PageHero eyebrow="SERVICE CATEGORY" variant="listing" visual={category.slug === "technology-it" ? "technology" : "business"} breadcrumbs={[{ label: "Services", href: "/services" }, { label: category.name }]} title={category.name} accent="made practical." description={category.description || `Explore the ${category.name} services currently offered by Arkyl Ventures.`} primaryLabel="Discuss your requirements" primaryHref="/contact" secondaryLabel="All services" secondaryHref="/services" />
++    <PageHero eyebrow="SERVICE CATEGORY" variant="split" visual={category.slug === "technology-it" ? "technology" : "business"} mindmap={category.slug === "technology-it" ? "technology" : category.slug === "business-services" ? "business" : "services"} breadcrumbs={[{ label: "Services", href: "/services" }, { label: category.name }]} title={category.name} accent="made practical." description={category.description || `Explore the ${category.name} services currently offered by Arkyl Ventures.`} primaryLabel="Discuss your requirements" primaryHref="/contact" secondaryLabel="All services" secondaryHref="/services" />
+     <section className="page-section section-container"><div className="page-section-heading"><span className="section-kicker">AVAILABLE SERVICES</span><h2>Explore this <span>service category.</span></h2></div><div className="content-card-grid">{category.services.map((service, index) => <ContentCard key={service.id} number={String(index + 1).padStart(2, "0")} icon={getServiceIcon(service.icon)} title={service.name} description={service.shortDescription} href={`/services/${service.slug}`} />)}</div><p className="service-category-footer"><Link className="text-link" href="/services">Browse all service categories <ArrowUpRight size={15} /></Link></p></section>
+   </>;
+ }
+diff --git a/src/app/(site)/services/page.tsx b/src/app/(site)/services/page.tsx
+index 8d88e2f..7d60b7c 100644
+--- a/src/app/(site)/services/page.tsx
++++ b/src/app/(site)/services/page.tsx
+@@ -34,6 +34,7 @@ export default async function ServicesDirectoryPage() {
+         eyebrow="ARKYL SERVICE DIRECTORY"
+         variant="listing"
+         visual="company"
++        mindmap="services"
+         title="Practical support for"
+         accent="what comes next."
+         description="Explore the service areas currently offered by Arkyl Ventures. New categories and services can be introduced as the business grows."
+diff --git a/src/app/(site)/technology-it/page.tsx b/src/app/(site)/technology-it/page.tsx
+index f13b1f7..9673cb1 100644
+--- a/src/app/(site)/technology-it/page.tsx
++++ b/src/app/(site)/technology-it/page.tsx
+@@ -29,6 +29,7 @@ export default async function TechnologyPage() {
+         eyebrow="TECHNOLOGY & IT"
+         variant="split"
+         visual="technology"
++        mindmap="technology"
+         title="Technology that"
+         accent="works for you."
+         description="From everyday technical support to websites, software and connected business tools, explore practical technology services shaped around your requirements."
+diff --git a/src/app/globals.css b/src/app/globals.css
+index 9eab069..be0aecd 100644
+--- a/src/app/globals.css
++++ b/src/app/globals.css
+@@ -3967,3 +3967,83 @@ background-star-one .showcase-card-icon {
+   }
+ }
+ 
++
++/* V5.1 — slow, interactive radial service mind maps */
++.page-hero-aside-wrap--listing { align-self: center; width: min(100%, 440px); }
++.service-mindmap {
++  --map-accent: #50f5bd;
++  position: relative;
++  width: 100%;
++  min-height: 430px;
++  aspect-ratio: 1 / 1;
++  display: grid;
++  place-items: center;
++  isolation: isolate;
++  overflow: visible;
++  border: 1px solid rgba(80,245,189,.17);
++  border-radius: 28px 8px 28px 8px;
++  background: radial-gradient(circle at 50% 48%, rgba(20,75,69,.34), rgba(7,20,26,.94) 66%);
++  box-shadow: 0 25px 80px rgba(0,0,0,.24), inset 0 0 65px rgba(80,245,189,.035);
++}
++.service-mindmap::before, .service-mindmap::after { content:""; position:absolute; border-radius:50%; pointer-events:none; }
++.service-mindmap::before { inset:9%; border:1px solid rgba(80,245,189,.13); box-shadow:0 0 45px rgba(80,245,189,.045); }
++.service-mindmap::after { inset:19%; border:1px dashed rgba(80,245,189,.16); }
++.mindmap-orbit { position:absolute; border:1px solid rgba(80,245,189,.12); border-radius:50%; pointer-events:none; }
++.mindmap-orbit--outer { inset:3%; }
++.mindmap-orbit--inner { inset:27%; border-style:dashed; }
++.mindmap-rotor { position:absolute; inset:0; z-index:2; animation: mindmap-rotate 105s linear infinite; }
++.service-mindmap:hover .mindmap-rotor, .service-mindmap:focus-within .mindmap-rotor { animation-play-state:paused; }
++.mindmap-node { position:absolute; width:92px; height:92px; margin:-46px 0 0 -46px; }
++.mindmap-node--1 { left:50%; top:7%; }
++.mindmap-node--2 { left:84%; top:29%; }
++.mindmap-node--3 { left:84%; top:71%; }
++.mindmap-node--4 { left:50%; top:93%; }
++.mindmap-node--5 { left:16%; top:71%; }
++.mindmap-node--6 { left:16%; top:29%; }
++.mindmap-node-link { position:absolute; inset:0; display:flex; flex-direction:column; align-items:center; justify-content:center; gap:7px; padding:9px; border:1px solid rgba(80,245,189,.38); border-radius:50%; color:#eafcf5; background:linear-gradient(145deg,rgba(19,55,59,.96),rgba(7,22,29,.98)); box-shadow:0 0 22px rgba(80,245,189,.1),inset 0 1px rgba(255,255,255,.07); text-align:center; animation:mindmap-counter-rotate 105s linear infinite; transition:border-color .25s,box-shadow .25s,background .25s; }
++.mindmap-node-link svg { color:var(--map-accent); flex:none; }
++.mindmap-node-link span { font-size:10px; line-height:1.2; font-weight:650; }
++.mindmap-node:hover .mindmap-node-link, .mindmap-node:focus-within .mindmap-node-link { border-color:var(--map-accent); background:#123a3a; box-shadow:0 0 30px rgba(80,245,189,.27); }
++.mindmap-branch { position:absolute; z-index:8; top:50%; left:calc(100% + 22px); width:190px; display:grid; gap:5px; padding:12px; border:1px solid rgba(80,245,189,.38); border-radius:13px 4px 13px 4px; background:rgba(5,19,25,.97); box-shadow:0 15px 40px rgba(0,0,0,.45),0 0 22px rgba(80,245,189,.09); opacity:0; visibility:hidden; translate:-7px -50%; transition:opacity .2s ease,translate .2s ease,visibility .2s; animation:mindmap-counter-rotate 105s linear infinite; }
++.mindmap-branch::before { content:""; position:absolute; right:100%; top:50%; width:24px; border-top:1px solid var(--map-accent); opacity:.8; }
++.mindmap-node:hover .mindmap-branch, .mindmap-node:focus-within .mindmap-branch { opacity:1; visibility:visible; translate:0 -50%; }
++.mindmap-node--2 .mindmap-branch, .mindmap-node--3 .mindmap-branch, .mindmap-node--4 .mindmap-branch { left:auto; right:calc(100% + 22px); }
++.mindmap-node--2 .mindmap-branch::before, .mindmap-node--3 .mindmap-branch::before, .mindmap-node--4 .mindmap-branch::before { right:auto; left:100%; }
++.mindmap-branch-label { padding:0 3px 6px; color:var(--map-accent); font-size:8px; font-weight:800; letter-spacing:.17em; }
++.mindmap-child { min-height:30px; display:flex; align-items:center; gap:8px; padding:6px 7px; border-radius:6px; color:#dcece7; font-size:10px; line-height:1.2; transition:background .2s,color .2s; }
++.mindmap-child>svg:first-child { flex:none; color:var(--map-accent); }
++.mindmap-child span { flex:1; }
++.mindmap-child-arrow { opacity:0; color:var(--map-accent); transition:opacity .2s,transform .2s; }
++.mindmap-child:hover { color:#fff; background:rgba(80,245,189,.1); }
++.mindmap-child:hover .mindmap-child-arrow { opacity:1; transform:translate(2px,-2px); }
++.mindmap-center { position:relative; z-index:3; width:31%; min-width:116px; aspect-ratio:1; display:flex; flex-direction:column; align-items:center; justify-content:center; gap:4px; border:1px solid rgba(80,245,189,.72); border-radius:50%; background:radial-gradient(circle,rgba(20,66,62,.98),rgba(5,19,25,.99) 72%); box-shadow:0 0 0 7px rgba(80,245,189,.055),0 0 35px rgba(80,245,189,.2),inset 0 0 24px rgba(80,245,189,.08); text-align:center; }
++.mindmap-center-mark { color:var(--map-accent); font-size:31px; font-weight:800; line-height:1; letter-spacing:-.12em; padding-right:5px; }
++.mindmap-center-mark span { color:#eafff5; }
++.mindmap-center strong { max-width:90%; color:#fff; font-size:11px; letter-spacing:.13em; }
++.mindmap-center small { color:var(--map-accent); font-size:7px; letter-spacing:.25em; }
++.mindmap-center i { width:22px; height:2px; margin-top:5px; background:var(--map-accent); box-shadow:0 0 10px var(--map-accent); }
++.mindmap-caption { position:absolute; bottom:13px; z-index:4; color:rgba(190,222,210,.55); font-size:7px; font-weight:700; letter-spacing:.22em; }
++.service-mindmap--business { --map-accent:#8ce7c0; }
++.service-mindmap--services { --map-accent:#6de8cf; }
++.service-mindmap--company { --map-accent:#8ce7c0; }
++@keyframes mindmap-rotate { from { transform:rotate(0deg); } to { transform:rotate(360deg); } }
++@keyframes mindmap-counter-rotate { from { transform:rotate(0deg); } to { transform:rotate(-360deg); } }
++@media (max-width:900px) { .service-mindmap { min-height:360px; } .mindmap-node { transform:scale(.9); } }
++@media (max-width:680px) {
++  .service-mindmap { min-height:340px; max-width:440px; margin-inline:auto; border-radius:22px 6px 22px 6px; }
++  .mindmap-node { transform:scale(.78); }
++  .mindmap-branch { width:164px; padding:9px; }
++  .mindmap-child { min-height:27px; font-size:9px; }
++  .mindmap-center { min-width:102px; }
++  .page-hero-aside-wrap--listing { width:100%; }
++}
++@media (max-width:390px) {
++  .service-mindmap { min-height:300px; }
++  .mindmap-node { transform:scale(.68); }
++  .mindmap-branch { width:145px; }
++  .mindmap-child { gap:5px; font-size:8px; }
++}
++@media (prefers-reduced-motion:reduce) {
++  .mindmap-rotor, .mindmap-node-link, .mindmap-branch { animation:none !important; }
++  .mindmap-node:hover .mindmap-branch, .mindmap-node:focus-within .mindmap-branch { transition:none; }
++}
+diff --git a/src/components/site/page-hero.tsx b/src/components/site/page-hero.tsx
+index 71df814..bf59751 100644
+--- a/src/components/site/page-hero.tsx
++++ b/src/components/site/page-hero.tsx
+@@ -2,9 +2,11 @@ import Image from "next/image";
+ import Link from "next/link";
+ import { ArrowUpRight, BriefcaseBusiness, Code2, Compass, Layers3, LifeBuoy, MonitorSmartphone, ShieldCheck, ShoppingBag } from "lucide-react";
+ import { ScrollReveal } from "@/components/motion/scroll-reveal";
++import { ServiceMindMap } from "@/components/site/service-mindmap";
+ 
+ type HeroVariant = "split" | "editorial" | "listing";
+ type HeroVisual = "technology" | "business" | "software" | "web" | "shop" | "portfolio" | "company" | "contact" | "service";
++type MindMapKind = "technology" | "business" | "services" | "company";
+ type Breadcrumb = { label: string; href?: string };
+ 
+ type PageHeroProps = {
+@@ -20,6 +22,7 @@ type PageHeroProps = {
+   visual?: HeroVisual;
+   breadcrumbs?: Breadcrumb[];
+   watermark?: boolean;
++  mindmap?: MindMapKind;
+ };
+ 
+ const visualAssets: Record<HeroVisual, { src: string; alt: string; tag: string; title: string; detail: string }> = {
+@@ -66,7 +69,7 @@ function HeroVisualPanel({ visual }: { visual: HeroVisual }) {
+ 
+ export function PageHero({
+   eyebrow, title, accent, description, primaryLabel, primaryHref,
+-  secondaryLabel, secondaryHref, variant = "split", visual = "company", breadcrumbs,  watermark = true,
++  secondaryLabel, secondaryHref, variant = "split", visual = "company", breadcrumbs, watermark = true, mindmap,
+ }: PageHeroProps) {
+   const hasActions = (primaryLabel && primaryHref) || (secondaryLabel && secondaryHref);
+   return (
+@@ -109,9 +112,9 @@ export function PageHero({
+       
+     
+       </ScrollReveal>
+-      {variant === "split" ? <ScrollReveal className="page-hero-aside-wrap" delay={0.12}><HeroVisualPanel visual={visual} /></ScrollReveal> : null}
++      {variant === "split" ? <ScrollReveal className="page-hero-aside-wrap" delay={0.12}>{mindmap ? <ServiceMindMap kind={mindmap} title={mindmap === "technology" ? "TECH" : mindmap === "business" ? "BUSINESS" : mindmap === "services" ? "SERVICES" : "ARKYL"} subtitle="VENTURES" /> : <HeroVisualPanel visual={visual} />}</ScrollReveal> : null}
+       {variant === "editorial" ? <div className="page-hero-editorial-mark" aria-hidden="true"><span>AV</span><i>ARKYL VENTURES</i></div> : null}
+-      {variant === "listing" ? <div className="page-hero-listing-mark" aria-hidden="true"><span>ARKYL / INDEX</span><i /></div> : null}
++      {variant === "listing" && mindmap ? <ScrollReveal className="page-hero-aside-wrap page-hero-aside-wrap--listing" delay={0.12}><ServiceMindMap kind={mindmap} title="ARKYL" subtitle="VENTURES" /></ScrollReveal> : variant === "listing" ? <div className="page-hero-listing-mark" aria-hidden="true"><span>ARKYL / INDEX</span><i /></div> : null}
+ 
+         {/* </div> */}
+     </section>
+diff --git a/src/components/site/service-mindmap.tsx b/src/components/site/service-mindmap.tsx
+new file mode 100644
+index 0000000..36cf475
+--- /dev/null
++++ b/src/components/site/service-mindmap.tsx
+@@ -0,0 +1,135 @@
++import Link from "next/link";
++import {
++  ArrowUpRight, BriefcaseBusiness, Building2, Cloud, Code2, Cpu,
++  Database, FileText, Globe2, Headphones, Laptop, Mail, Monitor,
++  Network, Palette, ShieldCheck, ShoppingBag, Smartphone,
++  Workflow, Wrench, type LucideIcon,
++} from "lucide-react";
++
++type MapKind = "technology" | "business" | "services" | "company";
++type Node = { label: string; href: string; icon: LucideIcon; children?: Node[] };
++
++const technology: Node[] = [
++  { label: "Support", href: "/services/it-support", icon: Headphones, children: [
++    { label: "IT Support", href: "/services/it-support", icon: Headphones },
++    { label: "IT Consulting", href: "/services/it-consulting-procurement", icon: ShieldCheck },
++  ] },
++  { label: "Repairs", href: "/services/computer-repairs", icon: Wrench, children: [
++    { label: "Computer Repairs", href: "/services/computer-repairs", icon: Monitor },
++    { label: "Laptop Repairs", href: "/services/laptop-repairs", icon: Laptop },
++    { label: "Phone Repairs", href: "/services/phone-repairs", icon: Smartphone },
++  ] },
++  { label: "Web & Digital", href: "/services/website-development", icon: Globe2, children: [
++    { label: "Websites", href: "/services/website-development", icon: Globe2 },
++    { label: "Ecommerce", href: "/services/ecommerce-development", icon: ShoppingBag },
++    { label: "Domains & Hosting", href: "/services/domain-hosting", icon: Cloud },
++  ] },
++  { label: "Software", href: "/services/custom-software-development", icon: Code2, children: [
++    { label: "Custom Software", href: "/services/custom-software-development", icon: Code2 },
++    { label: "Business Systems", href: "/services/business-management-systems", icon: Workflow },
++    { label: "Database & APIs", href: "/services/database-api-development", icon: Database },
++  ] },
++  { label: "Connectivity", href: "/services/networking-connectivity", icon: Network, children: [
++    { label: "Networking", href: "/services/networking-connectivity", icon: Network },
++    { label: "Email Setup", href: "/services/professional-email", icon: Mail },
++    { label: "Microsoft 365", href: "/services/microsoft-365", icon: Monitor },
++  ] },
++  { label: "Devices", href: "/shop/technology", icon: Cpu, children: [
++    { label: "Hardware Setup", href: "/services/hardware-software-installation", icon: Cpu },
++    { label: "Shop Technology", href: "/shop/technology", icon: ShoppingBag },
++  ] },
++];
++
++const business: Node[] = [
++  { label: "Start-up", href: "/services/business-startup-assistance", icon: BriefcaseBusiness, children: [
++    { label: "Business Setup", href: "/services/business-startup-assistance", icon: Building2 },
++    { label: "Registration Help", href: "/services/business-registration-assistance", icon: FileText },
++  ] },
++  { label: "Documents", href: "/services/business-documentation", icon: FileText, children: [
++    { label: "Documentation", href: "/services/business-documentation", icon: FileText },
++    { label: "Company Profiles", href: "/services/company-profiles", icon: Building2 },
++  ] },
++  { label: "Administration", href: "/services/business-administration-support", icon: Workflow, children: [
++    { label: "Admin Support", href: "/services/business-administration-support", icon: Workflow },
++    { label: "Business Support", href: "/services/business-support", icon: Headphones },
++  ] },
++  { label: "Consulting", href: "/services/business-consulting", icon: Headphones, children: [
++    { label: "Business Consulting", href: "/services/business-consulting", icon: Headphones },
++    { label: "Automation", href: "/services/business-automation", icon: Cpu },
++  ] },
++  { label: "Branding", href: "/services/graphic-design-branding", icon: Palette, children: [
++    { label: "Graphic Design", href: "/services/graphic-design-branding", icon: Palette },
++    { label: "Company Identity", href: "/services/company-profiles", icon: Building2 },
++  ] },
++  { label: "Enquiries", href: "/services/micro-loan-enquiries", icon: ShieldCheck, children: [
++    { label: "Finance Enquiries", href: "/services/micro-loan-enquiries", icon: ShieldCheck },
++    { label: "Contact Us", href: "/contact", icon: Mail },
++  ] },
++];
++
++const services: Node[] = [
++  { label: "Technology", href: "/technology-it", icon: Cpu, children: [
++    { label: "IT Support", href: "/services/it-support", icon: Headphones },
++    { label: "Repairs", href: "/services/computer-repairs", icon: Wrench },
++    { label: "Software", href: "/services/custom-software-development", icon: Code2 },
++  ] },
++  { label: "Business", href: "/business-services", icon: BriefcaseBusiness, children: [
++    { label: "Start-up", href: "/services/business-startup-assistance", icon: Building2 },
++    { label: "Documents", href: "/services/business-documentation", icon: FileText },
++    { label: "Consulting", href: "/services/business-consulting", icon: Headphones },
++  ] },
++  { label: "Digital", href: "/services/website-development", icon: Globe2, children: [
++    { label: "Websites", href: "/services/website-development", icon: Globe2 },
++    { label: "Ecommerce", href: "/services/ecommerce-development", icon: ShoppingBag },
++  ] },
++  { label: "Products", href: "/shop", icon: ShoppingBag, children: [
++    { label: "Technology", href: "/shop/technology", icon: Cpu },
++    { label: "Smartphones", href: "/shop/smartphones-iphones", icon: Smartphone },
++  ] },
++];
++
++const company: Node[] = [
++  { label: "Our Story", href: "/about", icon: Building2 },
++  { label: "Capabilities", href: "/services", icon: Workflow },
++  { label: "Our Work", href: "/portfolio", icon: Code2 },
++  { label: "Get in Touch", href: "/contact", icon: Mail },
++];
++
++const mapData: Record<MapKind, Node[]> = { technology, business, services, company };
++
++export function ServiceMindMap({ kind = "company", title = "ARKYL", subtitle = "VENTURES" }: { kind?: MapKind; title?: string; subtitle?: string }) {
++  const nodes = mapData[kind];
++  return (
++    <div className={`service-mindmap service-mindmap--${kind}`} aria-label={`${title} interactive service mind map`}>
++      <div className="mindmap-orbit mindmap-orbit--outer" />
++      <div className="mindmap-orbit mindmap-orbit--inner" />
++      <div className="mindmap-rotor">
++        {nodes.map((node, index) => {
++          const Icon = node.icon;
++          return (
++            <div className={`mindmap-node mindmap-node--${index + 1}`} key={node.label}>
++              <Link className="mindmap-node-link" href={node.href} aria-label={`Explore ${node.label}`}>
++                <Icon size={19} strokeWidth={1.8} /><span>{node.label}</span>
++              </Link>
++              {node.children?.length ? (
++                <div className="mindmap-branch" aria-label={`${node.label} services`}>
++                  <span className="mindmap-branch-label">{node.label.toUpperCase()}</span>
++                  {node.children.map((child) => {
++                    const ChildIcon = child.icon;
++                    return <Link href={child.href} className="mindmap-child" key={child.label}><ChildIcon size={14} /><span>{child.label}</span><ArrowUpRight size={12} className="mindmap-child-arrow" /></Link>;
++                  })}
++                </div>
++              ) : null}
++            </div>
++          );
++        })}
++      </div>
++      <div className="mindmap-center">
++        <span className="mindmap-center-mark">A<span>V</span></span>
++        <strong>{title}</strong><small>{subtitle}</small>
++        <i />
++      </div>
++      <span className="mindmap-caption">EXPLORE OUR CAPABILITIES</span>
++    </div>
++  );
++}

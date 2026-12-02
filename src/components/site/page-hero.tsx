@@ -2,9 +2,11 @@ import Image from "next/image";
 import Link from "next/link";
 import { ArrowUpRight, BriefcaseBusiness, Code2, Compass, Layers3, LifeBuoy, MonitorSmartphone, ShieldCheck, ShoppingBag } from "lucide-react";
 import { ScrollReveal } from "@/components/motion/scroll-reveal";
+import { ServiceMindMap } from "@/components/site/service-mindmap";
 
 type HeroVariant = "split" | "editorial" | "listing";
 type HeroVisual = "technology" | "business" | "software" | "web" | "shop" | "portfolio" | "company" | "contact" | "service";
+type MindMapKind = "technology" | "business" | "services" | "company";
 type Breadcrumb = { label: string; href?: string };
 
 type PageHeroProps = {
@@ -20,6 +22,7 @@ type PageHeroProps = {
   visual?: HeroVisual;
   breadcrumbs?: Breadcrumb[];
   watermark?: boolean;
+  mindmap?: MindMapKind;
 };
 
 const visualAssets: Record<HeroVisual, { src: string; alt: string; tag: string; title: string; detail: string }> = {
@@ -66,13 +69,13 @@ function HeroVisualPanel({ visual }: { visual: HeroVisual }) {
 
 export function PageHero({
   eyebrow, title, accent, description, primaryLabel, primaryHref,
-  secondaryLabel, secondaryHref, variant = "split", visual = "company", breadcrumbs,  watermark = true,
+  secondaryLabel, secondaryHref, variant = "split", visual = "company", breadcrumbs, watermark = true, mindmap,
 }: PageHeroProps) {
   const hasActions = (primaryLabel && primaryHref) || (secondaryLabel && secondaryHref);
   return (
     <section className={`page-hero page-hero--${variant} section-container`}>
 
-      {watermark && (
+      {/* {watermark && (
   <div className="page-hero-watermark" aria-hidden="true">
     <Image
       src="/images/logo-icon.png"
@@ -82,9 +85,9 @@ export function PageHero({
       sizes="(max-width: 768px) 380px, 760px"
     />
   </div>
-)}
+)} */}
       {/* <div className="main-section"> */}
-      {breadcrumbs?.length ? (
+      {/* {breadcrumbs?.length ? (
         <nav className="page-hero-breadcrumbs" aria-label="Breadcrumb">
           <Link href="/">Home</Link>
           {breadcrumbs.map((crumb, index) => (
@@ -93,7 +96,7 @@ export function PageHero({
             </span>
           ))}
         </nav>
-      ) : null}
+      ) : null} */}
       <ScrollReveal className="page-hero-copy">
         
         <span className="section-kicker"><span className="eyebrow-line" />{eyebrow}</span>
@@ -109,9 +112,9 @@ export function PageHero({
       
     
       </ScrollReveal>
-      {variant === "split" ? <ScrollReveal className="page-hero-aside-wrap" delay={0.12}><HeroVisualPanel visual={visual} /></ScrollReveal> : null}
+      {variant === "split" ? <ScrollReveal className="page-hero-aside-wrap" delay={0.12}>{mindmap ? <ServiceMindMap kind={mindmap} title={mindmap === "technology" ? "TECH" : mindmap === "business" ? "BUSINESS" : mindmap === "services" ? "SERVICES" : "ARKYL"} subtitle="VENTURES" /> : <HeroVisualPanel visual={visual} />}</ScrollReveal> : null}
       {variant === "editorial" ? <div className="page-hero-editorial-mark" aria-hidden="true"><span>AV</span><i>ARKYL VENTURES</i></div> : null}
-      {variant === "listing" ? <div className="page-hero-listing-mark" aria-hidden="true"><span>ARKYL / INDEX</span><i /></div> : null}
+      {variant === "listing" && mindmap ? <ScrollReveal className="page-hero-aside-wrap page-hero-aside-wrap--listing" delay={0.12}><ServiceMindMap kind={mindmap} title="ARKYL" subtitle="VENTURES" /></ScrollReveal> : variant === "listing" ? <div className="page-hero-listing-mark" aria-hidden="true"><span>ARKYL / INDEX</span><i /></div> : null}
 
         {/* </div> */}
     </section>

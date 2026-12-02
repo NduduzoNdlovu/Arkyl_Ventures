@@ -165,7 +165,15 @@ export default async function HomePage() {
       </section>
 
       <section className="about-preview section-container" id="about" aria-labelledby="about-title">
-        <div className="about-preview-mark"><span>AV</span><i>ARKYL VENTURES</i></div>
+        <div className="about-preview-mark">
+          
+          
+                    <img
+                src="/images/ark.png"
+                alt="Arkyl Ventures Logo"
+                className="arkyl-logo"
+            />
+          </div>
         <ScrollReveal className="about-preview-copy">
           <span className="section-kicker">ABOUT ARKYL VENTURES</span>
           <h2 id="about-title">A practical partner for <span>what comes next.</span></h2>

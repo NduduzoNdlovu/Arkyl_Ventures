@@ -50,7 +50,7 @@ export default async function ServiceDetailPage({ params }: ServiceParams) {
     <>
       <PageHero
         eyebrow={parentLabel.toUpperCase()}
-        variant="split"
+        variant="split" mindmap={service.category?.slug === "technology-it" ? "technology" : service.category?.slug === "business-services" ? "business" : "services"}
         visual={service.slug.includes("web") ? "web" : service.slug.includes("software") || service.slug.includes("development") ? "software" : service.category.slug === "technology-it" ? "technology" : "business"}
         breadcrumbs={[{ label: "Services", href: "/services" }, { label: parentLabel, href: parentHref }, { label: service.name }]}
         title={service.name}

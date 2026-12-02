@@ -34,6 +34,7 @@ export default async function ServicesDirectoryPage() {
         eyebrow="ARKYL SERVICE DIRECTORY"
         variant="listing"
         visual="company"
+        mindmap="services"
         title="Practical support for"
         accent="what comes next."
         description="Explore the service areas currently offered by Arkyl Ventures. New categories and services can be introduced as the business grows."
