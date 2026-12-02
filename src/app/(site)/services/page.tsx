@@ -5,6 +5,9 @@ import { ContentCard } from "@/components/site/content-card";
 import { getServiceIcon } from "@/components/site/service-icon";
 import { prisma } from "@/lib/prisma";
 
+// import { PageHero } from "@/components/site/page-hero";
+import { ServiceMarquee } from "@/components/site/service-marquee";
+
 export const dynamic = "force-dynamic";
 export const metadata = {
   title: "Our Services | Arkyl Ventures",
@@ -43,6 +46,7 @@ export default async function ServicesDirectoryPage() {
         secondaryLabel="About Arkyl"
         secondaryHref="/about"
       />
+      
       <section className="page-section section-container">
         {categories.length ? (
           categories.map((category) => (

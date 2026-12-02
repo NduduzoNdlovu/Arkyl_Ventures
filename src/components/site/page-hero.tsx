@@ -3,6 +3,7 @@ import Link from "next/link";
 import { ArrowUpRight, BriefcaseBusiness, Code2, Compass, Layers3, LifeBuoy, MonitorSmartphone, ShieldCheck, ShoppingBag } from "lucide-react";
 import { ScrollReveal } from "@/components/motion/scroll-reveal";
 import { ServiceMindMap } from "@/components/site/service-mindmap";
+import { ServiceMarquee } from "@/components/site/service-marquee";
 
 type HeroVariant = "split" | "editorial" | "listing";
 type HeroVisual = "technology" | "business" | "software" | "web" | "shop" | "portfolio" | "company" | "contact" | "service";
@@ -118,5 +119,6 @@ export function PageHero({
 
         {/* </div> */}
     </section>
+    
   );
 }

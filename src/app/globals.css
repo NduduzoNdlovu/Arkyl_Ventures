@@ -3444,7 +3444,7 @@ background-star-one .showcase-card-icon {
   min-height: 510px;
   padding-top: 1px;
   padding-bottom: 20px;
-  border-bottom: 0.5px solid  #35bd8043;
+  /* border-bottom: 0.5px solid  #35bd8043; */
 }
 
 .page-hero-copy {
@@ -3887,9 +3887,6 @@ background-star-one .showcase-card-icon {
 .page-hero {
   position: relative;
   isolation: isolate;
-  /* width: 100%;
-  background: red;
-  overflow: hidden; */
 }
 
 .page-hero-watermark {
@@ -4583,3 +4580,432 @@ background-star-one .showcase-card-icon {
   background-size: 32px 32px;
   background-position: center top;
 }
+
+
+
+
+/* service marquee */
+
+
+/* =========================================================
+   ARKYL SERVICE MARQUEE
+   Dedicated child-service navigation strip
+   ========================================================= */
+
+.service-marquee {
+  --service-marquee-accent: #50f5bd;
+
+  position: relative;
+  width: 100%;
+  overflow: hidden;
+  padding: 20px 0;
+  border-top: 1px solid rgba(80, 245, 189, 0.16);
+  border-bottom: 1px solid rgba(80, 245, 189, 0.16);
+  /* background: linear-gradient(
+    90deg,
+    rgba(7, 26, 43, 0.98),
+    rgba(10, 34, 44, 0.94),
+    rgba(7, 26, 43, 0.98)
+  ); */
+}
+
+.service-marquee-heading {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 0 5%;
+  margin-bottom: 15px;
+  color: rgba(222, 244, 237, 0.65);
+  font-size: 9px;
+  font-weight: 800;
+  letter-spacing: 0.2em;
+}
+
+.service-marquee-indicator {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--service-marquee-accent);
+  box-shadow: 0 0 12px rgba(80, 245, 189, 0.7);
+}
+
+.service-marquee-viewport {
+  width: 100%;
+  overflow: hidden;
+}
+
+.service-marquee-track {
+  display: flex;
+  width: max-content;
+  animation: service-marquee-scroll 38s linear infinite;
+}
+
+.service-marquee.is-reverse .service-marquee-track {
+  animation-direction: reverse;
+}
+
+.service-marquee:hover .service-marquee-track,
+.service-marquee:focus-within .service-marquee-track {
+  animation-play-state: paused;
+}
+
+.service-marquee-group {
+  display: flex;
+  flex: none;
+  align-items: center;
+}
+
+.service-marquee-item {
+  display: inline-flex;
+  flex: none;
+  align-items: center;
+  gap: 11px;
+  min-height: 46px;
+  margin-right: 12px;
+  padding: 8px 18px;
+  border: 1px solid rgba(80, 245, 189, 0.13);
+  border-radius: 4px 12px 4px 12px;
+  color: #e6f5ef;
+  background: rgba(255, 255, 255, 0.025);
+  text-decoration: none;
+  transition:
+    background 0.25s ease,
+    border-color 0.25s ease,
+    color 0.25s ease;
+}
+
+.service-marquee-mark {
+  display: grid;
+  width: 27px;
+  height: 27px;
+  flex: none;
+  place-items: center;
+  border: 1px solid rgba(80, 245, 189, 0.3);
+  border-radius: 4px;
+  color: var(--service-marquee-accent);
+  background: rgba(80, 245, 189, 0.07);
+  font-size: 9px;
+  font-weight: 800;
+}
+
+.service-marquee-name {
+  font-size: 11px;
+  font-weight: 650;
+  white-space: nowrap;
+}
+
+.service-marquee-arrow {
+  color: var(--service-marquee-accent);
+  opacity: 0.5;
+  transition:
+    opacity 0.25s ease,
+    transform 0.25s ease;
+}
+
+.service-marquee-item:hover {
+  color: #fff;
+  border-color: rgba(80, 245, 189, 0.55);
+  background: rgba(80, 245, 189, 0.08);
+}
+
+.service-marquee-item:hover .service-marquee-arrow {
+  opacity: 1;
+  transform: translate(2px, -2px);
+}
+
+.service-marquee-item:focus-visible {
+  outline: 2px solid var(--service-marquee-accent);
+  outline-offset: 4px;
+}
+
+@keyframes service-marquee-scroll {
+  from {
+    transform: translateX(0);
+  }
+
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .service-marquee-track {
+    animation: none;
+  }
+
+  .service-marquee-viewport {
+    overflow-x: auto;
+  }
+}
+
+@media (max-width: 600px) {
+  .service-marquee {
+    padding: 16px 0;
+  }
+
+  .service-marquee-heading {
+    padding-inline: 20px;
+    margin-bottom: 12px;
+  }
+
+  .service-marquee-item {
+    min-height: 42px;
+    padding: 7px 12px;
+  }
+}
+
+
+/* =========================================================
+   ARKYL VENTURES — RELATED SERVICE MARQUEE
+   Independent styling; does not affect InfiniteMarquee.
+========================================================= */
+
+.service-marquee {
+  --service-marquee-accent: #50f5bd;
+
+  position: relative;
+  width: 100%;
+  overflow: hidden;
+  padding: 22px 0 24px;
+background: #00000000;
+  border-top: 1px solid rgba(80, 245, 189, 0.2);
+  border-bottom: 1px solid rgba(80, 245, 189, 0.2);
+}
+
+.service-marquee-inner {
+  width: 100%;
+}
+
+/* Heading */
+
+.service-marquee-heading {
+  display: flex;
+  align-items: center;
+  gap: 11px;
+
+  width: min(100% - 48px, 1440px);
+  margin: 0 auto 17px;
+}
+
+.service-marquee-indicator {
+  display: block;
+  width: 7px;
+  height: 7px;
+  flex: 0 0 7px;
+
+  border-radius: 50%;
+  background: var(--service-marquee-accent);
+
+  box-shadow:
+    0 0 8px rgba(80, 245, 189, 0.65),
+    0 0 18px rgba(80, 245, 189, 0.25);
+}
+
+.service-marquee-heading-text {
+  flex: 0 0 auto;
+
+  color: rgba(225, 245, 237, 0.68);
+  font-size: 9px;
+  font-weight: 800;
+  letter-spacing: 0.2em;
+  line-height: 1.4;
+}
+
+.service-marquee-heading-line {
+  height: 1px;
+  flex: 1;
+
+  background: linear-gradient(
+    90deg,
+    rgba(80, 245, 189, 0.2),
+    transparent
+  );
+}
+
+/* Viewport */
+
+.service-marquee-viewport {
+  width: 100%;
+  overflow: hidden;
+}
+
+.service-marquee-track {
+  display: flex;
+  width: max-content;
+  
+  will-change: transform;
+
+  animation: service-marquee-scroll 42s linear infinite;
+}
+
+.service-marquee.is-reverse .service-marquee-track {
+  animation-direction: reverse;
+}
+
+.service-marquee:hover .service-marquee-track,
+.service-marquee:focus-within .service-marquee-track {
+  animation-play-state: paused;
+}
+
+/* Groups */
+
+.service-marquee-group {
+  display: flex;
+  flex: 0 0 auto;
+  align-items: center;
+  gap: 12px;
+
+  padding-right: 12px;
+}
+
+/* Individual service */
+
+.service-marquee-item {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  flex: 0 0 auto;
+
+  min-height: 48px;
+  padding: 8px 17px;
+
+  color: #e6f5ef;
+  text-decoration: none;
+  white-space: nowrap;
+
+  /* background: rgba(255, 255, 255, 0.025); */
+
+  /* border: 1px solid rgba(80, 245, 189, 0.15); */
+  border:0;
+  border-radius: 4px 12px 4px 12px;
+
+  transition:
+    background 0.25s ease,
+    border-color 0.25s ease,
+    transform 0.25s ease,
+    color 0.25s ease;
+}
+
+.service-marquee-item:hover {
+  color: #ffffff;
+
+  background: rgba(80, 245, 189, 0.075);
+  border-color: rgba(80, 245, 189, 0.55);
+
+  transform: translateY(-2px);
+}
+
+/* Service abbreviation */
+
+.service-marquee-mark {
+  display: grid;
+  place-items: center;
+
+  width: 29px;
+  height: 29px;
+  flex: 0 0 29px;
+
+  color: var(--service-marquee-accent);
+  background: rgba(80, 245, 189, 0.07);
+
+  border: 1px solid rgba(80, 245, 189, 0.3);
+  border-radius: 4px;
+
+  font-size: 9px;
+  font-weight: 850;
+  letter-spacing: 0.04em;
+}
+
+/* Service name */
+
+.service-marquee-name {
+  color: inherit;
+  font-size: 13px;
+  font-weight: 600;
+  letter-spacing: 0.015em;
+}
+
+/* Arrow */
+
+.service-marquee-arrow {
+  flex: 0 0 auto;
+
+  color: var(--service-marquee-accent);
+  opacity: 0.6;
+
+  transition:
+    opacity 0.25s ease,
+    transform 0.25s ease;
+}
+
+.service-marquee-item:hover .service-marquee-arrow {
+  opacity: 1;
+  transform: translate(3px, -3px);
+}
+
+/* Keyboard accessibility */
+
+.service-marquee-item:focus-visible {
+  outline: 2px solid var(--service-marquee-accent);
+  outline-offset: 4px;
+}
+
+/* Continuous animation */
+
+@keyframes service-marquee-scroll {
+  from {
+    transform: translateX(0);
+  }
+
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+/* Reduced motion */
+
+@media (prefers-reduced-motion: reduce) {
+  .service-marquee-track {
+    animation: none;
+  }
+
+  .service-marquee-viewport {
+    overflow-x: auto;
+    scrollbar-width: thin;
+  }
+}
+
+/* Mobile */
+
+@media (max-width: 600px) {
+  .service-marquee {
+    padding: 17px 0 19px;
+  }
+
+  .service-marquee-heading {
+    width: calc(100% - 36px);
+    margin-bottom: 13px;
+  }
+
+  .service-marquee-heading-text {
+    font-size: 8px;
+    letter-spacing: 0.16em;
+  }
+
+  .service-marquee-item {
+    min-height: 43px;
+    padding: 7px 12px;
+    gap: 9px;
+  }
+
+  .service-marquee-mark {
+    width: 26px;
+    height: 26px;
+    flex-basis: 26px;
+  }
+
+  .service-marquee-name {
+    font-size: 10px;
+  }
+}
+
