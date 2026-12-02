@@ -4759,7 +4759,7 @@ background-star-one .showcase-card-icon {
    ARKYL VENTURES — RELATED SERVICE MARQUEE
    Independent styling; does not affect InfiniteMarquee.
 ========================================================= */
-
+/* 
 .service-marquee {
   --service-marquee-accent: #50f5bd;
 
@@ -4770,6 +4770,18 @@ background-star-one .showcase-card-icon {
 background: #00000000;
   border-top: 1px solid rgba(80, 245, 189, 0.2);
   border-bottom: 1px solid rgba(80, 245, 189, 0.2);
+} */
+
+.service-marquee {
+  --service-marquee-accent: #50f5bd;
+
+  position: relative;
+  width: min(calc(100% - 56px), var(--container-width));
+  margin-inline: auto;
+  overflow: hidden;
+  padding: 20px 0;
+  /* border-top: 1px solid rgba(80, 245, 189, 0.16); */
+  border-bottom: 1px solid rgba(80, 245, 189, 0.16);
 }
 
 .service-marquee-inner {
@@ -4824,11 +4836,30 @@ background: #00000000;
 
 /* Viewport */
 
+/* .service-marquee-viewport {
+  width: 100%;
+  overflow: hidden;
+} */
 .service-marquee-viewport {
   width: 100%;
   overflow: hidden;
-}
 
+  -webkit-mask-image: linear-gradient(
+    to right,
+    transparent 0%,
+    black 8%,
+    black 92%,
+    transparent 100%
+  );
+
+  mask-image: linear-gradient(
+    to right,
+    transparent 0%,
+    black 8%,
+    black 92%,
+    transparent 100%
+  );
+}
 .service-marquee-track {
   display: flex;
   width: max-content;
@@ -4896,8 +4927,13 @@ background: #00000000;
 }
 
 /* Service abbreviation */
-
 .service-marquee-mark {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+/* .service-marquee-mark {
   display: grid;
   place-items: center;
 
@@ -4914,7 +4950,7 @@ background: #00000000;
   font-size: 9px;
   font-weight: 850;
   letter-spacing: 0.04em;
-}
+} */
 
 /* Service name */
 
@@ -4976,6 +5012,11 @@ background: #00000000;
 }
 
 /* Mobile */
+@media (max-width: 760px) {
+  .service-marquee {
+    width: calc(100% - 36px);
+  }
+}
 
 @media (max-width: 600px) {
   .service-marquee {

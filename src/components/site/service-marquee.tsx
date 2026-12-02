@@ -70,12 +70,19 @@
 // }
 
 import Link from "next/link";
-import { ArrowUpRight } from "lucide-react";
+// import { ArrowUpRight } from "lucide-react";
+import * as LucideIcons from "lucide-react";
+import {ArrowUpRight,BriefcaseBusiness,type LucideIcon,} from "lucide-react";
 
+// export type ServiceMarqueeItem = {
+//   label: string;
+//   href: string;
+//   mark?: string;
+// };
 export type ServiceMarqueeItem = {
   label: string;
   href: string;
-  mark?: string;
+  icon?: string;
 };
 
 type ServiceMarqueeProps = {
@@ -128,10 +135,22 @@ export function ServiceMarquee({
                     key={`${copy}-${item.href}-${index}`}
                     tabIndex={copy === 1 ? -1 : undefined}
                   >
-                    <span className="service-marquee-mark">
-                      {item.mark ||
-                        item.label.slice(0, 2).toUpperCase()}
-                    </span>
+                {(() => {
+  const Icon =
+    (LucideIcons as unknown as Record<string, LucideIcon>)[
+      item.icon || ""
+    ] || BriefcaseBusiness;
+
+  return (
+    <span className="service-marquee-mark">
+      <Icon
+        size={18}
+        strokeWidth={1.8}
+        aria-hidden="true"
+      />
+    </span>
+  );
+})()}
 
                     <span className="service-marquee-name">
                       {item.label}
