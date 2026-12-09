@@ -45,8 +45,8 @@ export default async function ServicesDirectoryPage() {
         primaryHref="/contact"
         secondaryLabel="About Arkyl"
         secondaryHref="/about"
-      />
-      
+      serviceBackground />
+
       <section className="page-section section-container">
         {categories.length ? (
           categories.map((category) => (

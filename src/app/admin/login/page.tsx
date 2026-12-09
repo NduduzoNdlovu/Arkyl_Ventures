@@ -3,6 +3,7 @@ import Link from "next/link";
 import { ArrowLeft } from "lucide-react";
 import { getCurrentAdmin } from "@/lib/admin-auth";
 import { LoginForm } from "@/components/admin/login-form";
+import { ArkylMark } from "@/components/site/arkyl-mark";
 
 export const metadata = { title: "Administrator sign in | Arkyl Ventures" };
 
@@ -14,7 +15,7 @@ export default async function AdminLoginPage() {
     <main className="admin-auth-page">
       <section className="admin-auth-card">
         <Link href="/" className="admin-auth-brand">
-          <span>AV</span>
+          <ArkylMark />
           <strong>
             ARKYL <em>VENTURES</em>
           </strong>

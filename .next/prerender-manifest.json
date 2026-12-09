@@ -1,1 +1,11 @@
-{"version":4,"routes":{"/shop/technology":{},"/shop/smartphones-iphones":{},"/shop/home-appliances":{},"/shop/furniture-lifestyle":{}},"dynamicRoutes":{"/shop/[category]":{"dataRoute":null,"dataRouteRegex":null,"fallback":null,"fallbackRevalidate":false,"fallbackSourceRoute":"/shop/[category]","routeRegex":"^\\/shop\\/([^/]+?)(?:\\/)?$","allowHeader":[]}},"notFoundRoutes":[],"preview":{"previewModeId":"a012a948c5c1dd740b6e9a9b28252bca","previewModeSigningKey":"6da3aff67e817d013f13a178102a5228e3284a009da001a40d7d775ca88a5965","previewModeEncryptionKey":"411434fdcd0431c17feefa910c268a5ddaaae4b5255d0121abe48ac821492f17"}}
+{
+  "version": 4,
+  "routes": {},
+  "dynamicRoutes": {},
+  "notFoundRoutes": [],
+  "preview": {
+    "previewModeId": "26ab873d4774188c80cfd55516adc92e",
+    "previewModeSigningKey": "d28cc980e15948f7ab8c11f1a6dadf6dbbfddc2b1a988435e0988a5c88c96751",
+    "previewModeEncryptionKey": "daca98583beb795a63559e8010fe6abce1a47755a5fe9eb9b2e85be7d3742d22"
+  }
+}

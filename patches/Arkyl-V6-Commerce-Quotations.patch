@@ -1,0 +1,1385 @@
+diff --git a/.gitignore b/.gitignore
+index b0f054f..c9fd828 100644
+--- a/.gitignore
++++ b/.gitignore
+@@ -49,4 +49,7 @@ dist/
+ build/
+ .env
+ .env.local
+-.env.*.local
+\ No newline at end of file
++.env.*.local
++# Uploaded product media is stored on the deployment volume, not in source control
++public/uploads/products/*
++!public/uploads/products/.gitkeep
+diff --git a/patches/Arkyl-V6-Commerce-Quotations-PATCH-INSTRUCTIONS.md b/patches/Arkyl-V6-Commerce-Quotations-PATCH-INSTRUCTIONS.md
+new file mode 100644
+index 0000000..4964ebf
+--- /dev/null
++++ b/patches/Arkyl-V6-Commerce-Quotations-PATCH-INSTRUCTIONS.md
+@@ -0,0 +1,101 @@
++# Arkyl Ventures V6 — Commerce, quotations and brand presentation
++
++## Scope
++
++This patch extends the existing Next.js 15 / React 19 / Prisma 6 application. It does not replace the application or reset the database.
++
++### Included
++
++- Reuses the existing Arkyl logo asset in the public header/footer, administration sidebar/login and editorial hero brand mark.
++- Fixes the home hero robot image reference to the existing `public/images/arkyl-human-robot.svg` asset.
++- Adds the same robot artwork as a subtle, darkened background layer to the service directory, service category, service detail, Technology & IT and Business Services hero sections. Existing service mind maps remain in place.
++- Adds database-backed public product catalogue and product detail pages.
++- Adds protected admin product create/edit/list pages, product categories and image upload.
++- Adds a cart, checkout/order creation and a payment-stage page.
++- Adds product quotation requests with customer/company details, selected products and price snapshots.
++- Adds admin quotation request review, status changes, follow-up dates, internal notes and a pre-addressed email follow-up link.
++- Adds an admin orders overview.
++- Records manual stock changes in the existing `InventoryMovement` table.
++
++## Important implementation boundaries
++
++1. **Payment gateway is not activated by this patch.** The checkout creates a `PENDING_PAYMENT` order and a pending payment record. The payment page explicitly tells the customer that no payment has been collected. Once a provider is selected, implement its server-side checkout creation and signed webhook verification before changing an order/payment to paid. Never trust a browser redirect as proof of payment.
++2. **Quotation download is print-ready.** The quotation request document has a print action; the customer chooses **Save as PDF** in the browser print dialog. It is labelled as a quotation request / indicative estimate, not a final binding quote, tax invoice or payment request. A later PDF service can generate a server-side PDF after the final quotation approval workflow is agreed.
++3. **Uploads use persistent local storage.** Product images are written to `public/uploads/products`. This is suitable for local development and a single persistent server volume. For serverless or multi-instance hosting, replace the local upload handler with persistent object storage (for example S3-compatible storage, Cloudinary or an equivalent provider) before production deployment.
++4. **Initial product media supports one primary image.** The Prisma model already supports multiple `ProductImage` records; a gallery uploader can be added as a separate enhancement.
++5. **Stock is checked when an order is created but is not deducted until a payment provider's verified success webhook is implemented.** Do not treat pending orders as paid or fulfilled.
++
++## Apply the patch
++
++Run these commands from the existing Arkyl Ventures project root (the directory containing `package.json`). Commit or back up your current work first.
++
++```cmd
++git status --short
++git apply --check "C:\path\to\Arkyl-V6-Commerce-Quotations.patch"
++git apply "C:\path\to\Arkyl-V6-Commerce-Quotations.patch"
++```
++
++If you keep the patch inside the repository, use its actual relative path. The patch uses standard `a/` and `b/` paths and should apply without a `-p` override.
++
++## Database and application setup
++
++The patch includes two ordered Prisma migrations. Apply them; do not reset or drop the database.
++
++For local development:
++
++```cmd
++npx prisma migrate dev
++npx prisma generate
++npm run dev
++```
++
++For an already-deployed production database, deploy the checked-in migrations through your normal release process:
++
++```cmd
++npx prisma migrate deploy
++npx prisma generate
++npm run build
++```
++
++No new npm dependency is required by this patch.
++
++## Admin workflow
++
++1. Sign in at `/admin`.
++2. Open **Product categories** and create the categories needed by the shop.
++3. Open **Products → Add product**.
++4. Enter product details, price, stock, category and publication status. Upload a JPG, PNG or WebP image (maximum 5 MB).
++5. Publish the product. It then appears in `/shop` and its category page.
++6. Use **Orders** to review checkout records and payment state.
++7. Use **Quotation requests** to review customer company/contact details and selected products, update status, set a follow-up date, record internal notes and open a pre-addressed email follow-up.
++
++The image upload endpoint is protected by the existing admin session. Uploaded images are stored separately from the database; include `public/uploads/products` in your deployment backup policy.
++
++## Customer workflow
++
++- Browse `/shop`, open a product and add it to the cart.
++- `/cart` supports quantity changes and removal.
++- `/checkout` records a pending order and takes the customer to `/payment/{reference}`. It does not charge a card until a payment provider is integrated.
++- To request a quotation instead, add the required products to the cart and choose **Request a quotation**. The form captures the contact person, company name, email, phone, address and additional requirements.
++- On submission, the system stores a quotation request and its product/price snapshots, then opens a print-ready request document. The customer can print or save it as PDF.
++
++## Verification checklist
++
++- [ ] `npx prisma migrate dev` completes without resetting the database.
++- [ ] `npx prisma generate` completes.
++- [ ] `npm run build` completes.
++- [ ] Admin can create a category and upload/publish a product.
++- [ ] Published products appear in `/shop` and `/shop/{category}`.
++- [ ] Cart persists after refresh and quantity changes are respected.
++- [ ] Checkout creates a pending order and payment record; no payment is represented as successful.
++- [ ] Quotation request stores customer/company/address, products, quantities and price snapshots.
++- [ ] Customer can print/save the request document as PDF.
++- [ ] Admin can see the request, change status, set follow-up date, add notes and use the email follow-up link.
++- [ ] Existing service pages, mind maps, header/footer and admin login remain functional.
++
++## Current limitations / next decisions
++
++- Select the payment provider before implementing live payments and webhook handling.
++- Decide delivery/collection pricing and fulfilment rules before accepting real online payments.
++- Decide whether approved quotations should become formal, versioned quotations with expiry, tax/VAT treatment, PDF generation and customer acceptance.
++- Service quotations should initially remain a separate enquiry workflow. Scope-based services should not inherit product prices or be automatically priced from the product quote calculator.
+diff --git a/prisma/migrations/20261209110000_quote_statuses/migration.sql b/prisma/migrations/20261209110000_quote_statuses/migration.sql
+new file mode 100644
+index 0000000..80510f3
+--- /dev/null
++++ b/prisma/migrations/20261209110000_quote_statuses/migration.sql
+@@ -0,0 +1,2 @@
++ALTER TYPE "QuoteStatus" ADD VALUE IF NOT EXISTS 'REQUESTED';
++ALTER TYPE "QuoteStatus" ADD VALUE IF NOT EXISTS 'IN_REVIEW';
+diff --git a/prisma/migrations/20261209110100_quote_customer_details/migration.sql b/prisma/migrations/20261209110100_quote_customer_details/migration.sql
+new file mode 100644
+index 0000000..d7bbc5f
+--- /dev/null
++++ b/prisma/migrations/20261209110100_quote_customer_details/migration.sql
+@@ -0,0 +1,18 @@
++ALTER TABLE "Customer" ADD COLUMN "companyName" TEXT;
++ALTER TABLE "Customer" ADD COLUMN "address" TEXT;
++ALTER TABLE "Quote" ADD COLUMN "requestNotes" TEXT;
++ALTER TABLE "Quote" ADD COLUMN "adminNotes" TEXT;
++ALTER TABLE "Quote" ADD COLUMN "followUpAt" TIMESTAMP(3);
++ALTER TABLE "Quote" ADD COLUMN "lastContactedAt" TIMESTAMP(3);
++ALTER TABLE "Quote" ALTER COLUMN "status" SET DEFAULT 'REQUESTED';
++CREATE TABLE "QuoteNote" (
++  "id" TEXT NOT NULL,
++  "quoteId" TEXT NOT NULL,
++  "adminId" TEXT NOT NULL,
++  "body" TEXT NOT NULL,
++  "createdAt" TIMESTAMP(3) NOT NULL DEFAULT CURRENT_TIMESTAMP,
++  CONSTRAINT "QuoteNote_pkey" PRIMARY KEY ("id")
++);
++CREATE INDEX "QuoteNote_quoteId_createdAt_idx" ON "QuoteNote"("quoteId", "createdAt");
++ALTER TABLE "QuoteNote" ADD CONSTRAINT "QuoteNote_quoteId_fkey" FOREIGN KEY ("quoteId") REFERENCES "Quote"("id") ON DELETE CASCADE ON UPDATE CASCADE;
++ALTER TABLE "QuoteNote" ADD CONSTRAINT "QuoteNote_adminId_fkey" FOREIGN KEY ("adminId") REFERENCES "AdminUser"("id") ON DELETE RESTRICT ON UPDATE CASCADE;
+diff --git a/prisma/schema.prisma b/prisma/schema.prisma
+index 509db31..f9fb604 100644
+--- a/prisma/schema.prisma
++++ b/prisma/schema.prisma
+@@ -54,6 +54,8 @@ enum PaymentStatus {
+ }
+ 
+ enum QuoteStatus {
++  REQUESTED
++  IN_REVIEW
+   DRAFT
+   SENT
+   ACCEPTED
+@@ -72,6 +74,7 @@ model AdminUser {
+   updatedAt    DateTime      @updatedAt
+   auditLogs    AuditLog[]
+   requestNotes RequestNote[]
++  quoteNotes   QuoteNote[]
+ }
+ 
+ model Customer {
+@@ -79,6 +82,8 @@ model Customer {
+   fullName  String
+   email     String
+   phone     String
++  companyName String?
++  address   String?
+   createdAt DateTime         @default(now())
+   updatedAt DateTime         @updatedAt
+   requests  ServiceRequest[]
+@@ -227,12 +232,17 @@ model Quote {
+   reference  String      @unique
+   customerId String
+   customer   Customer    @relation(fields: [customerId], references: [id])
+-  status     QuoteStatus @default(DRAFT)
++  status     QuoteStatus @default(REQUESTED)
++  requestNotes String?
++  adminNotes String?
++  followUpAt DateTime?
++  lastContactedAt DateTime?
+   subtotal   Decimal     @db.Decimal(12, 2)
+   tax        Decimal     @default(0) @db.Decimal(12, 2)
+   total      Decimal     @db.Decimal(12, 2)
+   validUntil DateTime?
+   items      QuoteItem[]
++  notes      QuoteNote[]
+   createdAt  DateTime    @default(now())
+   updatedAt  DateTime    @updatedAt
+ }
+@@ -323,3 +333,16 @@ model AuditLog {
+ 
+   @@index([createdAt])
+ }
++
++
++model QuoteNote {
++  id        String    @id @default(cuid())
++  quoteId   String
++  quote     Quote     @relation(fields: [quoteId], references: [id], onDelete: Cascade)
++  adminId   String
++  admin     AdminUser @relation(fields: [adminId], references: [id])
++  body      String
++  createdAt DateTime  @default(now())
++
++  @@index([quoteId, createdAt])
++}
+diff --git a/public/uploads/products/.gitkeep b/public/uploads/products/.gitkeep
+new file mode 100644
+index 0000000..e69de29
+diff --git a/src/app/(site)/business-services/page.tsx b/src/app/(site)/business-services/page.tsx
+index 592767d..b8ba40a 100644
+--- a/src/app/(site)/business-services/page.tsx
++++ b/src/app/(site)/business-services/page.tsx
+@@ -15,7 +15,7 @@ export default async function BusinessServicesPage() {
+   });
+   const services = category?.services ?? [];
+   return <>
+-    <PageHero eyebrow="BUSINESS SERVICES" variant="split" visual="business" mindmap="business" title="Build a stronger" accent="business foundation." description="Starting and running a business involves many moving parts. Explore practical support with business setup, documentation, administration, consulting and digital workflows." primaryLabel="Discuss your business needs" primaryHref="/contact" secondaryLabel="Explore technology" secondaryHref="/technology-it" />
++    <PageHero eyebrow="BUSINESS SERVICES" variant="split" visual="business" mindmap="business" title="Build a stronger" accent="business foundation." description="Starting and running a business involves many moving parts. Explore practical support with business setup, documentation, administration, consulting and digital workflows." primaryLabel="Discuss your business needs" primaryHref="/contact" secondaryLabel="Explore technology" secondaryHref="/technology-it" serviceBackground />
+     <section className="page-section section-container"><div className="page-section-heading"><span className="section-kicker">WAYS WE CAN SUPPORT YOU</span><h2>Make the next business step <span>clearer.</span></h2><p>Choose an area to learn more. Service scope and availability are confirmed during your enquiry.</p></div>
+       {services.length ? <div className="content-card-grid">{services.map((service, index) => <ContentCard key={service.id} number={String(index + 1).padStart(2, "0")} icon={getServiceIcon(service.icon)} title={service.name} description={service.shortDescription} href={`/services/${service.slug}`} />)}</div> : <div className="service-empty-state"><h3>Business services are being updated.</h3><p>Please contact us to discuss the support you need.</p><Link className="button button-primary" href="/contact">Contact Arkyl Ventures <ArrowUpRight size={16} /></Link></div>}
+       <p className="compliance-note">Business registration assistance is administrative support and does not replace official CIPC processes or guarantee registration or approval. Financing enquiries are not loan approvals; eligibility, affordability and any applicable regulatory requirements must be assessed by the relevant provider.</p>
+diff --git a/src/app/(site)/cart/page.tsx b/src/app/(site)/cart/page.tsx
+new file mode 100644
+index 0000000..f345a6b
+--- /dev/null
++++ b/src/app/(site)/cart/page.tsx
+@@ -0,0 +1,3 @@
++import { PageHero } from "@/components/site/page-hero";
++import { CartPage } from "@/components/shop/cart-page";
++export default function CartRoute(){return <><PageHero eyebrow="ARKYL SHOP" variant="editorial" title="Your shopping" accent="cart." description="Review quantities and products before continuing to checkout."/><section className="page-section section-container"><CartPage/></section></>}
+diff --git a/src/app/(site)/checkout/page.tsx b/src/app/(site)/checkout/page.tsx
+new file mode 100644
+index 0000000..bdfc3ea
+--- /dev/null
++++ b/src/app/(site)/checkout/page.tsx
+@@ -0,0 +1,3 @@
++import { PageHero } from "@/components/site/page-hero";
++import { CheckoutForm } from "@/components/shop/checkout-form";
++export default function CheckoutPage(){return <><PageHero eyebrow="SECURE CHECKOUT" variant="editorial" title="Complete your" accent="order." description="Provide your details and review your order before proceeding to the payment stage."/><section className="page-section section-container"><CheckoutForm/></section></>}
+diff --git a/src/app/(site)/layout.tsx b/src/app/(site)/layout.tsx
+index eae6a52..d176d96 100644
+--- a/src/app/(site)/layout.tsx
++++ b/src/app/(site)/layout.tsx
+@@ -2,14 +2,15 @@ import type { ReactNode } from "react";
+ import { SiteHeader } from "@/components/layout/site-header";
+ import { SiteFooter } from "@/components/layout/site-footer";
+ import { BackgroundEffects } from "@/components/site/background-effects";
++import { CartProvider } from "@/components/shop/cart-provider";
+ 
+ export default function SiteLayout({ children }: { children: ReactNode }) {
+   return (
+-    <div className="site-shell">
++    <CartProvider><div className="site-shell">
+       <BackgroundEffects />
+       <SiteHeader />
+       <main className="site-main">{children}</main>
+       <SiteFooter />
+-    </div>
++    </div></CartProvider>
+   );
+ }
+diff --git a/src/app/(site)/payment/[reference]/page.tsx b/src/app/(site)/payment/[reference]/page.tsx
+new file mode 100644
+index 0000000..ea4470d
+--- /dev/null
++++ b/src/app/(site)/payment/[reference]/page.tsx
+@@ -0,0 +1,10 @@
++import Link from "next/link";
++import { notFound } from "next/navigation";
++import { PageHero } from "@/components/site/page-hero";
++import { prisma } from "@/lib/prisma";
++export const dynamic="force-dynamic";
++export default async function PaymentPage({params}:{params:Promise<{reference:string}>}){
++ const {reference}=await params;const order=await prisma.order.findUnique({where:{reference},include:{customer:true,items:true,payments:true}});
++ if(!order)notFound();
++ return <><PageHero eyebrow="PAYMENT" variant="editorial" title="Your order is" accent="prepared." description="Your order has been recorded. Online payment will become available when the selected payment provider is connected."/><section className="page-section section-container"><div className="payment-panel"><span className="section-kicker">ORDER {order.reference}</span><h2>R {Number(order.total).toFixed(2)}</h2><p>Payment status: <strong>{order.payments[0]?.status??"PENDING"}</strong></p><p>This checkout is currently in payment-integration mode. No payment has been collected and the order is not marked as paid. Do not transfer funds manually against this page.</p><p>Customer: {order.customer.fullName} · {order.customer.email}</p><Link className="button button-primary" href="/shop">Continue browsing</Link></div></section></>;
++}
+diff --git a/src/app/(site)/quote/page.tsx b/src/app/(site)/quote/page.tsx
+new file mode 100644
+index 0000000..f84e360
+--- /dev/null
++++ b/src/app/(site)/quote/page.tsx
+@@ -0,0 +1,3 @@
++import { PageHero } from "@/components/site/page-hero";
++import { QuoteRequestForm } from "@/components/shop/quote-request-form";
++export default function QuotePage(){return <><PageHero eyebrow="BUSINESS QUOTATIONS" variant="editorial" title="A considered" accent="quotation." description="Select products in the shop, then submit your company and contact details. Our team will review your request and follow up."/><section className="page-section section-container"><QuoteRequestForm/></section></>}
+diff --git a/src/app/(site)/quotes/[reference]/download/page.tsx b/src/app/(site)/quotes/[reference]/download/page.tsx
+new file mode 100644
+index 0000000..79e8fbe
+--- /dev/null
++++ b/src/app/(site)/quotes/[reference]/download/page.tsx
+@@ -0,0 +1,9 @@
++import { notFound } from "next/navigation";
++import { prisma } from "@/lib/prisma";
++import { QuotePrintButton } from "@/components/shop/quote-print-button";
++export const dynamic="force-dynamic";
++export default async function QuoteDownloadPage({params}:{params:Promise<{reference:string}>}){
++ const {reference}=await params;const quote=await prisma.quote.findUnique({where:{reference},include:{customer:true,items:true}});
++ if(!quote)notFound();
++ return <main className="quote-document"><div className="quote-document-actions"><a href="/shop">Arkyl Ventures</a><QuotePrintButton/></div><header><div className="quote-document-brand"><img src="/images/logo-icon.png" alt="Arkyl Ventures" /><div><h1>ARKYL <span>VENTURES</span></h1><p>Where Possibilities Begin.</p></div></div><div><strong>QUOTATION REQUEST</strong><p>{quote.reference}</p><p>{quote.createdAt.toLocaleDateString("en-ZA")}</p></div></header><section><h2>Prepared for</h2><p><strong>{quote.customer.companyName||quote.customer.fullName}</strong></p><p>{quote.customer.fullName}</p><p>{quote.customer.email} · {quote.customer.phone}</p><p>{quote.customer.address}</p></section><table><thead><tr><th>Product / description</th><th>Qty</th><th>Unit price</th><th>Line total</th></tr></thead><tbody>{quote.items.map(item=><tr key={item.id}><td>{item.description}</td><td>{item.quantity}</td><td>R {Number(item.unitPrice).toFixed(2)}</td><td>R {Number(item.lineTotal).toFixed(2)}</td></tr>)}</tbody></table><div className="quote-total"><span>Indicative subtotal</span><strong>R {Number(quote.subtotal).toFixed(2)}</strong></div><section><h2>Important information</h2><p>This document confirms receipt of a quotation request. Prices and availability are indicative and subject to review and written confirmation by Arkyl Ventures. This is not a tax invoice or a payment request.</p>{quote.requestNotes?<p><strong>Additional requirements:</strong> {quote.requestNotes}</p>:null}</section><footer>Arkyl Ventures · Where Possibilities Begin.</footer></main>;
++}
+diff --git a/src/app/(site)/services/[slug]/page.tsx b/src/app/(site)/services/[slug]/page.tsx
+index 9d815fe..2783b87 100644
+--- a/src/app/(site)/services/[slug]/page.tsx
++++ b/src/app/(site)/services/[slug]/page.tsx
+@@ -354,7 +354,7 @@ export default async function ServiceDetailPage({
+         primaryHref="/contact"
+         secondaryLabel={`Back to ${parentLabel}`}
+         secondaryHref={parentHref}
+-      />
++      serviceBackground />
+ 
+       {/* RELATED SERVICES MARQUEE */}
+       {relatedServiceItems.length > 0 && (
+diff --git a/src/app/(site)/services/category/[slug]/page.tsx b/src/app/(site)/services/category/[slug]/page.tsx
+index ac31238..2df04ea 100644
+--- a/src/app/(site)/services/category/[slug]/page.tsx
++++ b/src/app/(site)/services/category/[slug]/page.tsx
+@@ -28,7 +28,7 @@ export default async function ServiceCategoryPage({ params }: CategoryParams) {
+   const category = await findPublicCategory(slug);
+   if (!category) notFound();
+   return <>
+-    <PageHero eyebrow="SERVICE CATEGORY" variant="split" visual={category.slug === "technology-it" ? "technology" : "business"} mindmap={category.slug === "technology-it" ? "technology" : category.slug === "business-services" ? "business" : "services"} breadcrumbs={[{ label: "Services", href: "/services" }, { label: category.name }]} title={category.name} accent="made practical." description={category.description || `Explore the ${category.name} services currently offered by Arkyl Ventures.`} primaryLabel="Discuss your requirements" primaryHref="/contact" secondaryLabel="All services" secondaryHref="/services" />
++    <PageHero eyebrow="SERVICE CATEGORY" variant="split" visual={category.slug === "technology-it" ? "technology" : "business"} mindmap={category.slug === "technology-it" ? "technology" : category.slug === "business-services" ? "business" : "services"} breadcrumbs={[{ label: "Services", href: "/services" }, { label: category.name }]} title={category.name} accent="made practical." description={category.description || `Explore the ${category.name} services currently offered by Arkyl Ventures.`} primaryLabel="Discuss your requirements" primaryHref="/contact" secondaryLabel="All services" secondaryHref="/services" serviceBackground />
+     <section className="page-section section-container"><div className="page-section-heading"><span className="section-kicker">AVAILABLE SERVICES</span><h2>Explore this <span>service category.</span></h2></div><div className="content-card-grid">{category.services.map((service, index) => <ContentCard key={service.id} number={String(index + 1).padStart(2, "0")} icon={getServiceIcon(service.icon)} title={service.name} description={service.shortDescription} href={`/services/${service.slug}`} />)}</div><p className="service-category-footer"><Link className="text-link" href="/services">Browse all service categories <ArrowUpRight size={15} /></Link></p></section>
+   </>;
+ }
+diff --git a/src/app/(site)/services/page.tsx b/src/app/(site)/services/page.tsx
+index fcd9b93..19de121 100644
+--- a/src/app/(site)/services/page.tsx
++++ b/src/app/(site)/services/page.tsx
+@@ -45,8 +45,8 @@ export default async function ServicesDirectoryPage() {
+         primaryHref="/contact"
+         secondaryLabel="About Arkyl"
+         secondaryHref="/about"
+-      />
+-      
++      serviceBackground />
++
+       <section className="page-section section-container">
+         {categories.length ? (
+           categories.map((category) => (
+diff --git a/src/app/(site)/shop/[category]/page.tsx b/src/app/(site)/shop/[category]/page.tsx
+index 8676436..7d9955a 100644
+--- a/src/app/(site)/shop/[category]/page.tsx
++++ b/src/app/(site)/shop/[category]/page.tsx
+@@ -1,62 +1,11 @@
+ import { notFound } from "next/navigation";
+-import Link from "next/link";
+-import { ArrowUpRight, PackageSearch } from "lucide-react";
+ import { PageHero } from "@/components/site/page-hero";
+-import { shopCategories } from "@/data/public-content";
+-
+-export function generateStaticParams() {
+-  return shopCategories.map((category) => ({ category: category.slug }));
+-}
+-
+-export default async function ShopCategoryPage({
+-  params,
+-}: {
+-  params: Promise<{ category: string }>;
+-}) {
+-  const { category: slug } = await params;
+-  const category = shopCategories.find((item) => item.slug === slug);
+-  if (!category) notFound();
+-  return (
+-    <>
+-      <PageHero
+-        eyebrow="ARKYL SHOP / CATEGORY"
+-        variant="listing"
+-        visual="shop"
+-        breadcrumbs={[{ label: "Shop", href: "/shop" }, { label: category.title }]}
+-        title={category.title}
+-        accent="at Arkyl."
+-        description={category.description}
+-        primaryLabel="Ask about availability"
+-        primaryHref="/contact"
+-        secondaryLabel="All shop categories"
+-        secondaryHref="/shop"
+-      />
+-      <section className="page-section section-container">
+-        <div className="page-section-heading">
+-          <span className="section-kicker">CATEGORY OVERVIEW</span>
+-          <h2>
+-            Choose with <span>confidence.</span>
+-          </h2>
+-          <p>{category.detail}</p>
+-        </div>
+-        <div className="category-empty-state glass-card">
+-          <span className="category-empty-icon">
+-            <PackageSearch size={27} />
+-          </span>
+-          <div>
+-            <span className="shop-label">PRODUCTS WILL APPEAR HERE</span>
+-            <h3>This category does not have published product listings yet.</h3>
+-            <p>
+-              When products are added and published, they will be displayed here
+-              with their images, prices, specifications and availability
+-              information.
+-            </p>
+-            <Link className="text-link" href="/contact">
+-              Enquire about this category <ArrowUpRight size={16} />
+-            </Link>
+-          </div>
+-        </div>
+-      </section>
+-    </>
+-  );
++import { ProductCard } from "@/components/shop/product-card";
++import { prisma } from "@/lib/prisma";
++export const dynamic="force-dynamic";
++export default async function ShopCategoryPage({params}:{params:Promise<{category:string}>}){
++ const {category:slug}=await params;
++ const category=await prisma.category.findFirst({where:{slug,active:true},include:{products:{where:{status:"PUBLISHED",deletedAt:null},include:{images:{orderBy:{sortOrder:"asc"},take:1}},orderBy:[{featured:"desc"},{name:"asc"}]}}});
++ if(!category)notFound();
++ return <><PageHero eyebrow="ARKYL SHOP / CATEGORY" variant="listing" visual="shop" title={category.name} accent="available products." description={category.description||`Explore available ${category.name.toLowerCase()} products from Arkyl Ventures.`} primaryLabel="Browse products" primaryHref="#products" secondaryLabel="All products" secondaryHref="/shop"/><section id="products" className="page-section section-container"><div className="shop-product-grid">{category.products.map(p=><ProductCard key={p.id} product={{id:p.id,name:p.name,slug:p.slug,price:Number(p.price),shortDescription:p.shortDescription,stockQuantity:p.stockQuantity,imageUrl:p.images[0]?.url??null}}/>)}</div>{category.products.length===0?<div className="shop-state"><h2>No published products in this category yet.</h2><p>Check back soon or contact us about sourcing a product.</p></div>:null}</section></>;
+ }
+diff --git a/src/app/(site)/shop/page.tsx b/src/app/(site)/shop/page.tsx
+index b01db32..3d8360d 100644
+--- a/src/app/(site)/shop/page.tsx
++++ b/src/app/(site)/shop/page.tsx
+@@ -1,83 +1,18 @@
+ import Link from "next/link";
+-import { ArrowUpRight, ShoppingBag } from "lucide-react";
++import { ArrowUpRight } from "lucide-react";
+ import { PageHero } from "@/components/site/page-hero";
+-import { ContentCard } from "@/components/site/content-card";
+-import { shopCategories } from "@/data/public-content";
+-
+-export const metadata = {
+-  title: "Shop | Arkyl Ventures",
+-  description:
+-    "Explore technology, smartphones, home appliances and furniture categories at Arkyl Ventures.",
+-};
+-
+-export default function ShopPage() {
+-  return (
+-    <>
+-      <PageHero
+-        eyebrow="THE ARKYL SHOP"
+-        variant="listing"
+-        visual="shop"
+-        title="Useful products."
+-        accent="Considered choices."
+-        description="Explore the product areas Arkyl Ventures is building. Product availability and listings will appear as items are added and published to the catalogue."
+-        primaryLabel="Explore technology"
+-        primaryHref="/shop/technology"
+-        secondaryLabel="Ask about a product"
+-        secondaryHref="/contact"
+-      />
+-      <section className="page-section section-container">
+-        <div className="page-section-heading">
+-          <span className="section-kicker">SHOP BY CATEGORY</span>
+-          <h2>
+-            Find the right <span>place to start.</span>
+-          </h2>
+-          <p>
+-            Our category structure is designed to grow beyond technology as new
+-            product ranges become available.
+-          </p>
+-        </div>
+-        <div className="content-card-grid shop-category-grid">
+-          {shopCategories.map((category, index) => (
+-            <ContentCard
+-              key={category.slug}
+-              number={String(index + 1).padStart(2, "0")}
+-              icon={category.icon}
+-              title={category.title}
+-              description={category.description}
+-              href={`/shop/${category.slug}`}
+-              linkLabel="Explore category"
+-            />
+-          ))}
+-        </div>
+-        <div className="shop-catalogue-note">
+-          <ShoppingBag size={21} />
+-          <div>
+-            <strong>Catalogue availability</strong>
+-            <p>
+-              Only products that have been added and published will be presented
+-              as available for purchase. No sample listings or placeholder
+-              prices are shown.
+-            </p>
+-          </div>
+-        </div>
+-      </section>
+-      <section className="page-callout section-container">
+-        <div>
+-          <span className="section-kicker">
+-            LOOKING FOR SOMETHING SPECIFIC?
+-          </span>
+-          <h2>
+-            Ask us about a <span>product.</span>
+-          </h2>
+-          <p>
+-            Tell us what you are looking for and we can discuss availability or
+-            future sourcing options.
+-          </p>
+-        </div>
+-        <Link className="button button-primary" href="/contact">
+-          Send an enquiry <ArrowUpRight size={17} />
+-        </Link>
+-      </section>
+-    </>
+-  );
++import { ProductCard } from "@/components/shop/product-card";
++import { prisma } from "@/lib/prisma";
++export const dynamic="force-dynamic";
++export const metadata={title:"Shop | Arkyl Ventures",description:"Shop selected technology and everyday products from Arkyl Ventures."};
++export default async function ShopPage(){
++ const [categories,products]=await Promise.all([
++  prisma.category.findMany({where:{active:true,products:{some:{status:"PUBLISHED",deletedAt:null}}},orderBy:{name:"asc"}}),
++  prisma.product.findMany({where:{status:"PUBLISHED",deletedAt:null,category:{active:true}},include:{images:{orderBy:{sortOrder:"asc"},take:1}},orderBy:[{featured:"desc"},{createdAt:"desc"}],take:12})
++ ]);
++ return <><PageHero eyebrow="THE ARKYL SHOP" variant="listing" visual="shop" title="Useful products." accent="Considered choices." description="Explore products selected for work, business and everyday use. Product availability and pricing are updated from our catalogue." primaryLabel="Browse products" primaryHref="#products" secondaryLabel="Request a quotation" secondaryHref="/quote"/>
++ <section id="products" className="page-section section-container"><div className="page-section-heading"><span className="section-kicker">SHOP THE CATALOGUE</span><h2>Products available <span>now.</span></h2><p>Browse current listings or explore a product category.</p></div>
++ <nav className="shop-category-pills">{categories.map(c=><Link key={c.id} href={`/shop/${c.slug}`}>{c.name}</Link>)}</nav>
++ {products.length?<div className="shop-product-grid">{products.map(p=><ProductCard key={p.id} product={{id:p.id,name:p.name,slug:p.slug,price:Number(p.price),shortDescription:p.shortDescription,stockQuantity:p.stockQuantity,imageUrl:p.images[0]?.url??null}}/>)}</div>:<div className="shop-state"><h2>New products are being prepared.</h2><p>There are no published products in the catalogue yet.</p></div>}
++ </section><section className="page-callout section-container"><div><span className="section-kicker">BUSINESS AND BULK ORDERS</span><h2>Need a formal <span>quotation?</span></h2><p>Select products and submit your company details for a quotation request.</p></div><Link className="button button-primary" href="/quote">Request a quotation <ArrowUpRight size={17}/></Link></section></>;
+ }
+diff --git a/src/app/(site)/shop/product/[slug]/page.tsx b/src/app/(site)/shop/product/[slug]/page.tsx
+new file mode 100644
+index 0000000..5e3c619
+--- /dev/null
++++ b/src/app/(site)/shop/product/[slug]/page.tsx
+@@ -0,0 +1,10 @@
++import { notFound } from "next/navigation";
++import { PageHero } from "@/components/site/page-hero";
++import { AddToCartButton } from "@/components/shop/add-to-cart-button";
++import { prisma } from "@/lib/prisma";
++export const dynamic="force-dynamic";
++export default async function ProductDetailPage({params}:{params:Promise<{slug:string}>}){
++ const {slug}=await params;const product=await prisma.product.findFirst({where:{slug,status:"PUBLISHED",deletedAt:null,category:{active:true}},include:{category:true,images:{orderBy:{sortOrder:"asc"}}}});
++ if(!product)notFound();const image=product.images[0]?.url??null;
++ return <><PageHero eyebrow={`ARKYL SHOP / ${product.category.name.toUpperCase()}`} variant="editorial" visual="shop" title={product.name} accent="available from Arkyl." description={product.shortDescription||product.description.slice(0,180)} primaryLabel="Browse shop" primaryHref="/shop" secondaryLabel="Request quotation" secondaryHref="/quote"/><section className="page-section section-container product-detail-layout"><div className="product-detail-image">{image?<img src={image} alt={product.name}/>:<span>ARKYL / PRODUCT</span>}</div><div><span className="section-kicker">{product.category.name}</span><h2>{product.name}</h2><p>{product.description}</p><strong className="product-detail-price">R {Number(product.price).toFixed(2)}</strong><p>{product.stockQuantity>0?`${product.stockQuantity} available`: "Currently out of stock"}</p><AddToCartButton product={{productId:product.id,name:product.name,slug:product.slug,price:Number(product.price),imageUrl:image,stockQuantity:product.stockQuantity}}/></div></section></>;
++}
+diff --git a/src/app/(site)/technology-it/page.tsx b/src/app/(site)/technology-it/page.tsx
+index c2f8c0e..ed4cafe 100644
+--- a/src/app/(site)/technology-it/page.tsx
++++ b/src/app/(site)/technology-it/page.tsx
+@@ -36,9 +36,9 @@ export default async function TechnologyPage() {
+         primaryLabel="Discuss your requirements"
+         primaryHref="/contact"
+         secondaryLabel="View the shop"
+-        secondaryHref="/shop/technology"
+-         
+-      />
++        secondaryHref="/shop"
++
++      serviceBackground />
+       <section className="page-section section-container">
+         <div className="page-section-heading">
+           <span className="section-kicker">OUR TECHNOLOGY SERVICES</span>
+diff --git a/src/app/admin/(dashboard)/layout.tsx b/src/app/admin/(dashboard)/layout.tsx
+index aa1ee41..936ede5 100644
+--- a/src/app/admin/(dashboard)/layout.tsx
++++ b/src/app/admin/(dashboard)/layout.tsx
+@@ -4,6 +4,7 @@ import { redirect } from "next/navigation";
+ import { signOut } from "@/auth";
+ import { getCurrentAdmin } from "@/lib/admin-auth";
+ import { ScrollReveal } from "@/components/motion/scroll-reveal";
++import { ArkylMark } from "@/components/site/arkyl-mark";
+ 
+ export default async function AdminLayout({
+   children,
+@@ -17,7 +18,7 @@ export default async function AdminLayout({
+     <div className="admin-shell">
+       <aside className="admin-sidebar">
+         <Link href="/admin" className="admin-brand">
+-          <span>AV</span>
++          <ArkylMark />
+           <strong>
+             ARKYL <em>VENTURES</em>
+           </strong>
+@@ -27,6 +28,10 @@ export default async function AdminLayout({
+           <Link href="/admin">Overview</Link>
+           <Link href="/admin/services">Services</Link>
+           <Link href="/admin/service-categories">Service categories</Link>
++          <Link href="/admin/products">Products</Link>
++          <Link href="/admin/orders">Orders</Link>
++          <Link href="/admin/products/categories">Product categories</Link>
++          <Link href="/admin/quotes">Quotation requests</Link>
+         </nav>
+         <div className="admin-sidebar-bottom">
+           <span className="admin-user-initial">
+diff --git a/src/app/admin/(dashboard)/orders/page.tsx b/src/app/admin/(dashboard)/orders/page.tsx
+new file mode 100644
+index 0000000..9cccc40
+--- /dev/null
++++ b/src/app/admin/(dashboard)/orders/page.tsx
+@@ -0,0 +1,6 @@
++import { prisma } from "@/lib/prisma";
++export const dynamic="force-dynamic";
++export default async function AdminOrdersPage(){
++ const orders=await prisma.order.findMany({include:{customer:true,items:true,payments:true},orderBy:{createdAt:"desc"}});
++ return <><header className="admin-page-header"><div><span className="admin-eyebrow">COMMERCE / FULFILMENT</span><h1>Orders</h1><p>Review customer orders, payment state and fulfilment progress.</p></div></header><div className="admin-panel"><div className="admin-table-wrap"><table className="admin-table"><thead><tr><th>Order</th><th>Customer</th><th>Items</th><th>Total</th><th>Payment</th><th>Order status</th><th>Date</th></tr></thead><tbody>{orders.map(o=><tr key={o.id}><td><strong>{o.reference}</strong></td><td>{o.customer.fullName}<small>{o.customer.email}</small></td><td>{o.items.reduce((n,i)=>n+i.quantity,0)}</td><td>R {Number(o.total).toFixed(2)}</td><td>{o.payments[0]?.status||"PENDING"}</td><td>{o.status}</td><td>{o.createdAt.toLocaleDateString("en-ZA")}</td></tr>)}</tbody></table>{orders.length===0?<p className="admin-note">No orders have been placed.</p>:null}</div></div></>;
++}
+diff --git a/src/app/admin/(dashboard)/page.tsx b/src/app/admin/(dashboard)/page.tsx
+index 7c04459..0be000c 100644
+--- a/src/app/admin/(dashboard)/page.tsx
++++ b/src/app/admin/(dashboard)/page.tsx
+@@ -1,5 +1,5 @@
+ import Link from "next/link";
+-import { ArrowUpRight, Eye, Layers3, Plus, Settings2 } from "lucide-react";
++import { ArrowUpRight, Eye, Layers3, Plus, Settings2, ShoppingBag, FileText } from "lucide-react";
+ import { prisma } from "@/lib/prisma";
+ 
+ export const metadata = { title: "Administration | Arkyl Ventures" };
+@@ -10,7 +10,7 @@ export default async function AdminHomePage({
+   searchParams: Promise<{ access?: string }>;
+ }) {
+   const params = await searchParams;
+-  const [total, published, hidden, drafts, categories] = await Promise.all([
++  const [total, published, hidden, drafts, categories, products, quotes] = await Promise.all([
+     prisma.service.count({ where: { deletedAt: null } }),
+     prisma.service.count({
+       where: { status: "PUBLISHED", isVisible: true, deletedAt: null },
+@@ -20,6 +20,8 @@ export default async function AdminHomePage({
+     }),
+     prisma.service.count({ where: { status: "DRAFT", deletedAt: null } }),
+     prisma.serviceCategory.count({ where: { active: true } }),
++    prisma.product.count({ where: { deletedAt: null } }),
++    prisma.quote.count(),
+   ]);
+ 
+   return (
+@@ -96,6 +98,22 @@ export default async function AdminHomePage({
+             </span>
+             <ArrowUpRight size={17} />
+           </Link>
++          <Link href="/admin/products">
++            <ShoppingBag size={19} />
++            <span>
++              <strong>Manage products</strong>
++              <small>{products} products · listings, stock and pricing</small>
++            </span>
++            <ArrowUpRight size={17} />
++          </Link>
++          <Link href="/admin/quotes">
++            <FileText size={19} />
++            <span>
++              <strong>Quotation requests</strong>
++              <small>{quotes} customer requests · review and follow up</small>
++            </span>
++            <ArrowUpRight size={17} />
++          </Link>
+           <Link href="/admin/services/new">
+             <Plus size={19} />
+             <span>
+diff --git a/src/app/admin/(dashboard)/products/[id]/page.tsx b/src/app/admin/(dashboard)/products/[id]/page.tsx
+new file mode 100644
+index 0000000..d6abaed
+--- /dev/null
++++ b/src/app/admin/(dashboard)/products/[id]/page.tsx
+@@ -0,0 +1,11 @@
++import { notFound } from "next/navigation";
++import { ProductForm } from "@/components/admin/product-form";
++import { prisma } from "@/lib/prisma";
++export const dynamic = "force-dynamic";
++export default async function EditProductPage({ params }: { params: Promise<{id:string}> }) {
++  const {id}=await params;
++  const [product,categories]=await Promise.all([prisma.product.findFirst({where:{id,deletedAt:null},include:{images:{orderBy:{sortOrder:"asc"}}}}),prisma.category.findMany({where:{active:true},orderBy:{name:"asc"}})]);
++  if(!product) notFound();
++  const productValue = { ...product, price: product.price.toString(), compareAtPrice: product.compareAtPrice?.toString() ?? null };
++  return <><header className="admin-page-header"><div><span className="admin-eyebrow">COMMERCE / PRODUCTS</span><h1>Edit product</h1><p>Update product information, image, price and availability.</p></div></header><ProductForm product={productValue} categories={categories.map(({id,name})=>({id,name}))}/></>;
++}
+diff --git a/src/app/admin/(dashboard)/products/actions.ts b/src/app/admin/(dashboard)/products/actions.ts
+new file mode 100644
+index 0000000..ef15959
+--- /dev/null
++++ b/src/app/admin/(dashboard)/products/actions.ts
+@@ -0,0 +1,86 @@
++"use server";
++
++import { revalidatePath } from "next/cache";
++import { redirect } from "next/navigation";
++import { Prisma } from "@prisma/client";
++import { requireAdmin } from "@/lib/admin-auth";
++import { prisma } from "@/lib/prisma";
++
++function slugify(value: string) {
++  return value.toLowerCase().trim().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
++}
++
++export async function saveProduct(formData: FormData) {
++  await requireAdmin();
++  const id = String(formData.get("id") || "");
++  const name = String(formData.get("name") || "").trim();
++  const categoryId = String(formData.get("categoryId") || "");
++  const description = String(formData.get("description") || "").trim();
++  const price = Number(formData.get("price"));
++  const stockQuantity = Number(formData.get("stockQuantity"));
++  const imageUrl = String(formData.get("imageUrl") || "");
++  const status = String(formData.get("status") || "DRAFT");
++  if (name.length < 2 || description.length < 5 || !Number.isFinite(price) || price < 0 || !Number.isInteger(stockQuantity) || stockQuantity < 0) {
++    throw new Error("Please provide valid product details.");
++  }
++  const category = await prisma.category.findFirst({ where: { id: categoryId, active: true } });
++  if (!category) throw new Error("Select an active product category.");
++  const slug = slugify(String(formData.get("slug") || name));
++  if (!slug) throw new Error("A valid product URL is required.");
++
++  const values = {
++    name, slug, categoryId, description, shortDescription: String(formData.get("shortDescription") || "").trim() || null,
++    sku: String(formData.get("sku") || "").trim() || null,
++    brand: String(formData.get("brand") || "").trim() || null,
++    model: String(formData.get("model") || "").trim() || null,
++    price: new Prisma.Decimal(price),
++    compareAtPrice: String(formData.get("compareAtPrice") || "").trim() ? new Prisma.Decimal(String(formData.get("compareAtPrice"))) : null,
++    stockQuantity,
++    status: status === "PUBLISHED" ? "PUBLISHED" : status === "ARCHIVED" ? "ARCHIVED" : "DRAFT",
++    featured: formData.get("featured") === "on",
++  } as const;
++
++  const existing = id ? await prisma.product.findUnique({ where: { id }, select: { stockQuantity: true } }) : null;
++  if (id && !existing) throw new Error("The selected product could not be found.");
++  const product = await prisma.$transaction(async (tx) => {
++    const saved = id
++      ? await tx.product.update({ where: { id }, data: values })
++      : await tx.product.create({ data: values });
++    const previousStock = existing?.stockQuantity ?? 0;
++    const quantityChange = stockQuantity - previousStock;
++    if (quantityChange !== 0) {
++      await tx.inventoryMovement.create({
++        data: {
++          productId: saved.id,
++          quantityChange,
++          reason: id ? "ADMIN_STOCK_ADJUSTMENT" : "INITIAL_STOCK",
++          reference: "ADMIN_PRODUCT_FORM",
++        },
++      });
++    }
++    return saved;
++  });
++  if (imageUrl) {
++    await prisma.productImage.deleteMany({ where: { productId: product.id } });
++    await prisma.productImage.create({ data: { productId: product.id, url: imageUrl, storageKey: imageUrl, altText: `${name} product image` } });
++  }
++  revalidatePath("/shop");
++  revalidatePath(`/shop/${category.slug}`);
++  revalidatePath("/admin/products");
++  redirect("/admin/products");
++}
++
++export async function saveCategory(formData: FormData) {
++  await requireAdmin();
++  const name = String(formData.get("name") || "").trim();
++  const slug = slugify(String(formData.get("slug") || name));
++  if (name.length < 2 || !slug) throw new Error("Enter a category name.");
++  await prisma.category.upsert({
++    where: { slug },
++    create: { name, slug, description: String(formData.get("description") || "").trim() || null },
++    update: { name, description: String(formData.get("description") || "").trim() || null, active: true },
++  });
++  revalidatePath("/admin/products/categories");
++  revalidatePath("/shop");
++  redirect("/admin/products/categories");
++}
+diff --git a/src/app/admin/(dashboard)/products/categories/page.tsx b/src/app/admin/(dashboard)/products/categories/page.tsx
+new file mode 100644
+index 0000000..5a2760e
+--- /dev/null
++++ b/src/app/admin/(dashboard)/products/categories/page.tsx
+@@ -0,0 +1,7 @@
++import { saveCategory } from "@/app/admin/(dashboard)/products/actions";
++import { prisma } from "@/lib/prisma";
++export const dynamic="force-dynamic";
++export default async function ProductCategoriesPage(){
++ const categories=await prisma.category.findMany({orderBy:{name:"asc"}});
++ return <><header className="admin-page-header"><div><span className="admin-eyebrow">COMMERCE / CATALOGUE</span><h1>Product categories</h1><p>Organise the shop catalogue without changing application code.</p></div></header><div className="admin-panel"><h2>Create a category</h2><form action={saveCategory} className="admin-form-grid"><label className="admin-field">Category name<input name="name" required/></label><label className="admin-field">URL slug<input name="slug" placeholder="Generated from name"/></label><label className="admin-field admin-field-wide">Description<textarea name="description" rows={2}/></label><button className="admin-primary-button" type="submit">Save category</button></form></div><div className="admin-panel"><h2>Existing categories</h2><ul className="admin-simple-list">{categories.map(c=><li key={c.id}><strong>{c.name}</strong><span>/{c.slug} · {c.active?"Active":"Inactive"}</span></li>)}</ul></div></>;
++}
+diff --git a/src/app/admin/(dashboard)/products/new/page.tsx b/src/app/admin/(dashboard)/products/new/page.tsx
+new file mode 100644
+index 0000000..e1ba183
+--- /dev/null
++++ b/src/app/admin/(dashboard)/products/new/page.tsx
+@@ -0,0 +1,7 @@
++import { ProductForm } from "@/components/admin/product-form";
++import { prisma } from "@/lib/prisma";
++export const dynamic = "force-dynamic";
++export default async function NewProductPage() {
++  const categories = await prisma.category.findMany({ where: { active: true }, orderBy: { name: "asc" } });
++  return <><header className="admin-page-header"><div><span className="admin-eyebrow">COMMERCE / PRODUCTS</span><h1>Add product</h1><p>Create a product listing for the Arkyl Shop.</p></div></header>{categories.length ? <ProductForm categories={categories.map(({id,name})=>({id,name}))}/> : <div className="admin-panel"><p>Create a product category before adding products.</p><a className="admin-primary-button" href="/admin/products/categories">Create category</a></div>}</>;
++}
+diff --git a/src/app/admin/(dashboard)/products/page.tsx b/src/app/admin/(dashboard)/products/page.tsx
+new file mode 100644
+index 0000000..a6a5942
+--- /dev/null
++++ b/src/app/admin/(dashboard)/products/page.tsx
+@@ -0,0 +1,14 @@
++import Link from "next/link";
++import { Plus } from "lucide-react";
++import { prisma } from "@/lib/prisma";
++
++export const dynamic = "force-dynamic";
++export default async function AdminProductsPage() {
++  const products = await prisma.product.findMany({ where: { deletedAt: null }, include: { category: true, images: { take: 1 } }, orderBy: { updatedAt: "desc" } });
++  return <>
++    <header className="admin-page-header"><div><span className="admin-eyebrow">COMMERCE</span><h1>Products</h1><p>Manage product listings, pricing, images and stock availability.</p></div><Link className="admin-primary-button admin-header-action" href="/admin/products/new"><Plus size={16}/> Add product</Link></header>
++    <div className="admin-panel"><div className="admin-panel-heading"><div><span className="admin-eyebrow">CATALOGUE</span><h2>{products.length} products</h2></div><Link className="admin-secondary-button" href="/admin/products/categories">Manage categories</Link></div>
++      <div className="admin-table-wrap"><table className="admin-table"><thead><tr><th>Product</th><th>Category</th><th>Price</th><th>Stock</th><th>Status</th><th></th></tr></thead><tbody>{products.map(p=><tr key={p.id}><td><strong>{p.name}</strong><small>{p.sku || p.slug}</small></td><td>{p.category.name}</td><td>R {p.price.toFixed(2)}</td><td>{p.stockQuantity}</td><td>{p.status}</td><td><Link href={`/admin/products/${p.id}`}>Edit</Link></td></tr>)}</tbody></table>{products.length===0?<p className="admin-note">No products have been created yet.</p>:null}</div>
++    </div>
++  </>;
++}
+diff --git a/src/app/admin/(dashboard)/quotes/[id]/page.tsx b/src/app/admin/(dashboard)/quotes/[id]/page.tsx
+new file mode 100644
+index 0000000..93be0b6
+--- /dev/null
++++ b/src/app/admin/(dashboard)/quotes/[id]/page.tsx
+@@ -0,0 +1,9 @@
++import { notFound } from "next/navigation";
++import { prisma } from "@/lib/prisma";
++import { updateQuote } from "../actions";
++export const dynamic="force-dynamic";
++export default async function AdminQuoteDetailPage({params}:{params:Promise<{id:string}>}){
++ const {id}=await params;const quote=await prisma.quote.findUnique({where:{id},include:{customer:true,items:true,notes:{include:{admin:true},orderBy:{createdAt:"desc"}}}});
++ if(!quote)notFound();
++ return <><header className="admin-page-header"><div><span className="admin-eyebrow">QUOTATION / {quote.reference}</span><h1>{quote.customer.companyName||quote.customer.fullName}</h1><p>Received {quote.createdAt.toLocaleString("en-ZA")} · {quote.customer.email} · {quote.customer.phone}</p><a className="admin-secondary-button" href={`mailto:${quote.customer.email}?subject=${encodeURIComponent(`Arkyl Ventures quotation ${quote.reference}`)}&body=${encodeURIComponent(`Hello ${quote.customer.fullName},\n\nWe are following up on your quotation request ${quote.reference}. Are you still interested in proceeding?\n\nKind regards,\nArkyl Ventures`)}`}>Email customer to follow up</a></div><a className="admin-secondary-button" href={`/quotes/${quote.reference}/download`} target="_blank">Open customer document</a></header><div className="admin-panel"><h2>Requested products</h2><div className="admin-table-wrap"><table className="admin-table"><thead><tr><th>Product</th><th>Qty</th><th>Unit price</th><th>Line total</th></tr></thead><tbody>{quote.items.map(i=><tr key={i.id}><td>{i.description}</td><td>{i.quantity}</td><td>R {Number(i.unitPrice).toFixed(2)}</td><td>R {Number(i.lineTotal).toFixed(2)}</td></tr>)}</tbody></table></div><p><strong>Address:</strong> {quote.customer.address}</p><p><strong>Customer notes:</strong> {quote.requestNotes||"None"}</p><h2>Follow-up management</h2><form action={updateQuote} className="admin-form-grid"><input type="hidden" name="id" value={quote.id}/><label className="admin-field">Status<select name="status" defaultValue={quote.status}>{["REQUESTED","IN_REVIEW","DRAFT","SENT","ACCEPTED","DECLINED","EXPIRED"].map(s=><option key={s}>{s}</option>)}</select></label><label className="admin-field">Follow-up date<input name="followUpAt" type="date" defaultValue={quote.followUpAt?.toISOString().slice(0,10)}/></label><label className="admin-field admin-field-wide">Internal note / follow-up outcome<textarea name="note" rows={4} placeholder="Record a call, email, customer response or next action."/></label><label className="admin-check-grid"><span><input type="checkbox" name="contacted"/> Mark customer as contacted now</span></label><button className="admin-primary-button" type="submit">Save quotation and follow-up</button></form></div><div className="admin-panel"><h2>Follow-up history</h2>{quote.notes.length?quote.notes.map(n=><article className="admin-history-item" key={n.id}><strong>{n.admin.name}</strong><small>{n.createdAt.toLocaleString("en-ZA")}</small><p>{n.body}</p></article>):<p className="admin-note">No internal notes have been added.</p>}</div></>;
++}
+diff --git a/src/app/admin/(dashboard)/quotes/actions.ts b/src/app/admin/(dashboard)/quotes/actions.ts
+new file mode 100644
+index 0000000..7b3bf53
+--- /dev/null
++++ b/src/app/admin/(dashboard)/quotes/actions.ts
+@@ -0,0 +1,14 @@
++"use server";
++import { revalidatePath } from "next/cache";
++import { redirect } from "next/navigation";
++import { requireAdmin } from "@/lib/admin-auth";
++import { prisma } from "@/lib/prisma";
++export async function updateQuote(formData:FormData){
++ const admin=await requireAdmin();const id=String(formData.get("id")||"");const status=String(formData.get("status")||"REQUESTED");
++ const allowed=["REQUESTED","IN_REVIEW","DRAFT","SENT","ACCEPTED","DECLINED","EXPIRED"] as const;
++ if(!allowed.includes(status as typeof allowed[number]))throw new Error("Invalid quotation status.");
++ const note=String(formData.get("note")||"").trim();
++ await prisma.quote.update({where:{id},data:{status:status as typeof allowed[number],followUpAt:formData.get("followUpAt")?new Date(String(formData.get("followUpAt"))):null,lastContactedAt:formData.get("contacted")==="on"?new Date():undefined}});
++ if(note)await prisma.quoteNote.create({data:{quoteId:id,adminId:admin.id,body:note}});
++ revalidatePath("/admin/quotes");revalidatePath(`/admin/quotes/${id}`);redirect(`/admin/quotes/${id}`);
++}
+diff --git a/src/app/admin/(dashboard)/quotes/page.tsx b/src/app/admin/(dashboard)/quotes/page.tsx
+new file mode 100644
+index 0000000..b4dce81
+--- /dev/null
++++ b/src/app/admin/(dashboard)/quotes/page.tsx
+@@ -0,0 +1,7 @@
++import Link from "next/link";
++import { prisma } from "@/lib/prisma";
++export const dynamic="force-dynamic";
++export default async function AdminQuotesPage(){
++ const quotes=await prisma.quote.findMany({include:{customer:true,_count:{select:{items:true}}},orderBy:{createdAt:"desc"}});
++ return <><header className="admin-page-header"><div><span className="admin-eyebrow">CUSTOMER RELATIONSHIPS</span><h1>Quotation requests</h1><p>Review customer requests, track progress and manage follow-ups.</p></div></header><div className="admin-panel"><div className="admin-panel-heading"><h2>{quotes.length} requests</h2></div><div className="admin-table-wrap"><table className="admin-table"><thead><tr><th>Reference</th><th>Customer / company</th><th>Products</th><th>Received</th><th>Status</th><th></th></tr></thead><tbody>{quotes.map(q=><tr key={q.id}><td><strong>{q.reference}</strong></td><td>{q.customer.companyName||q.customer.fullName}<small>{q.customer.email}</small></td><td>{q._count.items}</td><td>{q.createdAt.toLocaleDateString("en-ZA")}</td><td>{q.status}</td><td><Link href={`/admin/quotes/${q.id}`}>Review</Link></td></tr>)}</tbody></table>{quotes.length===0?<p className="admin-note">No quotation requests have been received.</p>:null}</div></div></>;
++}
+diff --git a/src/app/admin/login/page.tsx b/src/app/admin/login/page.tsx
+index 4b62fa3..0cc6cb5 100644
+--- a/src/app/admin/login/page.tsx
++++ b/src/app/admin/login/page.tsx
+@@ -3,6 +3,7 @@ import Link from "next/link";
+ import { ArrowLeft } from "lucide-react";
+ import { getCurrentAdmin } from "@/lib/admin-auth";
+ import { LoginForm } from "@/components/admin/login-form";
++import { ArkylMark } from "@/components/site/arkyl-mark";
+ 
+ export const metadata = { title: "Administrator sign in | Arkyl Ventures" };
+ 
+@@ -14,7 +15,7 @@ export default async function AdminLoginPage() {
+     <main className="admin-auth-page">
+       <section className="admin-auth-card">
+         <Link href="/" className="admin-auth-brand">
+-          <span>AV</span>
++          <ArkylMark />
+           <strong>
+             ARKYL <em>VENTURES</em>
+           </strong>
+diff --git a/src/app/api/admin/uploads/route.ts b/src/app/api/admin/uploads/route.ts
+new file mode 100644
+index 0000000..2e9585c
+--- /dev/null
++++ b/src/app/api/admin/uploads/route.ts
+@@ -0,0 +1,31 @@
++import { NextResponse } from "next/server";
++import { mkdir, writeFile } from "node:fs/promises";
++import path from "node:path";
++import { randomUUID } from "node:crypto";
++import { getCurrentAdmin } from "@/lib/admin-auth";
++
++export const runtime = "nodejs";
++
++const allowed = new Map([
++  ["image/jpeg", ".jpg"],
++  ["image/png", ".png"],
++  ["image/webp", ".webp"],
++]);
++
++export async function POST(request: Request) {
++  const admin = await getCurrentAdmin();
++  if (!admin) return NextResponse.json({ error: "Unauthorised" }, { status: 401 });
++
++  const data = await request.formData();
++  const file = data.get("file");
++  if (!(file instanceof File)) return NextResponse.json({ error: "Choose an image." }, { status: 400 });
++  const extension = allowed.get(file.type);
++  if (!extension) return NextResponse.json({ error: "Only JPG, PNG and WebP images are accepted." }, { status: 415 });
++  if (file.size < 1 || file.size > 5 * 1024 * 1024) return NextResponse.json({ error: "Image must be smaller than 5 MB." }, { status: 413 });
++
++  const filename = `${randomUUID()}${extension}`;
++  const directory = path.join(process.cwd(), "public", "uploads", "products");
++  await mkdir(directory, { recursive: true });
++  await writeFile(path.join(directory, filename), Buffer.from(await file.arrayBuffer()), { flag: "wx" });
++  return NextResponse.json({ url: `/uploads/products/${filename}` });
++}
+diff --git a/src/app/api/checkout/route.ts b/src/app/api/checkout/route.ts
+new file mode 100644
+index 0000000..aa8d867
+--- /dev/null
++++ b/src/app/api/checkout/route.ts
+@@ -0,0 +1,26 @@
++import { randomUUID } from "node:crypto";
++import { NextResponse } from "next/server";
++import { Prisma } from "@prisma/client";
++import { z } from "zod";
++import { prisma } from "@/lib/prisma";
++
++const schema=z.object({fullName:z.string().trim().min(2).max(120),email:z.email(),phone:z.string().trim().min(7).max(30),companyName:z.string().trim().max(160).optional(),deliveryMethod:z.enum(["DELIVERY","COLLECTION"]),address:z.string().trim().max(500).optional(),items:z.array(z.object({productId:z.string().min(1),quantity:z.number().int().min(1).max(50)})).min(1).max(50)}).refine(value=>value.deliveryMethod==="COLLECTION"||Boolean(value.address&&value.address.trim().length>=5),{message:"Enter a delivery address.",path:["address"]});
++export async function POST(request:Request){
++ const parsed=schema.safeParse(await request.json().catch(()=>null));
++ if(!parsed.success)return NextResponse.json({error:"Please check your checkout details."},{status:400});
++ const input=parsed.data;const quantities=new Map<string,number>();for(const line of input.items)quantities.set(line.productId,(quantities.get(line.productId)||0)+line.quantity);if([...quantities.values()].some(q=>q>50))return NextResponse.json({error:"A product quantity cannot exceed 50."},{status:400});const ids=[...quantities.keys()];
++ const products=await prisma.product.findMany({where:{id:{in:ids},status:"PUBLISHED",deletedAt:null,category:{active:true}}});
++ if(products.length!==ids.length)return NextResponse.json({error:"A product is no longer available."},{status:409});
++ const map=new Map(products.map(p=>[p.id,p]));
++ for(const [productId,quantity] of quantities){const p=map.get(productId)!;if(p.stockQuantity<quantity)return NextResponse.json({error:`Insufficient stock for ${p.name}.`},{status:409});}
++ const lines=[...quantities.entries()].map(([productId,quantity])=>{const p=map.get(productId)!;const price=new Prisma.Decimal(p.price);return {productId:p.id,productName:p.name,sku:p.sku,quantity,unitPrice:price,lineTotal:price.mul(quantity)}});
++ const subtotal=lines.reduce((sum,line)=>sum.add(line.lineTotal),new Prisma.Decimal(0));
++ const reference=`AVO-${new Date().toISOString().slice(0,10).replaceAll("-","")}-${randomUUID().slice(0,6).toUpperCase()}`;
++ const order=await prisma.$transaction(async tx=>{
++  const customer=await tx.customer.create({data:{fullName:input.fullName,email:input.email,phone:input.phone,companyName:input.companyName||null,address:input.deliveryMethod==="DELIVERY"?input.address||null:null}});
++  const created=await tx.order.create({data:{reference,customerId:customer.id,status:"PENDING_PAYMENT",subtotal,deliveryFee:new Prisma.Decimal(0),total:subtotal,deliveryMethod:input.deliveryMethod,deliveryAddress:input.deliveryMethod==="DELIVERY"?{address:input.address||""}:Prisma.JsonNull,items:{create:lines}}});
++  await tx.payment.create({data:{orderId:created.id,provider:"PENDING_INTEGRATION",status:"PENDING",amount:subtotal,currency:"ZAR"}});
++  return created;
++ });
++ return NextResponse.json({reference:order.reference,paymentUrl:`/payment/${order.reference}`},{status:201});
++}
+diff --git a/src/app/api/quotes/route.ts b/src/app/api/quotes/route.ts
+new file mode 100644
+index 0000000..5baf99d
+--- /dev/null
++++ b/src/app/api/quotes/route.ts
+@@ -0,0 +1,33 @@
++import { randomUUID } from "node:crypto";
++import { NextResponse } from "next/server";
++import { Prisma } from "@prisma/client";
++import { z } from "zod";
++import { prisma } from "@/lib/prisma";
++
++const schema=z.object({
++ fullName:z.string().trim().min(2).max(120),email:z.email(),phone:z.string().trim().min(7).max(30),
++ companyName:z.string().trim().max(160).optional(),address:z.string().trim().min(5).max(500),
++ notes:z.string().trim().max(2000).optional(),
++ items:z.array(z.object({productId:z.string().min(1),quantity:z.number().int().min(1).max(100)})).min(1).max(50)
++});
++export async function POST(request:Request){
++ const parsed=schema.safeParse(await request.json().catch(()=>null));
++ if(!parsed.success)return NextResponse.json({error:"Check the details and selected products."},{status:400});
++ const input=parsed.data;
++ const quantities=new Map<string,number>();
++ for(const line of input.items) quantities.set(line.productId,(quantities.get(line.productId)||0)+line.quantity);
++ if([...quantities.values()].some(quantity=>quantity>100))return NextResponse.json({error:"A requested quantity is too large."},{status:400});
++ const ids=[...quantities.keys()];
++ const products=await prisma.product.findMany({where:{id:{in:ids},status:"PUBLISHED",deletedAt:null,category:{active:true}}});
++ if(products.length!==ids.length)return NextResponse.json({error:"One or more selected products are no longer available."},{status:409});
++ const byId=new Map(products.map(p=>[p.id,p]));
++ for(const [productId,quantity] of quantities){const product=byId.get(productId)!;if(product.stockQuantity<quantity)return NextResponse.json({error:`Insufficient stock for ${product.name}.`},{status:409});}
++ const lines=[...quantities.entries()].map(([productId,quantity])=>{const line={productId,quantity};const p=byId.get(line.productId)!;const price=new Prisma.Decimal(p.price);return {productId:p.id,description:p.name,quantity:line.quantity,unitPrice:price,lineTotal:price.mul(line.quantity)}});
++ const subtotal=lines.reduce((sum,line)=>sum.add(line.lineTotal),new Prisma.Decimal(0));
++ const reference=`AVQ-${new Date().toISOString().slice(0,10).replaceAll("-","")}-${randomUUID().slice(0,6).toUpperCase()}`;
++ const quote=await prisma.$transaction(async tx=>{
++  const customer=await tx.customer.create({data:{fullName:input.fullName,email:input.email,phone:input.phone,companyName:input.companyName||null,address:input.address}});
++  return tx.quote.create({data:{reference,customerId:customer.id,status:"REQUESTED",subtotal,tax:new Prisma.Decimal(0),total:subtotal,requestNotes:input.notes||null,items:{create:lines}}});
++ });
++ return NextResponse.json({reference:quote.reference,downloadUrl:`/quotes/${quote.reference}/download`},{status:201});
++}
+diff --git a/src/app/globals.css b/src/app/globals.css
+index 05f58ab..7a52213 100644
+--- a/src/app/globals.css
++++ b/src/app/globals.css
+@@ -4045,7 +4045,7 @@ background-star-one .showcase-card-icon {
+   height: 92px;
+   margin: -46px 0 0 -46px;
+ }
+-/* 
++/*
+ .mindmap-node--1 {
+   left: 50%;
+   top: 7%;
+@@ -4759,7 +4759,7 @@ background-star-one .showcase-card-icon {
+    ARKYL VENTURES — RELATED SERVICE MARQUEE
+    Independent styling; does not affect InfiniteMarquee.
+ ========================================================= */
+-/* 
++/*
+ .service-marquee {
+   --service-marquee-accent: #50f5bd;
+ 
+@@ -4863,7 +4863,7 @@ background: #00000000;
+ .service-marquee-track {
+   display: flex;
+   width: max-content;
+-  
++
+   will-change: transform;
+ 
+   animation: service-marquee-scroll 42s linear infinite;
+@@ -5050,3 +5050,100 @@ background: #00000000;
+   }
+ }
+ 
++
++
++/* Arkyl Ventures commerce and service-hero release */
++.arkyl-mark{position:relative}
++.admin-brand>span.arkyl-mark,.admin-auth-brand>span.arkyl-mark{border:0;border-radius:0}
++.header-actions{display:flex;align-items:center;justify-self:end;gap:14px}
++.shop-cart-link{display:inline-flex;align-items:center;gap:7px;color:var(--color-text-soft);font-size:11px;font-weight:700}
++.shop-cart-link span{display:grid;place-items:center;min-width:19px;height:19px;padding:0 5px;border-radius:20px;background:var(--color-accent);color:#071a18;font-size:10px}
++.admin-brand .arkyl-mark,.admin-auth-brand .arkyl-mark{width:38px;height:38px;position:relative;flex:none}
++.admin-auth-brand>span.arkyl-mark{border:0;border-radius:0}
++.admin-brand>span.arkyl-mark{border:0;border-radius:0}
++.page-hero--service-background{position:relative;isolation:isolate;overflow:hidden}
++.page-hero--service-background:before{content:"";position:absolute;z-index:-1;inset:-8% -4%;background:linear-gradient(90deg,rgba(7,20,26,.96) 0%,rgba(7,20,26,.78) 42%,rgba(7,20,26,.38) 100%),url("/images/robot.webp") right center/auto 115% no-repeat;opacity:.62;pointer-events:none}
++.page-hero--service-background:after{content:"";position:absolute;z-index:-1;inset:0;background:linear-gradient(0deg,#07141a 0%,transparent 30%,rgba(7,20,26,.12) 100%);pointer-events:none}
++.page-hero-editorial-mark img{width:112px;height:112px;object-fit:contain;filter:drop-shadow(0 10px 30px rgba(80,245,189,.15))}
++.shop-category-pills{display:flex;flex-wrap:wrap;gap:9px;margin:0 0 28px}
++.shop-category-pills a{padding:9px 14px;border:1px solid var(--color-border);color:var(--color-text-soft);font-size:11px}
++.shop-category-pills a:hover{border-color:var(--color-accent);color:var(--color-accent)}
++.shop-product-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
++.shop-product-card{border:1px solid var(--color-border);background:rgba(13,31,37,.76);min-width:0}
++.shop-product-image{height:235px;display:grid;place-items:center;overflow:hidden;background:linear-gradient(145deg,#142d34,#09191f)}
++.shop-product-image img{width:100%;height:100%;object-fit:contain;padding:18px;transition:transform .35s ease}
++.shop-product-card:hover .shop-product-image img{transform:scale(1.04)}
++.shop-product-image span,.product-detail-image span{color:var(--color-subtle);font-size:10px;letter-spacing:.2em}
++.shop-product-copy{padding:20px;display:flex;flex-direction:column;align-items:flex-start;gap:10px}
++.shop-product-copy h3{font-size:17px;line-height:1.3}
++.shop-product-copy p{min-height:38px;color:var(--color-muted);font-size:11px;line-height:1.7}
++.shop-product-copy>strong,.product-detail-price{font-size:19px;color:var(--color-text)}
++.shop-product-copy .button{margin-top:7px}
++.shop-state{padding:45px;border:1px solid var(--color-border);background:rgba(14,33,40,.72)}
++.shop-state h2{font-size:24px}
++.shop-state p{margin:12px 0 22px;color:var(--color-muted);font-size:13px;line-height:1.7}
++.product-detail-layout{display:grid;grid-template-columns:1fr 1fr;gap:60px;align-items:center}
++.product-detail-image{min-height:420px;display:grid;place-items:center;background:linear-gradient(145deg,#142d34,#09191f);border:1px solid var(--color-border)}
++.product-detail-image img{width:100%;height:420px;object-fit:contain;padding:28px}
++.product-detail-layout h2{font-size:clamp(30px,4vw,46px);margin:15px 0}
++.product-detail-layout p{color:var(--color-muted);font-size:13px;line-height:1.8;margin:15px 0}
++.product-detail-price{display:block;margin:24px 0}
++.cart-layout,.checkout-layout{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(280px,.7fr);gap:35px;align-items:start}
++.cart-lines{display:flex;flex-direction:column;gap:12px}
++.cart-line{display:grid;grid-template-columns:110px 1fr auto;gap:18px;align-items:center;padding:16px;border:1px solid var(--color-border);background:rgba(13,31,37,.65)}
++.cart-line>img,.cart-image-placeholder{width:110px;height:100px;object-fit:contain;background:#10272e}
++.cart-line-info h2{font-size:15px;margin-bottom:7px}
++.cart-line-info>span{color:var(--color-accent);font-size:13px}
++.cart-line-info label{display:flex;align-items:center;gap:8px;margin-top:12px;color:var(--color-muted);font-size:11px}
++.cart-line-info input{width:65px;padding:6px;background:#09191f;border:1px solid var(--color-border);color:white}
++.cart-summary,.payment-panel{padding:27px;border:1px solid var(--color-border);background:rgba(13,31,37,.8);display:flex;flex-direction:column;gap:15px}
++.cart-summary h2,.payment-panel h2{font-size:30px}
++.cart-summary p,.cart-summary small,.payment-panel p{color:var(--color-muted);font-size:12px;line-height:1.7}
++.cart-summary p strong{float:right;color:var(--color-text)}
++.commerce-form{padding:30px;border:1px solid var(--color-border);background:rgba(13,31,37,.7)}
++.commerce-fields{display:grid;grid-template-columns:1fr 1fr;gap:17px;margin:22px 0}
++.commerce-fields label{display:flex;flex-direction:column;gap:8px;color:var(--color-text-soft);font-size:11px}
++.commerce-fields input,.commerce-fields textarea,.commerce-fields select{width:100%;padding:12px;border:1px solid var(--color-border);background:#09191f;color:var(--color-text);font:inherit;font-size:12px}
++.commerce-fields .field-wide{grid-column:1/-1}
++.quote-selected{margin:20px 0;padding:16px;border:1px solid var(--color-border)}
++.quote-selected>strong{display:block;margin-bottom:12px}
++.quote-selected p{display:flex;justify-content:space-between;gap:15px;color:var(--color-muted);font-size:12px;padding:8px 0;border-top:1px solid var(--color-border)}
++.quote-selected span{color:var(--color-text)}
++.quote-success{padding:20px 0}
++.quote-success h2{font-size:26px}
++.quote-success p{margin:12px 0 22px;color:var(--color-muted);font-size:13px;line-height:1.7}
++.quote-document{max-width:900px;margin:35px auto;padding:55px;background:#fff;color:#17232b;font-family:Arial,sans-serif;min-height:100vh}
++.quote-document-actions{display:flex;justify-content:space-between;align-items:center;margin-bottom:35px}
++.quote-document a{color:#176b57}
++.quote-document header{display:flex;justify-content:space-between;gap:25px;padding:25px 0;border-bottom:3px solid #35bd80}
++.quote-document header h1{font-size:25px;letter-spacing:.12em}
++.quote-document header h1 span{color:#35bd80}
++.quote-document header p,.quote-document section p{font-size:12px;line-height:1.6;color:#52616a}
++.quote-document header>div:last-child{text-align:right}
++.quote-document section{margin:28px 0}
++.quote-document section h2{font-size:14px;margin-bottom:10px}
++.quote-document table{width:100%;border-collapse:collapse;margin:30px 0}
++.quote-document th,.quote-document td{padding:12px 9px;border-bottom:1px solid #dce4e5;text-align:left;font-size:12px}
++.quote-document th{background:#f0f5f3}
++.quote-document td:nth-child(n+2),.quote-document th:nth-child(n+2){text-align:right}
++.quote-total{display:flex;justify-content:flex-end;gap:55px;padding:20px 0;border-top:1px solid #cdd9d6}
++.quote-document footer{margin-top:50px;padding-top:18px;border-top:1px solid #dce4e5;font-size:10px;color:#64727a}
++.admin-product-upload{display:flex;align-items:center;gap:18px;flex-wrap:wrap}
++.admin-product-upload img{width:150px;height:130px;object-fit:contain;background:#10272e;border:1px solid var(--color-border)}
++.admin-product-upload>span{color:var(--color-muted);font-size:12px}
++.admin-table-wrap{overflow-x:auto}
++.admin-table{width:100%;border-collapse:collapse}
++.admin-table th,.admin-table td{padding:14px 12px;border-bottom:1px solid var(--color-border);text-align:left;font-size:11px;white-space:nowrap}
++.admin-table th{color:var(--color-muted);font-size:9px;letter-spacing:.12em}
++.admin-table td strong,.admin-table td small{display:block}
++.admin-table td small{margin-top:4px;color:var(--color-muted)}
++.admin-table td a{color:var(--color-accent)}
++.admin-simple-list{list-style:none;padding:0}
++.admin-simple-list li{display:flex;justify-content:space-between;padding:13px 0;border-bottom:1px solid var(--color-border)}
++.admin-simple-list span,.admin-history-item small{color:var(--color-muted);font-size:11px}
++.admin-history-item{padding:15px 0;border-bottom:1px solid var(--color-border)}
++.admin-history-item small{display:block;margin-top:4px}
++.admin-history-item p{margin-top:8px;color:var(--color-text-soft);font-size:12px;line-height:1.6}
++@media(max-width:900px){.shop-product-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.product-detail-layout{gap:28px}.cart-layout,.checkout-layout{grid-template-columns:1fr}}
++@media(max-width:640px){.header-actions{gap:8px}.header-cta{display:none}.shop-product-grid{grid-template-columns:1fr}.product-detail-layout{grid-template-columns:1fr}.product-detail-image,.product-detail-image img{min-height:280px;height:280px}.cart-line{grid-template-columns:75px 1fr;gap:12px}.cart-line>img,.cart-image-placeholder{width:75px;height:80px}.cart-line>.text-link{grid-column:2;justify-self:start}.commerce-form{padding:18px}.commerce-fields{grid-template-columns:1fr}.commerce-fields .field-wide{grid-column:auto}.quote-document{margin:0;padding:22px}.quote-document header{flex-direction:column}.quote-document header>div:last-child{text-align:left}.admin-simple-list li{gap:10px;flex-direction:column}}
++@media print{body{background:#fff!important}.quote-document{margin:0;padding:0;max-width:none;min-height:auto}.quote-document-actions{display:none!important}.quote-document header,.quote-document table,.quote-document section,.quote-document footer{break-inside:avoid}@page{size:A4;margin:16mm}}
+diff --git a/src/components/admin/product-form.tsx b/src/components/admin/product-form.tsx
+new file mode 100644
+index 0000000..a2ac27c
+--- /dev/null
++++ b/src/components/admin/product-form.tsx
+@@ -0,0 +1,62 @@
++"use client";
++
++import { useState } from "react";
++import type { Category } from "@prisma/client";
++import { saveProduct } from "@/app/admin/(dashboard)/products/actions";
++
++type ProductFormValue = { id: string; name: string; slug: string; sku: string | null; brand: string | null; model: string | null; price: string; compareAtPrice: string | null; stockQuantity: number; status: string; categoryId: string; description: string; shortDescription: string | null; featured: boolean; images: { url: string }[] };
++type Props = { categories: Pick<Category, "id" | "name">[]; product?: ProductFormValue };
++
++export function ProductForm({ categories, product }: Props) {
++  const [imageUrl, setImageUrl] = useState(product?.images[0]?.url ?? "");
++  const [uploading, setUploading] = useState(false);
++  const [uploadError, setUploadError] = useState("");
++  async function upload(file?: File) {
++    if (!file) return;
++    setUploading(true);
++    setUploadError("");
++    try {
++      const body = new FormData();
++      body.set("file", file);
++      const response = await fetch("/api/admin/uploads", { method: "POST", body });
++      const result = await response.json();
++      if (!response.ok) throw new Error(result.error || "Image upload failed.");
++      setImageUrl(result.url);
++    } catch (error) {
++      setUploadError(error instanceof Error ? error.message : "Image upload failed.");
++    } finally {
++      setUploading(false);
++    }
++  }
++
++  return <form action={saveProduct} className="admin-form-panel">
++    {product ? <input type="hidden" name="id" value={product.id} /> : null}
++    <input type="hidden" name="imageUrl" value={imageUrl} />
++    <section className="admin-form-section"><div><span className="admin-eyebrow">PRODUCT INFORMATION</span><h2>Product details</h2></div>
++      <div className="admin-form-grid">
++        <label className="admin-field admin-field-wide">Product name<input name="name" required minLength={2} defaultValue={product?.name ?? ""} /></label>
++        <label className="admin-field">URL slug<input name="slug" defaultValue={product?.slug ?? ""} placeholder="Generated from product name" /></label>
++        <label className="admin-field">Category<select name="categoryId" required defaultValue={product?.categoryId ?? ""}><option value="">Select category</option>{categories.map(c => <option key={c.id} value={c.id}>{c.name}</option>)}</select></label>
++        <label className="admin-field">SKU<input name="sku" defaultValue={product?.sku ?? ""} /></label>
++        <label className="admin-field">Brand<input name="brand" defaultValue={product?.brand ?? ""} /></label>
++        <label className="admin-field">Model<input name="model" defaultValue={product?.model ?? ""} /></label>
++        <label className="admin-field">Selling price (ZAR)<input name="price" type="number" min="0" step="0.01" required defaultValue={product?.price.toString() ?? ""} /></label>
++        <label className="admin-field">Previous price (optional)<input name="compareAtPrice" type="number" min="0" step="0.01" defaultValue={product?.compareAtPrice?.toString() ?? ""} /></label>
++        <label className="admin-field">Stock quantity<input name="stockQuantity" type="number" min="0" step="1" required defaultValue={product?.stockQuantity ?? 0} /></label>
++        <label className="admin-field">Publication<select name="status" defaultValue={product?.status ?? "DRAFT"}><option value="DRAFT">Draft</option><option value="PUBLISHED">Published</option><option value="ARCHIVED">Archived</option></select></label>
++        <label className="admin-field admin-field-wide">Short description<textarea name="shortDescription" rows={2} defaultValue={product?.shortDescription ?? ""} /></label>
++        <label className="admin-field admin-field-wide">Full description<textarea name="description" rows={5} required minLength={5} defaultValue={product?.description ?? ""} /></label>
++      </div>
++    </section>
++    <section className="admin-form-section"><div><span className="admin-eyebrow">PRODUCT MEDIA</span><h2>Primary product image</h2><p>Upload JPG, PNG or WebP images up to 5 MB.</p></div>
++      <div className="admin-product-upload">
++        {imageUrl ? <img src={imageUrl} alt="Product preview" /> : <span>No product image selected</span>}
++        <label className="admin-secondary-button">Choose image<input type="file" accept="image/jpeg,image/png,image/webp" hidden onChange={event => upload(event.target.files?.[0])} /></label>
++        {uploading ? <small>Uploading image…</small> : null}
++        {uploadError ? <p className="admin-alert">{uploadError}</p> : null}
++      </div>
++      <label className="admin-check-grid"><span><input type="checkbox" name="featured" defaultChecked={product?.featured ?? false} /> Feature this product</span></label>
++    </section>
++    <div className="admin-form-actions"><a className="admin-secondary-button" href="/admin/products">Cancel</a><button className="admin-primary-button" disabled={uploading} type="submit">{product ? "Save product" : "Create product"}</button></div>
++  </form>;
++}
+diff --git a/src/components/layout/site-header.tsx b/src/components/layout/site-header.tsx
+index eba42fb..8731932 100644
+--- a/src/components/layout/site-header.tsx
++++ b/src/components/layout/site-header.tsx
+@@ -4,6 +4,7 @@ import Link from "next/link";
+ import { useState } from "react";
+ import { ArrowUpRight, Menu, X } from "lucide-react";
+ import { ArkylMark } from "@/components/site/arkyl-mark";
++import { CartLink } from "@/components/shop/cart-link";
+ 
+ const links = [
+   { label: "Home", href: "/" },
+@@ -31,7 +32,7 @@ export function SiteHeader() {
+           ))}
+         </nav>
+ 
+-        <Link className="header-cta" href="/contact">
++        <div className="header-actions"><CartLink /><Link className="header-cta" href="/contact">
+           Get started <ArrowUpRight size={16} strokeWidth={1.8} />
+         </Link>
+ 
+@@ -43,7 +44,7 @@ export function SiteHeader() {
+           onClick={() => setMenuOpen((open) => !open)}
+         >
+           {menuOpen ? <X size={21} /> : <Menu size={21} />}
+-        </button>
++        </button></div>
+       </div>
+ 
+       {menuOpen && (
+diff --git a/src/components/shop/add-to-cart-button.tsx b/src/components/shop/add-to-cart-button.tsx
+new file mode 100644
+index 0000000..14ad905
+--- /dev/null
++++ b/src/components/shop/add-to-cart-button.tsx
+@@ -0,0 +1,8 @@
++"use client";
++import { useState } from "react";
++import { ShoppingCart, Check } from "lucide-react";
++import { useCart } from "./cart-provider";
++export function AddToCartButton({product}:{product:{productId:string;name:string;slug:string;price:number;imageUrl:string|null;stockQuantity:number}}){
++ const {add}=useCart();const [added,setAdded]=useState(false);
++ return <button className="button button-primary" type="button" disabled={product.stockQuantity<1} onClick={()=>{add(product);setAdded(true);window.setTimeout(()=>setAdded(false),1600)}}>{added?<Check size={16}/>:<ShoppingCart size={16}/>} {product.stockQuantity<1?"Out of stock":added?"Added to cart":"Add to cart"}</button>
++}
+diff --git a/src/components/shop/cart-link.tsx b/src/components/shop/cart-link.tsx
+new file mode 100644
+index 0000000..5e2fc4d
+--- /dev/null
++++ b/src/components/shop/cart-link.tsx
+@@ -0,0 +1,5 @@
++"use client";
++import Link from "next/link";
++import { ShoppingCart } from "lucide-react";
++import { useCart } from "./cart-provider";
++export function CartLink(){const {items}=useCart();const count=items.reduce((n,x)=>n+x.quantity,0);return <Link className="shop-cart-link" href="/cart" aria-label={`Shopping cart, ${count} items`}><ShoppingCart size={17}/> Cart <span>{count}</span></Link>}
+diff --git a/src/components/shop/cart-page.tsx b/src/components/shop/cart-page.tsx
+new file mode 100644
+index 0000000..279599e
+--- /dev/null
++++ b/src/components/shop/cart-page.tsx
+@@ -0,0 +1,8 @@
++"use client";
++import Link from "next/link";
++import { useCart } from "./cart-provider";
++export function CartPage(){
++ const {items,remove,setQuantity}=useCart();const total=items.reduce((n,x)=>n+x.price*x.quantity,0);
++ if(!items.length)return <section className="shop-state"><h2>Your cart is empty.</h2><p>Browse the Arkyl Shop and add products to continue.</p><Link className="button button-primary" href="/shop">Explore products</Link></section>;
++ return <section className="cart-layout"><div className="cart-lines">{items.map(item=><article className="cart-line" key={item.productId}>{item.imageUrl?<img src={item.imageUrl} alt=""/>:<div className="cart-image-placeholder"/>}<div className="cart-line-info"><h2>{item.name}</h2><span>R {item.price.toFixed(2)}</span><label>Quantity <input type="number" min="1" max={item.stockQuantity} value={item.quantity} onChange={e=>setQuantity(item.productId,Number(e.target.value)||1)}/></label></div><button className="text-link" onClick={()=>remove(item.productId)}>Remove</button></article>)}</div><aside className="cart-summary"><span className="section-kicker">ORDER SUMMARY</span><h2>R {total.toFixed(2)}</h2><p>Delivery fees, if applicable, are confirmed at checkout.</p><Link className="button button-primary" href="/checkout">Continue to checkout</Link><Link className="button button-quiet" href="/quote">Request a quotation instead</Link><Link className="text-link" href="/shop">Continue shopping</Link></aside></section>
++}
+diff --git a/src/components/shop/cart-provider.tsx b/src/components/shop/cart-provider.tsx
+new file mode 100644
+index 0000000..23e9562
+--- /dev/null
++++ b/src/components/shop/cart-provider.tsx
+@@ -0,0 +1,20 @@
++"use client";
++import { createContext, useContext, useEffect, useMemo, useState, type ReactNode } from "react";
++export type CartLine={productId:string;name:string;slug:string;price:number;imageUrl:string|null;quantity:number;stockQuantity:number};
++type CartContextValue={items:CartLine[];add:(item:Omit<CartLine,"quantity">)=>void;remove:(id:string)=>void;setQuantity:(id:string,q:number)=>void;clear:()=>void};
++const CartContext=createContext<CartContextValue|null>(null);
++const STORAGE_KEY="arkyl-shop-cart-v1";
++export function CartProvider({children}:{children:ReactNode}){
++ const [items,setItems]=useState<CartLine[]>([]);const [ready,setReady]=useState(false);
++ useEffect(()=>{try{const value=localStorage.getItem(STORAGE_KEY);if(value)setItems(JSON.parse(value) as CartLine[])}catch{localStorage.removeItem(STORAGE_KEY)}finally{setReady(true)}},[]);
++ useEffect(()=>{if(ready)localStorage.setItem(STORAGE_KEY,JSON.stringify(items))},[items,ready]);
++ const value=useMemo<CartContextValue>(()=>({
++  items,
++  add:item=>setItems(current=>{const found=current.find(x=>x.productId===item.productId);if(found)return current.map(x=>x.productId===item.productId?{...x,quantity:Math.min(x.quantity+1,item.stockQuantity)}:x);return item.stockQuantity>0?[...current,{...item,quantity:1}]:current}),
++  remove:id=>setItems(current=>current.filter(x=>x.productId!==id)),
++  setQuantity:(id,q)=>setItems(current=>current.map(x=>x.productId===id?{...x,quantity:Math.max(1,Math.min(q,x.stockQuantity))}:x)),
++  clear:()=>setItems([])
++ }),[items]);
++ return <CartContext.Provider value={value}>{children}</CartContext.Provider>;
++}
++export function useCart(){const value=useContext(CartContext);if(!value)throw new Error("useCart must be used within CartProvider");return value}
+diff --git a/src/components/shop/checkout-form.tsx b/src/components/shop/checkout-form.tsx
+new file mode 100644
+index 0000000..275f27d
+--- /dev/null
++++ b/src/components/shop/checkout-form.tsx
+@@ -0,0 +1,10 @@
++"use client";
++import { useState } from "react";
++import { useCart } from "./cart-provider";
++export function CheckoutForm(){
++ const {items,clear}=useCart();const [error,setError]=useState("");const [busy,setBusy]=useState(false);const [deliveryMethod,setDeliveryMethod]=useState("DELIVERY");
++ async function submit(data:FormData){setBusy(true);setError("");try{const response=await fetch("/api/checkout",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({fullName:data.get("fullName"),email:data.get("email"),phone:data.get("phone"),companyName:data.get("companyName"),deliveryMethod:data.get("deliveryMethod"),address:data.get("address"),items:items.map(x=>({productId:x.productId,quantity:x.quantity}))})});const result=await response.json();if(!response.ok)throw new Error(result.error||"Unable to create order.");clear();window.location.assign(result.paymentUrl)}catch(e){setError(e instanceof Error?e.message:"Unable to create order.")}finally{setBusy(false)}}
++ const total=items.reduce((n,x)=>n+x.price*x.quantity,0);
++ if(!items.length)return <div className="shop-state"><h2>Your cart is empty.</h2><a className="button button-primary" href="/shop">Return to shop</a></div>;
++ return <div className="checkout-layout"><form className="commerce-form" onSubmit={e=>{e.preventDefault();void submit(new FormData(e.currentTarget))}}><span className="section-kicker">CUSTOMER DETAILS</span><div className="commerce-fields"><label>Full name<input name="fullName" required minLength={2}/></label><label>Email<input name="email" type="email" required/></label><label>Phone<input name="phone" type="tel" required/></label><label>Company name (optional)<input name="companyName"/></label><label>Fulfilment<select name="deliveryMethod" value={deliveryMethod} onChange={e=>setDeliveryMethod(e.target.value)}><option value="DELIVERY">Delivery (fee to be confirmed)</option><option value="COLLECTION">Collection</option></select></label><label className="field-wide">Delivery address<textarea name="address" rows={3} required={deliveryMethod==="DELIVERY"} placeholder={deliveryMethod==="DELIVERY"?"Enter your delivery address":"Optional for collection"}/></label></div>{error?<p className="admin-alert">{error}</p>:null}<button className="button button-primary" disabled={busy} type="submit">{busy?"Creating order…":"Continue to payment"}</button></form><aside className="cart-summary"><span className="section-kicker">ORDER TOTAL</span><h2>R {total.toFixed(2)}</h2>{items.map(x=><p key={x.productId}>{x.name} × {x.quantity} <strong>R {(x.price*x.quantity).toFixed(2)}</strong></p>)}<small>Final delivery charges, if applicable, will be confirmed before fulfilment.</small></aside></div>
++}
+diff --git a/src/components/shop/product-card.tsx b/src/components/shop/product-card.tsx
+new file mode 100644
+index 0000000..a9d7670
+--- /dev/null
++++ b/src/components/shop/product-card.tsx
+@@ -0,0 +1,6 @@
++"use client";
++import Link from "next/link";
++import { AddToCartButton } from "./add-to-cart-button";
++export function ProductCard({product}:{product:{id:string;name:string;slug:string;price:number;shortDescription:string|null;stockQuantity:number;imageUrl:string|null}}){
++ return <article className="shop-product-card"><Link href={`/shop/product/${product.slug}`} className="shop-product-image">{product.imageUrl?<img src={product.imageUrl} alt={product.name}/>:<span>ARKYL / PRODUCT</span>}</Link><div className="shop-product-copy"><span className="shop-label">{product.stockQuantity>0?"AVAILABLE":"OUT OF STOCK"}</span><h3><Link href={`/shop/product/${product.slug}`}>{product.name}</Link></h3><p>{product.shortDescription||"Explore product specifications and availability."}</p><strong>R {product.price.toFixed(2)}</strong><AddToCartButton product={{productId:product.id,name:product.name,slug:product.slug,price:product.price,imageUrl:product.imageUrl,stockQuantity:product.stockQuantity}}/></div></article>
++}
+diff --git a/src/components/shop/quote-print-button.tsx b/src/components/shop/quote-print-button.tsx
+new file mode 100644
+index 0000000..7af481e
+--- /dev/null
++++ b/src/components/shop/quote-print-button.tsx
+@@ -0,0 +1,2 @@
++"use client";
++export function QuotePrintButton(){return <button className="button button-primary" onClick={()=>window.print()}>Download / Print PDF</button>}
+diff --git a/src/components/shop/quote-request-form.tsx b/src/components/shop/quote-request-form.tsx
+new file mode 100644
+index 0000000..964be70
+--- /dev/null
++++ b/src/components/shop/quote-request-form.tsx
+@@ -0,0 +1,18 @@
++"use client";
++import { useState } from "react";
++import { useCart } from "./cart-provider";
++export function QuoteRequestForm(){
++ const {items,clear}=useCart();const [busy,setBusy]=useState(false);const [error,setError]=useState("");const [download,setDownload]=useState("");
++ async function submit(form:FormData){
++  setBusy(true);setError("");
++  try{const response=await fetch("/api/quotes",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({fullName:form.get("fullName"),email:form.get("email"),phone:form.get("phone"),companyName:form.get("companyName"),address:form.get("address"),notes:form.get("notes"),items:items.map(x=>({productId:x.productId,quantity:x.quantity}))})});const result=await response.json();if(!response.ok)throw new Error(result.error||"Unable to submit quotation request.");setDownload(result.downloadUrl);clear()}catch(e){setError(e instanceof Error?e.message:"Unable to submit request.")}finally{setBusy(false)}
++ }
++ if(!items.length&&!download)return <div className="shop-state"><h2>Choose the products you need.</h2><p>Add products to your cart, then return here to submit your company quotation request.</p><a className="button button-primary" href="/shop">Browse products</a></div>;
++ return <form className="commerce-form" onSubmit={e=>{e.preventDefault();void submit(new FormData(e.currentTarget))}}>
++ {download?<div className="quote-success"><h2>Quotation request received.</h2><p>Your request has been recorded. Arkyl Ventures will review product availability and follow up with you.</p><a className="button button-primary" href={download}>View / download quotation document</a></div>:<>
++ <span className="section-kicker">COMPANY AND CONTACT DETAILS</span><div className="commerce-fields">
++ <label>Contact person<input name="fullName" required minLength={2}/></label><label>Company name<input name="companyName"/></label><label>Email address<input name="email" type="email" required/></label><label>Phone number<input name="phone" type="tel" required/></label><label className="field-wide">Company / delivery address<textarea name="address" rows={3} required minLength={5}/></label><label className="field-wide">Additional requirements<textarea name="notes" rows={3}/></label>
++ </div><div className="quote-selected"><strong>Selected products</strong>{items.map(x=><p key={x.productId}>{x.name} × {x.quantity} <span>R {(x.price*x.quantity).toFixed(2)}</span></p>)}</div>
++ {error?<p className="admin-alert" role="alert">{error}</p>:null}<button className="button button-primary" disabled={busy} type="submit">{busy?"Submitting…":"Submit quotation request"}</button></>}
++ </form>
++}
+diff --git a/src/components/site/page-hero.tsx b/src/components/site/page-hero.tsx
+index 525854b..6e9eb07 100644
+--- a/src/components/site/page-hero.tsx
++++ b/src/components/site/page-hero.tsx
+@@ -43,6 +43,7 @@ type PageHeroProps = {
+   breadcrumbs?: Breadcrumb[];
+   watermark?: boolean;
+   mindmap?: MindMapKind;
++  serviceBackground?: boolean;
+ };
+ 
+ const visualAssets: Record<
+@@ -177,11 +178,12 @@ export function PageHero({
+   breadcrumbs,
+   watermark = true,
+   mindmap,
++  serviceBackground = false,
+ }: PageHeroProps) {
+   const hasActions =
+     (primaryLabel && primaryHref) || (secondaryLabel && secondaryHref);
+   return (
+-    <section className={`page-hero page-hero--${variant} section-container`}>
++    <section className={`page-hero page-hero--${variant} section-container${serviceBackground ? " page-hero--service-background" : ""}`}>
+       {/* {watermark && (
+   <div className="page-hero-watermark" aria-hidden="true">
+     <Image
+@@ -258,7 +260,7 @@ export function PageHero({
+       ) : null}
+       {variant === "editorial" ? (
+         <div className="page-hero-editorial-mark" aria-hidden="true">
+-          <span>AV</span>
++          <Image src="/images/logo-icon.png" alt="" width={150} height={150} />
+           <i>ARKYL VENTURES</i>
+         </div>
+       ) : null}

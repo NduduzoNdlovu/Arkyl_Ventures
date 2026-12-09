@@ -354,7 +354,7 @@ export default async function ServiceDetailPage({
         primaryHref="/contact"
         secondaryLabel={`Back to ${parentLabel}`}
         secondaryHref={parentHref}
-      />
+      serviceBackground />
 
       {/* RELATED SERVICES MARQUEE */}
       {relatedServiceItems.length > 0 && (

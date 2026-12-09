@@ -1,83 +1,18 @@
 import Link from "next/link";
-import { ArrowUpRight, ShoppingBag } from "lucide-react";
+import { ArrowUpRight } from "lucide-react";
 import { PageHero } from "@/components/site/page-hero";
-import { ContentCard } from "@/components/site/content-card";
-import { shopCategories } from "@/data/public-content";
-
-export const metadata = {
-  title: "Shop | Arkyl Ventures",
-  description:
-    "Explore technology, smartphones, home appliances and furniture categories at Arkyl Ventures.",
-};
-
-export default function ShopPage() {
-  return (
-    <>
-      <PageHero
-        eyebrow="THE ARKYL SHOP"
-        variant="listing"
-        visual="shop"
-        title="Useful products."
-        accent="Considered choices."
-        description="Explore the product areas Arkyl Ventures is building. Product availability and listings will appear as items are added and published to the catalogue."
-        primaryLabel="Explore technology"
-        primaryHref="/shop/technology"
-        secondaryLabel="Ask about a product"
-        secondaryHref="/contact"
-      />
-      <section className="page-section section-container">
-        <div className="page-section-heading">
-          <span className="section-kicker">SHOP BY CATEGORY</span>
-          <h2>
-            Find the right <span>place to start.</span>
-          </h2>
-          <p>
-            Our category structure is designed to grow beyond technology as new
-            product ranges become available.
-          </p>
-        </div>
-        <div className="content-card-grid shop-category-grid">
-          {shopCategories.map((category, index) => (
-            <ContentCard
-              key={category.slug}
-              number={String(index + 1).padStart(2, "0")}
-              icon={category.icon}
-              title={category.title}
-              description={category.description}
-              href={`/shop/${category.slug}`}
-              linkLabel="Explore category"
-            />
-          ))}
-        </div>
-        <div className="shop-catalogue-note">
-          <ShoppingBag size={21} />
-          <div>
-            <strong>Catalogue availability</strong>
-            <p>
-              Only products that have been added and published will be presented
-              as available for purchase. No sample listings or placeholder
-              prices are shown.
-            </p>
-          </div>
-        </div>
-      </section>
-      <section className="page-callout section-container">
-        <div>
-          <span className="section-kicker">
-            LOOKING FOR SOMETHING SPECIFIC?
-          </span>
-          <h2>
-            Ask us about a <span>product.</span>
-          </h2>
-          <p>
-            Tell us what you are looking for and we can discuss availability or
-            future sourcing options.
-          </p>
-        </div>
-        <Link className="button button-primary" href="/contact">
-          Send an enquiry <ArrowUpRight size={17} />
-        </Link>
-      </section>
-    </>
-  );
+import { ProductCard } from "@/components/shop/product-card";
+import { prisma } from "@/lib/prisma";
+export const dynamic="force-dynamic";
+export const metadata={title:"Shop | Arkyl Ventures",description:"Shop selected technology and everyday products from Arkyl Ventures."};
+export default async function ShopPage(){
+ const [categories,products]=await Promise.all([
+  prisma.category.findMany({where:{active:true,products:{some:{status:"PUBLISHED",deletedAt:null}}},orderBy:{name:"asc"}}),
+  prisma.product.findMany({where:{status:"PUBLISHED",deletedAt:null,category:{active:true}},include:{images:{orderBy:{sortOrder:"asc"},take:1}},orderBy:[{featured:"desc"},{createdAt:"desc"}],take:12})
+ ]);
+ return <><PageHero eyebrow="THE ARKYL SHOP" variant="listing" visual="shop" title="Useful products." accent="Considered choices." description="Explore products selected for work, business and everyday use. Product availability and pricing are updated from our catalogue." primaryLabel="Browse products" primaryHref="#products" secondaryLabel="Request a quotation" secondaryHref="/quote"/>
+ <section id="products" className="page-section section-container"><div className="page-section-heading"><span className="section-kicker">SHOP THE CATALOGUE</span><h2>Products available <span>now.</span></h2><p>Browse current listings or explore a product category.</p></div>
+ <nav className="shop-category-pills">{categories.map(c=><Link key={c.id} href={`/shop/${c.slug}`}>{c.name}</Link>)}</nav>
+ {products.length?<div className="shop-product-grid">{products.map(p=><ProductCard key={p.id} product={{id:p.id,name:p.name,slug:p.slug,price:Number(p.price),shortDescription:p.shortDescription,stockQuantity:p.stockQuantity,imageUrl:p.images[0]?.url??null}}/>)}</div>:<div className="shop-state"><h2>New products are being prepared.</h2><p>There are no published products in the catalogue yet.</p></div>}
+ </section><section className="page-callout section-container"><div><span className="section-kicker">BUSINESS AND BULK ORDERS</span><h2>Need a formal <span>quotation?</span></h2><p>Select products and submit your company details for a quotation request.</p></div><Link className="button button-primary" href="/quote">Request a quotation <ArrowUpRight size={17}/></Link></section></>;
 }

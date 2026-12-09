@@ -43,6 +43,7 @@ type PageHeroProps = {
   breadcrumbs?: Breadcrumb[];
   watermark?: boolean;
   mindmap?: MindMapKind;
+  serviceBackground?: boolean;
 };
 
 const visualAssets: Record<
@@ -177,11 +178,12 @@ export function PageHero({
   breadcrumbs,
   watermark = true,
   mindmap,
+  serviceBackground = false,
 }: PageHeroProps) {
   const hasActions =
     (primaryLabel && primaryHref) || (secondaryLabel && secondaryHref);
   return (
-    <section className={`page-hero page-hero--${variant} section-container`}>
+    <section className={`page-hero page-hero--${variant} section-container${serviceBackground ? " page-hero--service-background" : ""}`}>
       {/* {watermark && (
   <div className="page-hero-watermark" aria-hidden="true">
     <Image
@@ -258,7 +260,7 @@ export function PageHero({
       ) : null}
       {variant === "editorial" ? (
         <div className="page-hero-editorial-mark" aria-hidden="true">
-          <span>AV</span>
+          <Image src="/images/logo-icon.png" alt="" width={150} height={150} />
           <i>ARKYL VENTURES</i>
         </div>
       ) : null}

@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { ArrowUpRight, Eye, Layers3, Plus, Settings2 } from "lucide-react";
+import { ArrowUpRight, Eye, Layers3, Plus, Settings2, ShoppingBag, FileText } from "lucide-react";
 import { prisma } from "@/lib/prisma";
 
 export const metadata = { title: "Administration | Arkyl Ventures" };
@@ -10,7 +10,7 @@ export default async function AdminHomePage({
   searchParams: Promise<{ access?: string }>;
 }) {
   const params = await searchParams;
-  const [total, published, hidden, drafts, categories] = await Promise.all([
+  const [total, published, hidden, drafts, categories, products, quotes] = await Promise.all([
     prisma.service.count({ where: { deletedAt: null } }),
     prisma.service.count({
       where: { status: "PUBLISHED", isVisible: true, deletedAt: null },
@@ -20,6 +20,8 @@ export default async function AdminHomePage({
     }),
     prisma.service.count({ where: { status: "DRAFT", deletedAt: null } }),
     prisma.serviceCategory.count({ where: { active: true } }),
+    prisma.product.count({ where: { deletedAt: null } }),
+    prisma.quote.count(),
   ]);
 
   return (
@@ -93,6 +95,22 @@ export default async function AdminHomePage({
               <small>
                 {categories} active categories · Add or deactivate categories
               </small>
+            </span>
+            <ArrowUpRight size={17} />
+          </Link>
+          <Link href="/admin/products">
+            <ShoppingBag size={19} />
+            <span>
+              <strong>Manage products</strong>
+              <small>{products} products · listings, stock and pricing</small>
+            </span>
+            <ArrowUpRight size={17} />
+          </Link>
+          <Link href="/admin/quotes">
+            <FileText size={19} />
+            <span>
+              <strong>Quotation requests</strong>
+              <small>{quotes} customer requests · review and follow up</small>
             </span>
             <ArrowUpRight size={17} />
           </Link>

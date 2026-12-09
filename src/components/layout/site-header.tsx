@@ -4,6 +4,7 @@ import Link from "next/link";
 import { useState } from "react";
 import { ArrowUpRight, Menu, X } from "lucide-react";
 import { ArkylMark } from "@/components/site/arkyl-mark";
+import { CartLink } from "@/components/shop/cart-link";
 
 const links = [
   { label: "Home", href: "/" },
@@ -31,7 +32,7 @@ export function SiteHeader() {
           ))}
         </nav>
 
-        <Link className="header-cta" href="/contact">
+        <div className="header-actions"><CartLink /><Link className="header-cta" href="/contact">
           Get started <ArrowUpRight size={16} strokeWidth={1.8} />
         </Link>
 
@@ -43,7 +44,7 @@ export function SiteHeader() {
           onClick={() => setMenuOpen((open) => !open)}
         >
           {menuOpen ? <X size={21} /> : <Menu size={21} />}
-        </button>
+        </button></div>
       </div>
 
       {menuOpen && (

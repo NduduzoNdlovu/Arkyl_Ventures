@@ -36,9 +36,9 @@ export default async function TechnologyPage() {
         primaryLabel="Discuss your requirements"
         primaryHref="/contact"
         secondaryLabel="View the shop"
-        secondaryHref="/shop/technology"
-         
-      />
+        secondaryHref="/shop"
+
+      serviceBackground />
       <section className="page-section section-container">
         <div className="page-section-heading">
           <span className="section-kicker">OUR TECHNOLOGY SERVICES</span>

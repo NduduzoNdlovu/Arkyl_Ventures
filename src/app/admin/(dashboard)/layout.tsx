@@ -4,6 +4,7 @@ import { redirect } from "next/navigation";
 import { signOut } from "@/auth";
 import { getCurrentAdmin } from "@/lib/admin-auth";
 import { ScrollReveal } from "@/components/motion/scroll-reveal";
+import { ArkylMark } from "@/components/site/arkyl-mark";
 
 export default async function AdminLayout({
   children,
@@ -17,7 +18,7 @@ export default async function AdminLayout({
     <div className="admin-shell">
       <aside className="admin-sidebar">
         <Link href="/admin" className="admin-brand">
-          <span>AV</span>
+          <ArkylMark />
           <strong>
             ARKYL <em>VENTURES</em>
           </strong>
@@ -27,6 +28,10 @@ export default async function AdminLayout({
           <Link href="/admin">Overview</Link>
           <Link href="/admin/services">Services</Link>
           <Link href="/admin/service-categories">Service categories</Link>
+          <Link href="/admin/products">Products</Link>
+          <Link href="/admin/orders">Orders</Link>
+          <Link href="/admin/products/categories">Product categories</Link>
+          <Link href="/admin/quotes">Quotation requests</Link>
         </nav>
         <div className="admin-sidebar-bottom">
           <span className="admin-user-initial">

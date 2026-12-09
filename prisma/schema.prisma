@@ -54,6 +54,8 @@ enum PaymentStatus {
 }
 
 enum QuoteStatus {
+  REQUESTED
+  IN_REVIEW
   DRAFT
   SENT
   ACCEPTED
@@ -72,6 +74,7 @@ model AdminUser {
   updatedAt    DateTime      @updatedAt
   auditLogs    AuditLog[]
   requestNotes RequestNote[]
+  quoteNotes   QuoteNote[]
 }
 
 model Customer {
@@ -79,6 +82,8 @@ model Customer {
   fullName  String
   email     String
   phone     String
+  companyName String?
+  address   String?
   createdAt DateTime         @default(now())
   updatedAt DateTime         @updatedAt
   requests  ServiceRequest[]
@@ -227,12 +232,17 @@ model Quote {
   reference  String      @unique
   customerId String
   customer   Customer    @relation(fields: [customerId], references: [id])
-  status     QuoteStatus @default(DRAFT)
+  status     QuoteStatus @default(REQUESTED)
+  requestNotes String?
+  adminNotes String?
+  followUpAt DateTime?
+  lastContactedAt DateTime?
   subtotal   Decimal     @db.Decimal(12, 2)
   tax        Decimal     @default(0) @db.Decimal(12, 2)
   total      Decimal     @db.Decimal(12, 2)
   validUntil DateTime?
   items      QuoteItem[]
+  notes      QuoteNote[]
   createdAt  DateTime    @default(now())
   updatedAt  DateTime    @updatedAt
 }
@@ -322,4 +332,17 @@ model AuditLog {
   createdAt  DateTime   @default(now())
 
   @@index([createdAt])
+}
+
+
+model QuoteNote {
+  id        String    @id @default(cuid())
+  quoteId   String
+  quote     Quote     @relation(fields: [quoteId], references: [id], onDelete: Cascade)
+  adminId   String
+  admin     AdminUser @relation(fields: [adminId], references: [id])
+  body      String
+  createdAt DateTime  @default(now())
+
+  @@index([quoteId, createdAt])
 }
